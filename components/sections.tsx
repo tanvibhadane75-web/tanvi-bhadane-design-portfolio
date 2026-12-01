@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Image from 'next/image';
+import { PanelsTopLeft } from 'lucide-react';
 import useSWR from 'swr';
 import { achievements, beyond, contact, currently, extracurricularActivities, hero, profile, projects, resume, skills } from '@/lib/content';
 import { Doodle } from '@/components/doodles';
@@ -635,6 +636,50 @@ function ProjectCover({ slug, title, image, note, index, size }: { slug: string;
       </a>
       <p className="border-t border-[var(--line)] bg-white px-4 py-3 font-hand text-base text-neutral-600">{note}</p>
     </div>
+  );
+}
+
+export function Certifications() {
+  return (
+    <section id="certifications" className="scroll-mt-24 px-5 py-24 md:px-8 md:py-32" aria-labelledby="certifications-title">
+      <div className="mx-auto max-w-6xl">
+        <header className="reveal flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <SectionLabel>a small learning keepsake</SectionLabel>
+            <h2 id="certifications-title" className="mt-3 font-serif-display text-4xl md:text-5xl">Little Things I&apos;ve Learned</h2>
+          </div>
+          <p className="font-hand text-xl">Certifications &amp; continuous learning.</p>
+        </header>
+
+        <article className="paper-card paper-edge reveal group relative mt-12 max-w-2xl rotate-[-1deg] p-6 transition-transform duration-500 hover:rotate-0 hover:-translate-y-1 md:p-9">
+          <span className="tape tape-pink -top-3 left-10 rotate-2" aria-hidden="true" />
+          <span className="paper-clip -right-2 -top-3" aria-hidden="true" />
+          <span className="absolute -right-3 top-10 rotate-12 font-hand text-3xl text-[#b77c64] transition-transform duration-500 group-hover:rotate-0" aria-hidden="true">✳</span>
+
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+            <div className="flex size-16 shrink-0 rotate-[-3deg] items-center justify-center border border-[#a8b8a0]/70 bg-[#e8eee5] text-[#536454] shadow-sm" aria-hidden="true">
+              <PanelsTopLeft size={30} strokeWidth={1.5} />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="font-hand text-lg text-[#8a5e4b]">Coursera <span aria-hidden="true">·</span> verified certificate</p>
+              <h3 className="mt-2 max-w-xl font-serif-display text-2xl leading-snug text-[#34312f] md:text-3xl">Foundations of User Experience (UX) Design</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[#625c55]">A little more practice in user-centered design, research and thoughtful digital experiences.</p>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#d8d0c4] pt-4">
+                <span className="font-hand text-base text-[#766c62]">earned April 12, 2025</span>
+                <a
+                  href="https://www.coursera.org/account/accomplishments/verify/OY504TN0FP3I"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 border border-[#34312f] bg-[#34312f] px-4 py-2 font-hand text-lg !text-white transition-colors hover:border-[#8a5e4b] hover:bg-[#8a5e4b] hover:!text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a5e4b]"
+                >
+                  View Certificate <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
   );
 }
 
