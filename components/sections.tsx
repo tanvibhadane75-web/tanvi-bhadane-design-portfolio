@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import useSWR from 'swr';
-import { achievements, beyond, certifications, contact, currently, extracurricularActivities, hero, profile, projects, resume, skills } from '@/lib/content';
-import { Doodle } from '@/components/doodles';
+import { achievements, certifications, contact, currently, extracurricularActivities, hero, profile, projects, resume, skills } from '@/lib/content';
 import { PhotoWall } from '@/components/photo-wall';
 
 export function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -173,106 +172,6 @@ export function About() {
   );
 }
 
-export function Beyond() {
-  return (
-    <section id="beyond" className="scroll-mt-24 border-y border-[var(--line)] bg-[#fbf8f2] px-5 py-24 md:px-8 md:py-32">
-      <div className="mx-auto max-w-6xl">
-        <div className="reveal flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <SectionLabel>chapter seven — beyond the screen</SectionLabel>
-            <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">{beyond.heading}</h2>
-          </div>
-          <p className="max-w-sm font-hand text-xl text-[#766c62]">A few favourite ways to slow down, notice things and make a little mess.</p>
-        </div>
-
-        <article className="hobby-music paper-card paper-edge reveal relative mt-12 overflow-hidden p-6 md:p-10">
-          <span className="tape -top-3 left-14 -rotate-3" aria-hidden="true" />
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-5">
-              <SectionLabel>01 — music is my happy place</SectionLabel>
-              <h3 className="mt-3 font-serif-display text-3xl text-[#34312f] md:text-4xl">A little ukulele, a little singing</h3>
-              <p className="mt-4 max-w-lg leading-relaxed text-[#625c55]">Some feelings are better expressed through music. A little music, a little singing, a lot of happiness.</p>
-              <p className="mt-5 font-hand text-xl text-[#8a5e4b]">singing · ukulele · small joyful breaks</p>
-            </div>
-            <div className="relative flex min-h-[300px] items-center justify-center bg-[#f4eee5] px-4 py-6 lg:col-span-4">
-              <div className="ukulele-art relative h-[285px] w-full max-w-[230px]">
-                <Image src="/portfolio/ukulele-illustration.png" alt="Hand-drawn wooden ukulele with four visible strings" fill sizes="(max-width: 1024px) 60vw, 230px" className="object-contain mix-blend-multiply" />
-                <span className="ukulele-string string-one" aria-hidden="true" />
-                <span className="ukulele-string string-two" aria-hidden="true" />
-                <span className="ukulele-string string-three" aria-hidden="true" />
-                <span className="ukulele-string string-four" aria-hidden="true" />
-              </div>
-              <span className="absolute right-4 top-4 rotate-6 font-hand text-lg text-[#9c604e]">strum gently</span>
-              <span className="absolute bottom-4 left-4 -rotate-6 font-hand text-2xl text-[#9c604e]" aria-hidden="true">♪</span>
-            </div>
-            <figure className="mx-auto w-full max-w-[220px] rotate-2 bg-white p-3 pb-5 shadow-[0_12px_25px_-18px_rgba(39,37,34,.45)] transition-transform duration-500 hover:rotate-0 hover:-translate-y-1 lg:col-span-3">
-              <div className="photo-placeholder flex aspect-[4/5] flex-col items-center justify-center gap-3 border border-dashed border-[#b9a995] px-3 text-center" role="img" aria-label="Replaceable placeholder for Tanvi's photo playing ukulele">
-                <Doodle kind="portrait" className="h-20 text-[#8a6c57]" />
-                <span className="font-hand text-lg text-[#766c62]">your ukulele photo goes here</span>
-              </div>
-              <figcaption className="mt-3 text-center font-hand text-lg text-[#625c55]">a song for the in-between moments</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <div className="mt-8 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-          <article className="paper-card paper-edge reveal relative bg-[#f2e4dc] p-6 md:p-8">
-            <SectionLabel>02 — chasing sunsets</SectionLabel>
-            <h3 className="mt-3 font-serif-display text-3xl text-[#34312f]">A photography journal</h3>
-            <p className="mt-3 max-w-xl leading-relaxed text-[#625c55]">I love capturing the sky as the day turns over. These frames are ready for my own sunrise and sunset photographs.</p>
-            <div className="mt-8 grid grid-cols-3 items-start gap-3 sm:gap-5">
-              {['sunrise', 'golden hour', 'last light'].map((caption, index) => (
-                <figure key={caption} className={`photo-polaroid ${index === 1 ? 'photo-polaroid-center' : ''}`}>
-                  <div className="photo-placeholder flex aspect-[4/5] flex-col items-center justify-center gap-2 border border-dashed border-[#b9a995] px-2 text-center" role="img" aria-label={`Replaceable placeholder for a ${caption} photograph`}>
-                    <Doodle kind="sun" className="w-full max-w-20 text-[#9c604e]" />
-                    <span className="font-hand text-sm text-[#766c62]">add a sky photo</span>
-                  </div>
-                  <figcaption className="pt-3 text-center font-hand text-base text-[#625c55]">{caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-            <p className="mt-5 text-xs tracking-[0.16em] text-[#766c62]">A FEW MOMENTS FROM MY CAMERA ROLL — TO BE ADDED</p>
-          </article>
-
-          <article className="paper-card paper-edge reveal relative bg-[#e5ebe2] p-6 md:p-8">
-            <SectionLabel>03 — a sketchbook habit</SectionLabel>
-            <h3 className="mt-3 font-serif-display text-3xl text-[#34312f]">Art, one page at a time</h3>
-            <p className="mt-3 leading-relaxed text-[#625c55]">Drawing portraits, sketching and painting are a lovely way to slow down and notice the little details.</p>
-            <div className="relative mt-7 flex min-h-[190px] items-center justify-center overflow-hidden bg-[#f5f2ea]">
-              <Doodle kind="portrait" className="h-32 text-[#8a6c57]" />
-              <Doodle kind="palette" className="absolute right-4 top-4 w-24 text-[#9c604e]" />
-              <span className="absolute bottom-3 left-4 rotate-[-4deg] font-hand text-lg text-[#766c62]">pencil, paper, patience</span>
-            </div>
-          </article>
-
-          <article className="paper-card paper-edge reveal relative bg-[#e8e5eb] p-6 md:p-8">
-            <SectionLabel>04 — a little book obsession</SectionLabel>
-            <h3 className="mt-3 font-serif-display text-3xl text-[#34312f]">Stories, mythology &amp; ideas</h3>
-            <p className="mt-3 leading-relaxed text-[#625c55]">I love reading, mythology, stories and following an interesting idea down a rabbit hole.</p>
-            <div className="book-shelf mt-8 flex min-h-[170px] items-end justify-center gap-3 border-b-[10px] border-[#aa9783] px-4 pb-0">
-              {[
-                { label: 'A myth to revisit', tone: 'book-sage' },
-                { label: 'A story to add', tone: 'book-peach' },
-                { label: 'Next on my list', tone: 'book-lavender' },
-              ].map((book) => (
-                <details className={`book-card ${book.tone}`} key={book.label}>
-                  <summary aria-label={`${book.label}: open book note`}>
-                    <span className="book-title">{book.label}</span>
-                    <span className="book-mark" aria-hidden="true" />
-                  </summary>
-                  <p className="book-note">A little space for a favourite title and the thought I want to keep from it.</p>
-                </details>
-              ))}
-            </div>
-            <p className="mt-7 font-hand text-lg text-[#766c62]">Tap a book to open a note — titles and quotes can be added when I choose them.</p>
-          </article>
-        </div>
-
-        <p className="reveal mt-14 text-center font-hand text-2xl text-[#766c62]">{beyond.closing}</p>
-      </div>
-    </section>
-  );
-}
 
 type Wish = {
   id: string;
@@ -594,6 +493,50 @@ export function Skills() {
                   </li>
                 ))}
               </ul>
+              {group.group === 'Design' ? (
+                <div className="mt-6 grid gap-4 lg:grid-cols-2" role="group" aria-label="Design tools">
+                  {[
+                    {
+                      name: 'Figma',
+                      description: 'UI/UX Design, Wireframing and Prototyping.',
+                      href: 'https://www.figma.com/',
+                      logo: '',
+                    },
+                    {
+                      name: 'Canva',
+                      description: 'Graphic Design, Presentations and Creative Visuals.',
+                      href: 'https://www.canva.com/',
+                      logo: '/canva-icon.svg',
+                    },
+                  ].map((tool) => (
+                    <a
+                      key={tool.name}
+                      href={tool.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex min-h-32 items-start gap-4 border border-[#34312f]/10 bg-[#fffaf1] p-4 shadow-[0_8px_18px_-14px_rgba(39,37,34,.5)] transition-transform duration-300 hover:-translate-y-1 hover:rotate-[-1deg] hover:shadow-[0_14px_24px_-14px_rgba(39,37,34,.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9c604e] motion-reduce:transition-none motion-reduce:hover:transform-none"
+                      aria-label={`${tool.name} official website (opens in a new tab)`}
+                    >
+                      <span className="grid size-12 shrink-0 place-items-center border border-[#e2dbd0] bg-white p-2">
+                        {tool.name === 'Figma' ? (
+                          <svg viewBox="0 0 38 57" width="24" height="36" aria-hidden="true">
+                            <path d="M19 19H9.5a9.5 9.5 0 0 1 0-19H19v19Z" fill="#F24E1E" />
+                            <path d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19V0Z" fill="#FF7262" />
+                            <path d="M19 38H9.5a9.5 9.5 0 0 1 0-19H19v19Z" fill="#A259FF" />
+                            <path d="M19 19h9.5a9.5 9.5 0 0 1 0 19H19V19Z" fill="#1ABCFE" />
+                            <path d="M19 38H9.5a9.5 9.5 0 0 0 0 19H19V38Z" fill="#0ACF83" />
+                          </svg>
+                        ) : <Image src={tool.logo} alt="" width={32} height={32} unoptimized />}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block font-serif-display text-xl text-[#34312f]">{tool.name}</span>
+                        <span className="mt-1 block text-sm leading-relaxed text-[#625c55]">{tool.description}</span>
+                        <span className="mt-2 inline-flex items-center gap-1 text-xs text-[#8a5e4b]">Visit site <span aria-hidden="true">↗</span></span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              ) : null}
             </article>
           ))}
         </div>
@@ -773,75 +716,6 @@ export function Projects() {
   );
 }
 
-const reservedCaseStudies = [
-  { slug: 'ai-recruiting-agent', number: '01' },
-  { slug: 'campburger-food-ordering', number: '02' },
-  { slug: 'biomedical-waste-management', number: '03' },
-  { slug: 'document-generator', number: '04' },
-];
-
-const futureCaseStudySections = [
-  'Problem statement',
-  'Research & observations',
-  'User personas & requirements',
-  'User flows & design decisions',
-  'Technical architecture & implementation',
-  'Challenges, learnings & results',
-];
-
-export function CaseStudies() {
-  const studies = reservedCaseStudies
-    .map((entry) => ({ ...entry, project: projects.find((project) => project.slug === entry.slug) }))
-    .filter((entry): entry is typeof entry & { project: (typeof projects)[number] } => Boolean(entry.project));
-
-  return (
-    <section id="case-studies" className="scroll-mt-24 px-5 py-24 md:px-8 md:py-32">
-      <div className="mx-auto max-w-6xl">
-        <div className="reveal flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <SectionLabel>project notes — the thinking behind the work</SectionLabel>
-            <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">Behind the Things I&apos;ve Built</h2>
-            <p className="mt-4 leading-relaxed text-neutral-600">Every project starts with a question. Here&apos;s where the thinking happens.</p>
-          </div>
-          <a href="#projects" className="hand-underline mb-1 font-hand text-lg text-neutral-700">Back to the project overview</a>
-        </div>
-
-        <div className="mt-14 grid gap-8 md:grid-cols-2 xl:grid-cols-4">
-          {studies.map(({ project, number }, index) => (
-            <article key={project.slug} className={`case-study-card paper-edge reveal relative ${index % 2 === 0 ? '-rotate-1' : 'rotate-1'}`} style={{ '--reveal-delay': `${index * 100}ms` } as React.CSSProperties}>
-              <span className="tape tape-pink absolute left-[18%] top-0 z-10 rotate-3" aria-hidden="true" />
-              <a href={`/projects/${project.slug}`} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9c604e]" aria-label={`View available project details for ${project.title}`}>
-                <div className={`case-cover case-cover-image project-background-${index}`}>
-                  <Image src={project.coverImage} alt={`${project.title} project screen`} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw" className="object-contain p-3" />
-                  <span className="case-cover-number">{number}</span>
-                </div>
-                <div className="case-study-copy">
-                  <p className="font-hand text-lg text-[#8a8580]">case file {number}</p>
-                  <h3 className="mt-1 font-serif-display text-2xl leading-snug text-neutral-900">{project.title}</h3>
-                  <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-neutral-600">{project.description}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${project.title} categories`}>
-                    {project.tags.slice(0, 3).map((tag) => <li className="case-tag" key={tag}>{tag}</li>)}
-                  </ul>
-                  <span className="mt-5 inline-flex items-center gap-2 border-b border-[#34312f] pb-1 text-sm text-[#34312f]">View available project details <span aria-hidden="true">↗</span></span>
-                </div>
-              </a>
-              <div className="px-5 pb-5">
-                <span className="case-coming-soon">Project file preview</span>
-                <details className="case-reserved mt-4">
-                  <summary>What&apos;s not documented here yet</summary>
-                  <ul className="mt-3 space-y-1.5 text-sm text-neutral-600">
-                    {futureCaseStudySections.map((topic) => <li key={topic}>— {topic}</li>)}
-                  </ul>
-                </details>
-              </div>
-            </article>
-          ))}
-        </div>
-        <p className="reveal mt-7 max-w-3xl text-sm leading-relaxed text-neutral-500">Detailed research, user flows, testing notes and outcomes are reserved for future updates; they are not invented in these previews.</p>
-      </div>
-    </section>
-  );
-}
 
 function ProjectBody({ project, index }: { project: (typeof projects)[number]; index: number }) {
   const tagTones = ['bg-[#F5EFE5]', 'bg-[#E9D18E]', 'bg-[#A9BBD0]', 'bg-[#D9AEB2]'] as const;
@@ -871,7 +745,7 @@ function ProjectBody({ project, index }: { project: (typeof projects)[number]; i
       </ul>
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
         <a href={`/projects/${project.slug}`} className="group inline-flex items-center gap-2 border-b border-neutral-900 pb-1 text-sm tracking-wide text-neutral-900 transition-colors hover:text-[#8a7a5c]">
-          View case study
+          Explore Case Study
           <svg width="16" height="16" viewBox="0 0 16 16" className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
             <path d="M2 8 H13 M9 3 L14 8 L9 13" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

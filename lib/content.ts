@@ -55,6 +55,12 @@ export const beyond = {
   closing: 'Stories, mythology and imagination.',
 };
 
+export const bookNotes = [
+  { label: 'A myth to revisit', tone: 'book-sage', title: '', author: '', thought: '', quote: '' },
+  { label: 'A story to add', tone: 'book-peach', title: '', author: '', thought: '', quote: '' },
+  { label: 'Next on my list', tone: 'book-lavender', title: '', author: '', thought: '', quote: '' },
+];
+
 export const currently = [
   {
     index: '01',
@@ -99,6 +105,26 @@ export const skills = [
   },
 ];
 
+export type CaseStudyDetails = {
+  projectType?: string;
+  duration?: string;
+  role?: string;
+  problem?: string;
+  users?: string;
+  existingProcess?: string;
+  solution?: string;
+  recruiterFlow?: string[];
+  candidateFlow?: string[];
+  informationArchitecture?: string[];
+  workflow?: string[];
+  features?: string[];
+  contributions?: string[];
+  technologies?: string[];
+  designDecisions?: string[];
+  learnings?: string;
+  reflection?: string;
+};
+
 export type Project = {
   slug: string;
   number: string;
@@ -112,68 +138,119 @@ export type Project = {
   size: 'large' | 'medium' | 'small';
   coverNote: string;
   coverImage: string;
+  caseStudy: CaseStudyDetails;
 };
 
 export const projects: Project[] = [
   {
     slug: 'ai-recruiting-agent',
     number: '01',
-    title: 'AI Recruiting Agent',
+    title: 'AI Recruiter Voice Agent',
     description:
-      'A recruitment assistant that supports resume parsing, candidate skill matching and job description generation.',
+      'A platform that helps recruiters set up interviews and gives candidates a voice-based AI interviewer to speak with.',
     contribution:
-      'Designed the end-to-end flow and built the application with Python REST APIs, FastAPI and a Next.js interface backed by Supabase and PostgreSQL.',
-    tags: ['Python', 'FastAPI', 'Next.js', 'Supabase', 'PostgreSQL'],
-    link: 'https://github.com/tanvibhadane75-web',
-    linkLabel: 'View on GitHub',
+      'My work focused on understanding the problem and user needs, UI/UX design, user flows, dashboards and frontend/product development.',
+    tags: ['Next.js', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'VAPI AI'],
+    link: 'https://github.com/tanvibhadane75-web/ai_recuriting_agent',
+    linkLabel: 'View project repository',
     size: 'large',
-    coverNote: 'a thoughtful match, made easier',
+    coverNote: 'a more organised first conversation',
     coverImage: '/project-covers/ai-recruiting.png',
+    caseStudy: {
+      projectType: 'Academic Team Project',
+      duration: 'Fourth Year – Semester 1',
+      role: 'UI/UX Designer & Researcher | Product Development',
+      problem: 'Recruiters spend time preparing first-round questions, arranging interviews and keeping track of candidate responses. The project explores how to make that first stage easier to organise.',
+      users: 'Recruiters who set up and review interviews, and candidates who complete a voice-based interview.',
+      existingProcess: 'Preparing questions, scheduling conversations and reviewing responses can leave recruiters managing several small tasks for each candidate.',
+      solution: 'A platform where recruiters create interviews, generate questions and share a link. Candidates use that link to meet a voice-based AI interviewer.',
+      recruiterFlow: ['Sign in', 'Dashboard', 'Create interview', 'Generate questions', 'Share link', 'Manage interviews', 'Review results'],
+      candidateFlow: ['Receive link', 'Read instructions', 'Start voice interview', 'Answer questions', 'Complete interview', 'View feedback'],
+      informationArchitecture: ['Recruiter dashboard', 'Create interview', 'Generate questions', 'Share interview link', 'Manage interviews', 'Results & feedback', 'Candidate instructions', 'Voice interview', 'Interview history', 'Profile & CV'],
+      features: [
+        'Recruiter dashboard and interview management',
+        'Create interviews and generate interview questions',
+        'Share a unique interview link with candidates',
+        'Voice-based AI interview experience for candidates',
+        'Interview results and feedback',
+        'Interview history, profile and CV upload for candidates',
+        'Interview credits and management tools',
+      ],
+      contributions: [
+        'Understanding the problem and user needs',
+        'UI/UX design and planning user flows',
+        'Designing dashboards and application screens',
+        'Frontend and product development',
+      ],
+      technologies: ['Next.js', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'VAPI AI', 'AI APIs'],
+    },
   },
   {
     slug: 'campburger-food-ordering',
     number: '02',
-    title: 'CampBurger — Food Ordering App',
+    title: 'CampBurger – Food Ordering App',
     description:
-      'A UI/UX project focused on a food ordering experience, including menu navigation, cart and checkout.',
+      'A food-ordering app concept focused on moving smoothly from browsing the menu to checkout.',
     contribution:
-      'Designed a clean, simple mobile ordering flow with a focus on smooth navigation between menu, cart and checkout.',
+      'Designed a simple mobile ordering flow, with clear movement between the menu, cart and checkout.',
     tags: ['Figma', 'UI/UX', 'Mobile'],
     link: 'https://www.figma.com/design/6dlNjMgQ3ocnTB9AhGPBCf/Camp-Burger',
     linkLabel: 'View in Figma',
     size: 'small',
     coverNote: 'a little more delight in every order',
     coverImage: '/project-covers/campburger.png',
+    caseStudy: {
+      projectType: 'UI/UX design project',
+      role: 'Designed the mobile ordering flow',
+      solution: 'A mobile food-ordering concept that guides people through the menu, cart and checkout.',
+      workflow: ['Browse menu', 'Review cart', 'Continue to checkout'],
+      features: ['Menu navigation', 'Cart', 'Checkout flow'],
+      technologies: ['Figma', 'Mobile UI/UX'],
+    },
   },
   {
     slug: 'biomedical-waste-management',
     number: '03',
     title: 'Smart Biomedical Waste Management System',
     description:
-      'Problem solved: Hospitals needed a reliable, traceable way to track biomedical waste instead of handling it manually. What we did: Developed a web-based portal for biomedical waste tracking across hospitals, using QR codes and a PostgreSQL database to store and manage data.',
+      'A web portal for tracking biomedical waste across hospitals with QR codes and a PostgreSQL database.',
     contribution:
       'Built role-based dashboards for administrators, hospital staff and drivers.',
     futureScope:
-      'Add real-time alerts, compliance reports and analytics, and scale the portal to more hospitals.',
+      'Possible next steps include real-time alerts, compliance reports, analytics and support for more hospitals.',
     tags: ['Python', 'REST APIs', 'PostgreSQL', 'QR Code Integration', 'Vercel'],
     size: 'medium',
     coverNote: 'making every handoff count',
     coverImage: '/project-covers/biomedical-waste.png',
+    caseStudy: {
+      problem: 'Hospitals need a reliable way to trace biomedical waste instead of relying on manual tracking.',
+      users: 'The existing project includes separate dashboards for administrators, hospital staff and drivers.',
+      solution: 'A web-based portal uses QR codes to support waste tracking between hospitals and stores its records in PostgreSQL.',
+      features: ['QR-code-supported waste tracking', 'Role-based dashboards for administrators, hospital staff and drivers', 'PostgreSQL data storage'],
+      technologies: ['Python', 'REST APIs', 'PostgreSQL', 'QR code integration', 'Vercel'],
+    },
   },
   {
     slug: 'document-generator',
     number: '04',
     title: 'Document Generator',
     description:
-      'An application developed to automate Bonafide Certificates, Leaving Certificates and Form 15A generation using student roll numbers.',
+      'A college application that generates Bonafide Certificates, Leaving Certificates and Form 15A using student roll numbers.',
     contribution:
-      'Built the full web application and database, automating a repetitive college administrative workflow end to end.',
+      'The existing project notes describe my contribution as building the web application and database for this document-generation workflow.',
     tags: ['HTML', 'CSS', 'Bootstrap', 'PHP', 'MySQL'],
     link: 'https://github.com/Student-section-project/DocumentGenerator',
-    linkLabel: 'View on GitHub',
+    linkLabel: 'View project repository',
     size: 'medium',
     coverNote: 'less repetition, more room to focus',
     coverImage: '/project-covers/document-generator.png',
+    caseStudy: {
+      problem: 'Creating these college documents manually can involve repeating the same information for each student.',
+      solution: 'The application uses a student roll number to generate Bonafide Certificates, Leaving Certificates and Form 15A.',
+      workflow: ['Enter a student roll number', 'Generate the required document'],
+      features: ['Bonafide Certificate generation', 'Leaving Certificate generation', 'Form 15A generation'],
+      technologies: ['HTML', 'CSS', 'Bootstrap', 'PHP', 'MySQL'],
+    },
   },
 ];
 

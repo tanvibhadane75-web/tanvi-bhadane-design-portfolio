@@ -255,7 +255,6 @@ main > section a:not([class*="bg-"]):not(.quick-link) {
 main > section .paper-card,
 main > section .sticky-note,
 main > section .quick-link,
-main > section .case-study-card,
 main > section .hero-polaroid {
   color: #34312f;
 }
@@ -275,11 +274,6 @@ main > section .quick-link h2,
 main > section .quick-link h3,
 main > section .quick-link p,
 main > section .quick-link a,
-main > section .case-study-card h1,
-main > section .case-study-card h2,
-main > section .case-study-card h3,
-main > section .case-study-card p,
-main > section .case-study-card a,
 main > section .hero-polaroid h1,
 main > section .hero-polaroid h2,
 main > section .hero-polaroid h3,
@@ -693,43 +687,7 @@ main > section .resume-paper a {
 .project-background-1 { background-color: var(--soft-lavender); }
 .project-background-2 { background-color: var(--sage); }
 .project-background-3 { background-color: var(--powder-blue); }
-.case-study-card {
-  overflow: hidden;
-  border: 1px solid rgba(126, 112, 92, 0.18);
-  background: #fffefb;
-  box-shadow: 0 12px 30px -22px rgba(39, 37, 34, 0.42);
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 420ms ease;
-}
-.case-study-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 22px 38px -24px rgba(39, 37, 34, 0.36);
-}
-.case-cover {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  min-height: 210px;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(126, 112, 92, 0.16);
-}
-.case-cover-number {
-  position: absolute;
-  left: 12px;
-  top: 12px;
-  z-index: 1;
-  border: 1px solid rgba(126, 112, 92, 0.22);
-  background: rgba(255, 254, 251, 0.9);
-  padding: 2px 8px;
-  font-family: var(--font-hand), cursive;
-  font-size: 18px;
-  color: #3B3632;
-}
-.case-cover-image img { transition: transform 500ms ease; }
-.case-study-card:hover .case-cover-image img { transform: scale(1.035); }
-.case-study-copy { padding: 20px; }
 .case-tag { border: 1px solid #e2dbd0; background: #FAF6EF; padding: 5px 9px; font-size: 11px; color: #625c55; }
-.case-coming-soon { display: inline-block; border: 1px dashed #c9a98c; background: #fff5e8; padding: 8px 11px; color: #8b563e; font-family: var(--font-hand), cursive; font-size: 17px; transform: rotate(-1deg); }
-.case-reserved summary { cursor: pointer; color: #79726a; font-size: 13px; text-decoration: underline; text-decoration-color: #d5cabb; text-underline-offset: 4px; }
-.case-reserved summary:focus-visible { outline: 2px solid #8c6953; outline-offset: 4px; }
 .wish-dialog-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 20px; background: rgba(39, 37, 34, .42); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .wish-dialog { position: relative; width: min(100%, 460px); padding: 34px; background: #fffefb; box-shadow: 0 28px 70px -30px rgba(25, 23, 20, .5); animation: note-open 260ms ease both; }
 
@@ -987,12 +945,13 @@ main > section .resume-paper a {
 }
 
 @media (max-width: 640px) {
-  .case-cover { min-height: 210px; }
   .wish-dialog { padding: 28px 24px; }
+  .book-shelf .book-card:first-child .book-note { left: 0; transform: none; }
+  .book-shelf .book-card:last-child .book-note { right: 0; left: auto; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .case-study-card, .journal-signoff, .wish-dialog, .jar-glass, .jar-shake, .project-visual, .project-cover img, .wish-note-featured, .wish-note-visitor { animation: none; transition: none; }
-  .case-study-card:hover, .project-visual:hover { transform: none; }
+  .journal-signoff, .wish-dialog, .jar-glass, .jar-shake, .project-visual, .project-cover img, .wish-note-featured, .wish-note-visitor { animation: none; transition: none; }
+  .project-visual:hover { transform: none; }
 }
 
 .case-file {
@@ -1010,8 +969,13 @@ main > section .resume-paper a {
   color: #e6c7a8;
 }
 .case-file .case-note h2,
-.case-file .case-note p {
+.case-file .case-note h3,
+.case-file .case-note p,
+.case-file .case-editable-note p {
   color: #34312f;
+}
+.case-file .case-editable-note p:last-child {
+  color: #766c62;
 }
 
 /* About me — scrapbook photo wall */
