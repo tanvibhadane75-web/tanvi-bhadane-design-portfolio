@@ -35,7 +35,7 @@ function useLayout(): Layout {
   return useSyncExternalStore(
     subscribeToLayout,
     () => (window.matchMedia('(min-width: 768px)').matches ? 'desktop' : 'mobile'),
-    // Server snapshot: default to 'mobile' — safer for hydration on mobile-first devices
+    // Server snapshot defaults to mobile for hydration on mobile-first devices
     () => 'mobile',
   );
 }
