@@ -3,8 +3,6 @@ import {
   About,
   AchievementsAndActivities,
   BackToTop,
-  Beyond,
-  CaseStudies,
   Certifications,
   Contact,
   Currently,
@@ -14,6 +12,7 @@ import {
   Resume,
   Skills,
 } from '@/components/sections';
+import { BeyondSection } from '@/components/beyond-section';
 import { RevealInit } from '@/hooks/use-reveal';
 
 export default function Home() {
@@ -25,14 +24,13 @@ export default function Home() {
         <Hero />
         <About />
         <Projects />
-        <CaseStudies />
         <Skills />
         <Certifications />
         <Currently />
         <Resume />
         <AchievementsAndActivities />
         <DreamWishJar />
-        <Beyond />
+        <BeyondSection />
         <Contact />
       </main>
       <BackToTop />
