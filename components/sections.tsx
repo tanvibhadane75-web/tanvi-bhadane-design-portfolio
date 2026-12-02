@@ -31,7 +31,7 @@ export function Hero() {
             <p className="hero-kraft-label">FIELD NOTES <span aria-hidden="true">/</span> A PERSONAL JOURNAL</p>
             <p className="hero-availability mt-6 inline-flex items-center gap-2 rounded-full border border-[#a8b8a0] bg-[#e9efe6] px-3 py-1.5 text-xs font-medium tracking-wide text-[#4f6550]">
               <span className="size-2 rounded-full bg-[#728c70]" aria-hidden="true" />
-              Open to opportunities
+              Open to junior opportunities
             </p>
             <h1 className="mt-4 font-hand text-[clamp(3.6rem,7.1vw,6.5rem)] leading-[0.9] text-[#34312f]">{hero.intro[0]}</h1>
             <p className="mt-5 max-w-xl font-serif-display text-2xl leading-snug text-[#625c55] md:text-3xl">{hero.intro[1]}</p>
@@ -41,8 +41,8 @@ export function Hero() {
               <a href="#projects" className="inline-flex min-h-11 items-center gap-2 bg-[#34312f] px-5 py-3 text-sm tracking-wide text-white transition-colors hover:bg-[#b77c64]">
                 Explore my work <span aria-hidden="true">↘</span>
               </a>
-              <a href="#about" className="inline-flex min-h-11 items-center border border-[#cfc3b4] bg-[#fffdf8] px-5 py-3 text-sm tracking-wide text-[#34312f] transition-colors hover:border-[#b77c64]">
-                Get to know me
+              <a href="/Tanvi_Bhadane_CV_(2).pdf" download="Tanvi-Bhadane-CV.pdf" className="inline-flex min-h-11 items-center border border-[#cfc3b4] bg-[#fffdf8] px-5 py-3 text-sm tracking-wide text-[#34312f] transition-colors hover:border-[#b77c64]">
+                Download Resume
               </a>
             </div>
             <p className="mt-6 font-hand text-base text-[#8a6c57]">Pune, India <span aria-hidden="true">·</span> collecting ideas</p>
@@ -143,10 +143,16 @@ export function About() {
               <p className="font-hand text-lg text-[#8a5e4b]">a note about the path so far</p>
               <h3 className="mt-2 font-serif-display text-2xl md:text-3xl">Design, technology and the joy of figuring things out.</h3>
               <p className="mt-4 leading-relaxed">
-                I&apos;m Tanvi Bhadane, an engineering graduate interested in design, technology and creative problem-solving. I like understanding people and turning ideas into useful digital experiences.
+                It started with building things. My Diploma in Information Technology at Government Polytechnic Nashik gave me my first real hands-on time with code, and my B.Tech in Electronics and Telecommunication Engineering at VIIT Pune widened the picture.
               </p>
               <p className="mt-4 leading-relaxed">
-                My journey began with a Diploma in Information Technology from Government Polytechnic Nashik, followed by a B.Tech in Electronics and Telecommunication Engineering from VIIT Pune. Along the way, I gained web development internship experience, served as Design Head at I2IC and volunteered with NSS.
+                During my web development internship I worked on features real people would use, and I kept noticing that the hardest part was rarely the code. It was understanding what people were trying to do, and why something felt confusing to them.
+              </p>
+              <p className="mt-4 leading-relaxed">
+                My data analyst internship at VidyaOps Labs showed me how much clearer decisions become once messy information is cleaned and presented well. As Design Head at I2IC I started thinking about how ideas reach an audience, and my NSS volunteering kept reminding me that every tool is built for someone.
+              </p>
+              <p className="mt-4 leading-relaxed">
+                That is why I&apos;m now exploring UX/UI and product design. I want to keep asking why people act the way they do, then shape digital products around the answer.
               </p>
             </article>
           </div>
@@ -462,7 +468,7 @@ export function Skills() {
       <div className="mx-auto max-w-6xl">
         <div className="reveal flex flex-wrap items-end justify-between gap-4">
           <div>
-            <SectionLabel>chapter four — the toolkit</SectionLabel>
+            <SectionLabel>chapter three — the toolkit</SectionLabel>
             <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">Things in my creative toolbox.</h2>
           </div>
           <p className="font-hand text-xl">no percentages, no bars — just honest lists</p>
@@ -555,7 +561,7 @@ export function Certifications() {
         {/* Section header */}
         <div className="reveal relative flex flex-wrap items-end justify-between gap-5">
           <div>
-            <SectionLabel>chapter four-b — always learning</SectionLabel>
+            <SectionLabel>chapter four — always learning</SectionLabel>
             <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">
               Little Things I&apos;ve Learned.
             </h2>
@@ -692,7 +698,7 @@ export function Projects() {
         <div className="reveal max-w-2xl">
           <SectionLabel>chapter two — selected projects</SectionLabel>
           <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">Things I&apos;ve made along the way.</h2>
-          <p className="mt-4 leading-relaxed text-neutral-600">A few projects from my notebooks, each a different mix of design, data and development. <a className="hand-underline transition-colors hover:text-[#a9523d]" href="#case-studies">Browse the project files</a>.</p>
+          <p className="mt-4 leading-relaxed text-neutral-600">A few projects from my notebooks, each a different mix of design, data and development.</p>
         </div>
 
         <div className="mt-16 space-y-16">
@@ -910,13 +916,14 @@ export function Contact() {
         <h2 className="reveal mt-4 font-serif-display text-4xl leading-tight text-neutral-900 md:text-6xl">
           {contact.heading}
         </h2>
+        <p className="reveal mt-6 text-lg leading-relaxed text-neutral-600">{contact.intro}</p>
 
         <div className="reveal mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-8">
           <a
             href={`mailto:${profile.email}`}
             className="group inline-flex items-center gap-2 border-b border-neutral-900 pb-1 text-neutral-900 transition-colors hover:text-[#8a7a5c]"
           >
-            {profile.email}
+            Email Me<span className="sr-only"> ({profile.email})</span>
           </a>
           <a
             href={profile.linkedin}
@@ -924,7 +931,7 @@ export function Contact() {
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 border-b border-neutral-900 pb-1 text-neutral-900 transition-colors hover:text-[#8a7a5c]"
           >
-            LinkedIn<span className="sr-only">(opens in a new tab)</span>
+            Connect on LinkedIn<span className="sr-only">(opens in a new tab)</span>
           </a>
           <a
             href={profile.github}
@@ -932,7 +939,14 @@ export function Contact() {
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 border-b border-neutral-900 pb-1 text-neutral-900 transition-colors hover:text-[#8a7a5c]"
           >
-            GitHub<span className="sr-only">(opens in a new tab)</span>
+            View GitHub<span className="sr-only">(opens in a new tab)</span>
+          </a>
+          <a
+            href="/Tanvi_Bhadane_CV_(2).pdf"
+            download="Tanvi-Bhadane-CV.pdf"
+            className="group inline-flex items-center gap-2 border-b border-neutral-900 pb-1 text-neutral-900 transition-colors hover:text-[#8a7a5c]"
+          >
+            Download Resume
           </a>
         </div>
 

@@ -13,8 +13,8 @@ export const hero = {
   heading: "Hello, I'm Tanvi!",
   intro: [
     "Hello, I'm Tanvi!",
-    'A curious mind, a creative heart.',
-    'I\'m an Electronics and Telecommunication engineering graduate drawn to design, technology and creative problem-solving. I enjoy understanding a challenge and turning ideas into clear, useful digital experiences.',
+    'An engineering graduate curious about people, products and design.',
+    'I like understanding why people do things the way they do, spotting little problems and figuring out how to make things work better. With a background in engineering, data analysis and web development, I\'m exploring the world of UX/UI and product design — where curiosity meets problem-solving.',
   ],
   status:
     'Currently learning data analytics, exploring UI/UX and looking for opportunities to grow, create and learn.',
@@ -54,12 +54,6 @@ export const beyond = {
   ],
   closing: 'Stories, mythology and imagination.',
 };
-
-export const bookNotes = [
-  { label: 'A myth to revisit', tone: 'book-sage', title: '', author: '', thought: '', quote: '' },
-  { label: 'A story to add', tone: 'book-peach', title: '', author: '', thought: '', quote: '' },
-  { label: 'Next on my list', tone: 'book-lavender', title: '', author: '', thought: '', quote: '' },
-];
 
 export const currently = [
   {
@@ -123,6 +117,7 @@ export type CaseStudyDetails = {
   designDecisions?: string[];
   learnings?: string;
   reflection?: string;
+  visuals?: { src: string; alt: string; caption: string }[];
 };
 
 export type Project = {
@@ -147,9 +142,9 @@ export const projects: Project[] = [
     number: '01',
     title: 'AI Recruiter Voice Agent',
     description:
-      'A platform that helps recruiters set up interviews and gives candidates a voice-based AI interviewer to speak with.',
+      'What if a first interview felt more organised for both recruiters and candidates? This project explored a platform where recruiters set up interviews and candidates speak with a voice-based AI interviewer.',
     contribution:
-      'My work focused on understanding the problem and user needs, UI/UX design, user flows, dashboards and frontend/product development.',
+      'My part was understanding the problem, UI/UX design, user flows, dashboards and frontend product development. The AI and backend systems were built by the wider team.',
     tags: ['Next.js', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'VAPI AI'],
     link: 'https://github.com/tanvibhadane75-web/ai_recuriting_agent',
     linkLabel: 'View project repository',
@@ -183,6 +178,7 @@ export const projects: Project[] = [
         'Frontend and product development',
       ],
       technologies: ['Next.js', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'VAPI AI', 'AI APIs'],
+      learnings: 'Recruiters and candidates arrive at the same link from very different places, so each flow had to make sense on its own. Mapping both journeys before drawing screens helped me see where their needs overlapped, and where the interface should stay out of the way.',
     },
   },
   {
@@ -190,7 +186,7 @@ export const projects: Project[] = [
     number: '02',
     title: 'CampBurger – Food Ordering App',
     description:
-      'A food-ordering app concept focused on moving smoothly from browsing the menu to checkout.',
+      'Ordering food should feel quick and clear. This concept explores a mobile flow that takes someone from browsing the menu to checkout.',
     contribution:
       'Designed a simple mobile ordering flow, with clear movement between the menu, cart and checkout.',
     tags: ['Figma', 'UI/UX', 'Mobile'],
@@ -213,7 +209,7 @@ export const projects: Project[] = [
     number: '03',
     title: 'Smart Biomedical Waste Management System',
     description:
-      'A web portal for tracking biomedical waste across hospitals with QR codes and a PostgreSQL database.',
+      'Every handoff of biomedical waste matters. This web portal uses QR codes and a PostgreSQL database to keep the trail clear across hospitals.',
     contribution:
       'Built role-based dashboards for administrators, hospital staff and drivers.',
     futureScope:
@@ -235,9 +231,9 @@ export const projects: Project[] = [
     number: '04',
     title: 'Document Generator',
     description:
-      'A college application that generates Bonafide Certificates, Leaving Certificates and Form 15A using student roll numbers.',
+      'Typing the same student details again for every certificate takes time. This college application generates Bonafide Certificates, Leaving Certificates and Form 15A from a student roll number.',
     contribution:
-      'The existing project notes describe my contribution as building the web application and database for this document-generation workflow.',
+      'I built the web application and database behind this document-generation workflow.',
     tags: ['HTML', 'CSS', 'Bootstrap', 'PHP', 'MySQL'],
     link: 'https://github.com/Student-section-project/DocumentGenerator',
     linkLabel: 'View project repository',
@@ -326,6 +322,7 @@ export const certifications = [
 ];
 
 export const contact = {
-  heading: "Have something in mind? Let's connect.",
+  heading: "Have an opportunity or an idea? Let's connect!",
+  intro: "I'm always happy to meet curious people, explore interesting ideas and hear about opportunities where I can learn and contribute.",
   closingNote: 'Thanks for reading this far — it means a lot.',
 };

@@ -141,7 +141,6 @@ export function BeyondSection() {
             <SectionLabel>chapter seven — beyond the screen</SectionLabel>
             <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">{beyond.heading}</h2>
           </div>
-          <p className="max-w-sm font-hand text-xl text-[#d5cec5]">A few things that make me, me.</p>
         </header>
 
         <article className="paper-card paper-edge reveal relative mt-12 overflow-hidden p-6 md:p-9">
@@ -151,7 +150,7 @@ export function BeyondSection() {
               <SectionLabel>01 — music is my happy place</SectionLabel>
               <h3 className="mt-3 font-serif-display text-3xl text-[#34312f] md:text-4xl">A little ukulele, a little singing.</h3>
               <p className="mt-4 leading-relaxed text-[#625c55]">Some feelings are better expressed through music. A little music, a little singing, a lot of happiness.</p>
-              <p className="mt-5 font-hand text-xl text-[#8a5e4b]">Strum gently. · Little joyful breaks. · A song for the in-between moments.</p>
+              <p className="mt-5 font-hand text-xl text-[#8a5e4b]">Little joyful breaks. · A song for the in-between moments.</p>
             </div>
             <PhotoGrid indices={musicPhotoIndices} onOpen={openPhoto} layout="single" />
           </div>
