@@ -51,8 +51,7 @@ export async function GET() {
   const { data, error } = await supabase
     .from('dream_wishes')
     .select(wishFields)
-    .order('created_at', { ascending: false })
-    .limit(12);
+    .order('created_at', { ascending: false });
 
   if (error) {
     console.error('dream wishes read failed', error);

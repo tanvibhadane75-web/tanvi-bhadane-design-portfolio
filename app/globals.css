@@ -485,6 +485,16 @@ main > section .resume-paper a {
 button.dream-star { cursor: pointer; transition: transform 300ms ease; }
 button.dream-star:hover { z-index: 4; transform: translate(-50%, -50%) rotate(var(--star-rotate, 0deg)) scale(1.15); }
 button.dream-star:focus-visible { outline: 2px solid #8c6953; outline-offset: 3px; }
+.dream-star-new { animation: dream-star-arrive 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.dream-star-new svg { filter: drop-shadow(0 0 6px rgba(233, 209, 142, 0.95)); }
+@keyframes dream-star-arrive {
+  0% { opacity: 0; transform: translate(-50%, -140%) rotate(var(--star-rotate, 0deg)) scale(0.6); }
+  70% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--star-rotate, 0deg)) scale(1.12); }
+  100% { transform: translate(-50%, -50%) rotate(var(--star-rotate, 0deg)) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dream-star-new { animation: none; }
+}
 .picked-star {
   position: absolute;
   left: 50%;

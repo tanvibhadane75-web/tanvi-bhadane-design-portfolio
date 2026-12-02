@@ -4,7 +4,7 @@ export const profile = {
   role: 'Engineering graduate — technology, data & design',
   email: 'tanvibhadane75@gmail.com',
   phone: '+91 9356933719',
-  linkedin: 'https://www.linkedin.com/in/tanvi-bhadane',
+  linkedin: 'https://www.linkedin.com/in/tanvi-bhadane-b22907293/',
   github: 'https://github.com/tanvibhadane75-web',
   location: 'Pune, India',
 };
@@ -24,7 +24,8 @@ export const hero = {
 export type DoodleKind = 'strings' | 'ukulele' | 'portrait' | 'palette' | 'sun' | 'book' | 'sparkle';
 
 export const beyond = {
-  heading: 'A few things that make me, me.',
+  heading: 'Beyond the Screen',
+  subtitle: "A few things I enjoy when I'm not exploring ideas, designing or figuring things out.",
   groups: [
     {
       id: 'music',
