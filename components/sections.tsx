@@ -1062,8 +1062,7 @@ export function Contact() {
           {profile.phone ? (
             <div className="contact-card paper-card paper-edge relative bg-[#EAF3EC] p-6 sm:col-span-2 rotate-[0.4deg] transition-transform duration-300 hover:-translate-y-1 hover:rotate-0 motion-reduce:transition-none">
               <span className="tape tape-pink -top-3 right-10 rotate-2" aria-hidden="true" />
-              <span className="block font-hand text-lg text-[#4f6550]">a little hello, any time</span>
-              <span className="mt-1 block font-serif-display text-2xl text-neutral-900">Call / WhatsApp Me</span>
+              <span className="block font-serif-display text-2xl text-neutral-900">Call / WhatsApp Me</span>
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <a
                   href={phoneHref}
