@@ -134,13 +134,7 @@ export function About() {
         </header>
 
         <div className="mt-14">
-          <div className="reveal max-w-2xl">
-            <h3 className="font-serif-display text-3xl md:text-4xl">Little moments, big memories.</h3>
-            <p className="mt-3 leading-relaxed text-neutral-600">A few snapshots from the places, people and experiences that have been part of my journey.</p>
-          </div>
-          <div className="mt-10">
-            <PhotoWall />
-          </div>
+          <PhotoWall />
         </div>
 
         <div className="mt-14 grid items-start gap-10 lg:grid-cols-[1.18fr_0.82fr] lg:gap-12">
