@@ -471,6 +471,40 @@ main > section .resume-paper a {
 }
 .jar-stage:hover .jar-glass { transform: translateY(-4px) rotate(1deg); }
 .jar-shake { animation: jar-shake 560ms ease-in-out; }
+.dream-star {
+  position: absolute;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translate(-50%, -50%) rotate(var(--star-rotate, 0deg));
+}
+.dream-star svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 2px rgba(52, 49, 47, 0.16)); }
+button.dream-star { cursor: pointer; transition: transform 300ms ease; }
+button.dream-star:hover { z-index: 4; transform: translate(-50%, -50%) rotate(var(--star-rotate, 0deg)) scale(1.15); }
+button.dream-star:focus-visible { outline: 2px solid #8c6953; outline-offset: 3px; }
+.picked-star {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  z-index: 6;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  pointer-events: none;
+  animation: picked-star-float 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes picked-star-float {
+  0% { opacity: 0; transform: translateY(130px) scale(0.6) rotate(-20deg); }
+  40% { opacity: 1; transform: translateY(-4px) scale(1.05) rotate(8deg); }
+  100% { opacity: 0; transform: translateY(-40px) scale(1) rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .picked-star { animation: none; opacity: 1; }
+  button.dream-star { transition: none; }
+}
 @keyframes jar-shake {
   0%, 100% { transform: rotate(0); }
   25% { transform: rotate(-2deg); }

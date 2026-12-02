@@ -190,7 +190,7 @@ export function PhotoWall() {
 
       <div
         ref={wallRef}
-        className="photo-wall relative h-[46rem] w-full rounded-sm md:h-[41rem]"
+        className="photo-wall relative h-[60rem] w-full rounded-sm md:h-[41rem]"
         role="group"
         aria-label="Scrapbook wall of photographs of Tanvi"
         aria-describedby="photo-wall-help"
