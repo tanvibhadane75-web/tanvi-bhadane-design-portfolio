@@ -134,13 +134,7 @@ export function About() {
         </header>
 
         <div className="mt-14">
-          <div className="reveal max-w-2xl">
-            <h3 className="font-serif-display text-3xl md:text-4xl">Little moments, big memories.</h3>
-            <p className="mt-3 leading-relaxed text-neutral-600">A few snapshots from the places, people and experiences that have been part of my journey.</p>
-          </div>
-          <div className="mt-10">
-            <PhotoWall />
-          </div>
+          <PhotoWall />
         </div>
 
         <div className="mt-14 grid items-start gap-10 lg:grid-cols-[1.18fr_0.82fr] lg:gap-12">
@@ -226,12 +220,21 @@ const featuredWishEntry: Wish = { id: 'tanvi-featured-wish', name: 'Tanvi', dest
 
 const starColors = ['#F4C7D3', '#D9CCEB', '#BFD7EA', '#F7E7A1', '#F6CBAE', '#FFF3DF'];
 
-const jarStars = Array.from({ length: 26 }, (_, index) => ({
-  x: 12 + ((index * 37) % 72),
-  y: 10 + ((index * 53) % 70),
-  rotate: ((index * 47) % 60) - 30,
-  color: starColors[index % starColors.length],
-}));
+function hashText(value: string) {
+  let hash = 0;
+  for (let index = 0; index < value.length; index += 1) hash = (hash * 31 + value.charCodeAt(index)) | 0;
+  return Math.abs(hash);
+}
+
+function jarStarLayout(wishId: string) {
+  const hash = hashText(wishId);
+  return {
+    x: 12 + (hash % 72),
+    y: 14 + (Math.floor(hash / 72) % 60),
+    rotate: (Math.floor(hash / 4320) % 60) - 30,
+    color: starColors[Math.floor(hash / 7) % starColors.length],
+  };
+}
 
 function containsDevanagari(value: string) {
   return /[\u0900-\u097f]/.test(value);
@@ -247,9 +250,12 @@ export function DreamWishJar() {
   const [selectedWish, setSelectedWish] = useState<Wish | null>(null);
   const [isPicking, setIsPicking] = useState(false);
   const [pickedStarColor, setPickedStarColor] = useState(starColors[0]);
+  const [newWishId, setNewWishId] = useState<string | null>(null);
+  const [showAllWishes, setShowAllWishes] = useState(false);
   const { data: wishData, error: wishError, isLoading, mutate } = useSWR<WishResponse>('/api/wishes', fetchWishes);
   const wishes = wishData?.wishes ?? [];
   const jarWishes = [featuredWishEntry, ...wishes];
+  const visibleWishes = showAllWishes ? wishes : wishes.slice(0, 6);
   const displayStatus = status || (wishError ? 'The jar is resting offline for a moment. You can still leave your wish.' : '');
   const wishTriggerRef = useRef<HTMLButtonElement | null>(null);
   const wishCloseRef = useRef<HTMLButtonElement | null>(null);
@@ -272,15 +278,20 @@ export function DreamWishJar() {
     };
   }, [selectedWish]);
 
-  function pickLuckyStar(trigger: HTMLButtonElement | null) {
-    const chosenWish = jarWishes[Math.floor(Math.random() * jarWishes.length)];
+  function revealWish(wish: Wish, trigger: HTMLButtonElement | null, color: string) {
+    if (isPicking) return;
     if (trigger) wishTriggerRef.current = trigger;
-    setPickedStarColor(starColors[Math.floor(Math.random() * starColors.length)]);
+    setPickedStarColor(color);
     setIsPicking(true);
     window.setTimeout(() => {
       setIsPicking(false);
-      setSelectedWish(chosenWish);
+      setSelectedWish(wish);
     }, 1100);
+  }
+
+  function pickLuckyStar(trigger: HTMLButtonElement | null) {
+    const chosenWish = jarWishes[Math.floor(Math.random() * jarWishes.length)];
+    revealWish(chosenWish, trigger, starColors[Math.floor(Math.random() * starColors.length)]);
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -306,10 +317,13 @@ export function DreamWishJar() {
       }), { revalidate: false });
       setForm({ name: '', destination: '', message: '', website: '' });
       setStartedAt(Date.now());
+      const savedWishId = payload.wish.id;
       setIsDropping(true);
-      setStatus('Your little wish is now in the jar!');
+      setNewWishId(savedWishId);
+      setStatus('Your little wish has found a home in the jar. ♡');
       setStatusKind('success');
       window.setTimeout(() => setIsDropping(false), 1200);
+      window.setTimeout(() => setNewWishId((current) => (current === savedWishId ? null : current)), 4000);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : 'Your wish could not be added right now.');
       setStatusKind('error');
@@ -324,7 +338,7 @@ export function DreamWishJar() {
         <div className="reveal max-w-2xl">
           <SectionLabel>chapter seven — a little something for the guestbook</SectionLabel>
           <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">A jar full of dreams.</h2>
-          <p className="wish-subtitle mt-2 font-hand text-2xl text-[#E9D18E]">Little wishes, big plans and a few things I&apos;m hoping to make happen.</p>
+          <p className="wish-subtitle mt-2 font-hand text-2xl text-[#E9D18E]">Everyone has somewhere they&apos;ve dreamed of going. Leave a little wish and let it become a star in this jar.</p>
         </div>
 
         <div className="mt-14 grid items-center gap-16 md:grid-cols-2 md:gap-20">
@@ -337,27 +351,17 @@ export function DreamWishJar() {
               <div className={`jar-glass ${isDropping ? 'jar-shake' : ''}`}>
                 <div className="jar-neck" />
                 <div className="jar-lid" />
-                {jarStars.map((star, index) => {
+                {jarWishes.map((wish) => {
+                  const star = jarStarLayout(wish.id);
                   const style = { left: `${star.x}%`, top: `${star.y}%`, '--star-rotate': `${star.rotate}deg` } as React.CSSProperties;
-                  const wish = jarWishes[index];
-                  if (!wish) {
-                    return (
-                      <span key={`decorative-star-${index}`} className="dream-star" style={style} aria-hidden="true">
-                        <OrigamiStar color={star.color} />
-                      </span>
-                    );
-                  }
                   return (
                     <button
                       key={`jar-star-${wish.id}`}
                       type="button"
-                      className="dream-star"
+                      className={`dream-star ${wish.id === newWishId ? 'dream-star-new' : ''}`}
                       style={style}
                       aria-label={`Read the wish for ${wish.destination}${wish.name ? ` from ${wish.name}` : ''}`}
-                      onClick={(event) => {
-                        wishTriggerRef.current = event.currentTarget;
-                        setSelectedWish(wish);
-                      }}
+                      onClick={(event) => revealWish(wish, event.currentTarget, star.color)}
                     >
                       <OrigamiStar color={star.color} />
                     </button>
@@ -375,7 +379,10 @@ export function DreamWishJar() {
               >
                 Pick a lucky star <span aria-hidden="true">✨</span>
               </button>
-              <p className="max-w-xs font-hand text-lg text-[#8a8580]">Some dreams are too little to announce, so I keep them in stars.</p>
+              {wishes.length > 0 ? (
+                <p className="font-hand text-xl text-neutral-700">{`${wishes.length} little ${wishes.length === 1 ? 'wish' : 'wishes'} collected ✨`}</p>
+              ) : null}
+              <p className="max-w-xs font-hand text-lg text-[#8a8580]">Some dreams are too little to announce, so we keep them in stars.</p>
             </div>
             {wishes.length === 0 && !isLoading ? (
               <p className="mt-5 text-center font-hand text-lg text-[#8a8580]">Be the first visitor to add a little note.</p>
@@ -427,7 +434,7 @@ export function DreamWishJar() {
                 disabled={isSubmitting}
                 className="w-full bg-neutral-900 px-5 py-3 text-sm tracking-wide text-white transition-colors hover:bg-[#8a7a5c] disabled:cursor-wait disabled:opacity-60"
               >
-                {isSubmitting ? 'Adding your wish...' : 'Drop your wish in the jar'}
+                {isSubmitting ? 'Adding your wish...' : 'Drop your wish in the jar ✨'}
               </button>
               <p aria-live="polite" className={`min-h-5 text-sm ${statusKind === 'error' ? 'text-[#a44a3a]' : statusKind === 'success' ? 'text-[#657d65]' : 'text-neutral-500'}`}>
                 {displayStatus}
@@ -443,7 +450,7 @@ export function DreamWishJar() {
           </div>
           {wishes.length > 0 ? (
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {wishes.slice(0, 6).map((wish, index) => {
+              {visibleWishes.map((wish, index) => {
                 const hasDevanagari = containsDevanagari(`${wish.destination} ${wish.message ?? ''} ${wish.name ?? ''}`);
                 return (
                   <button key={`${wish.id}-card`} type="button" onClick={(event) => { wishTriggerRef.current = event.currentTarget; setSelectedWish(wish); }} aria-label={`Read the wish for ${wish.destination}`} className={`sticky-note note-edge w-full p-5 text-left ${['note-pink', 'note-blue', 'note-orange', 'note-yellow'][index % 4]} ${index % 2 ? 'rotate-2' : '-rotate-1'} ${hasDevanagari ? 'wish-note-devanagari' : ''}`}>
@@ -458,6 +465,16 @@ export function DreamWishJar() {
           ) : (
             <p className="mt-5 text-neutral-500">Your note will join this little collection after you submit it.</p>
           )}
+          {wishes.length > 6 ? (
+            <button
+              type="button"
+              onClick={() => setShowAllWishes((current) => !current)}
+              aria-expanded={showAllWishes}
+              className="mt-6 inline-flex min-h-11 items-center border-b border-neutral-900 pb-1 text-sm tracking-wide text-neutral-900 transition-colors hover:text-[#8a7a5c]"
+            >
+              {showAllWishes ? 'Show fewer wishes' : `Show all ${wishes.length} wishes`}
+            </button>
+          ) : null}
         </div>
       </div>
       {selectedWish ? (
@@ -479,8 +496,8 @@ export function DreamWishJar() {
             <button ref={wishCloseRef} type="button" className="wish-dialog-close" onClick={() => setSelectedWish(null)} aria-label="Close wish">×</button>
             <p className="font-hand text-lg text-[#8a8580]">a note from the jar</p>
             <h3 id="wish-dialog-title" lang={containsDevanagari(selectedWish.destination) ? 'hi' : undefined} className="mt-2 font-serif-display text-3xl text-neutral-900">{selectedWish.destination}</h3>
-            <p lang={containsDevanagari(selectedWish.message ?? '') ? 'hi' : undefined} className="mt-5 whitespace-pre-wrap leading-relaxed text-neutral-700">{selectedWish.message || 'A little dream, folded up and shared.'}</p>
-            {selectedWish.name ? <p lang={containsDevanagari(selectedWish.name) ? 'hi' : undefined} className="mt-6 font-hand text-xl text-neutral-600">— {selectedWish.name}</p> : null}
+            {selectedWish.message ? <p lang={containsDevanagari(selectedWish.message) ? 'hi' : undefined} className="mt-5 whitespace-pre-wrap leading-relaxed text-neutral-700">{selectedWish.message}</p> : null}
+            <p lang={containsDevanagari(selectedWish.name) ? 'hi' : undefined} className="mt-6 font-hand text-xl text-neutral-600">{selectedWish.name ? `— ${selectedWish.name}` : 'A little anonymous wish.'}</p>
             <button
               type="button"
               onClick={() => {
@@ -979,7 +996,19 @@ function ResumeBlock({
   );
 }
 
+function LinkedInIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+    </svg>
+  );
+}
+
 export function Contact() {
+  const phoneDigits = profile.phone.replace(/\D/g, '');
+  const phoneHref = `tel:+${phoneDigits}`;
+  const whatsappHref = `https://wa.me/${phoneDigits}`;
+
   return (
     <section id="contact" className="scroll-mt-24 border-t border-[var(--line)] bg-[#fbf8f2] px-5 pb-16 pt-24 md:px-8 md:pt-32">
       <div className="mx-auto max-w-3xl text-center">
@@ -989,10 +1018,10 @@ export function Contact() {
         </h2>
         <p className="reveal mt-6 text-lg leading-relaxed text-neutral-600">{contact.intro}</p>
 
-        <div className="reveal mt-12 grid gap-5 text-left sm:grid-cols-3">
+        <div className="reveal mt-12 grid gap-5 text-left sm:grid-cols-2">
           <a
             href={`mailto:${profile.email}`}
-            className="contact-card paper-card paper-edge group relative block bg-[#F5EFE5] p-6 -rotate-1 transition-transform duration-300 hover:-translate-y-1 hover:rotate-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9c604e] motion-reduce:transition-none"
+            className="contact-card paper-card paper-edge group relative block bg-[#F5EFE5] p-6 sm:col-span-2 -rotate-1 transition-transform duration-300 hover:-translate-y-1 hover:rotate-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9c604e] motion-reduce:transition-none"
           >
             <span className="tape tape-pink -top-3 left-8 -rotate-2" aria-hidden="true" />
             <svg width="56" height="40" viewBox="0 0 56 40" fill="none" aria-hidden="true" className="text-[#b77c64]">
@@ -1000,7 +1029,7 @@ export function Contact() {
               <path d="M2 3 L28 22 L54 3" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
             </svg>
             <span className="mt-5 block font-hand text-lg text-[#8a5e4b]">the quickest way</span>
-            <span className="mt-1 block font-serif-display text-2xl text-neutral-900">Email me</span>
+            <span className="mt-1 block font-serif-display text-2xl text-neutral-900">Email Me</span>
             <span className="mt-2 block break-all text-sm text-neutral-600">{profile.email}</span>
           </a>
           <a
@@ -1010,7 +1039,10 @@ export function Contact() {
             className="contact-card paper-card paper-edge group relative block bg-[#E9EFF6] p-6 rotate-1 transition-transform duration-300 hover:-translate-y-1 hover:rotate-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9c604e] motion-reduce:transition-none"
           >
             <span className="paper-clip -right-2 -top-3" aria-hidden="true" />
-            <span className="block font-hand text-lg text-[#3d5a73]">a professional note</span>
+            <span className="flex items-center gap-2 font-hand text-lg text-[#3d5a73]">
+              <LinkedInIcon className="size-5 shrink-0" />
+              a professional note
+            </span>
             <span className="mt-6 block font-serif-display text-2xl text-neutral-900">Connect on LinkedIn</span>
             <span className="mt-2 block break-all text-sm text-neutral-600">{profile.linkedin.replace('https://www.', '')}</span>
             <span className="sr-only">(opens in a new tab)</span>
@@ -1023,10 +1055,34 @@ export function Contact() {
           >
             <span className="tape -top-3 left-10 rotate-3" aria-hidden="true" />
             <span className="block font-hand text-lg text-[#8a5e4b]">a little code</span>
-            <span className="mt-6 block font-serif-display text-2xl text-neutral-900">Explore my GitHub</span>
+            <span className="mt-6 block font-serif-display text-2xl text-neutral-900">Explore My GitHub</span>
             <span className="mt-2 block break-all text-sm text-neutral-600">{profile.github.replace('https://', '')}</span>
             <span className="sr-only">(opens in a new tab)</span>
           </a>
+          {profile.phone ? (
+            <div className="contact-card paper-card paper-edge relative bg-[#EAF3EC] p-6 sm:col-span-2 rotate-[0.4deg] transition-transform duration-300 hover:-translate-y-1 hover:rotate-0 motion-reduce:transition-none">
+              <span className="tape tape-pink -top-3 right-10 rotate-2" aria-hidden="true" />
+              <span className="block font-hand text-lg text-[#4f6550]">a little hello, any time</span>
+              <span className="mt-1 block font-serif-display text-2xl text-neutral-900">Call / WhatsApp Me</span>
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <a
+                  href={phoneHref}
+                  className="inline-flex min-h-11 items-center text-lg text-neutral-900 underline decoration-[#b77c64] underline-offset-4 transition-colors hover:text-[#9c604e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9c604e]"
+                >
+                  {profile.phone}
+                </a>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center bg-[#34312f] px-5 py-3 text-sm tracking-wide text-white transition-colors hover:bg-[#b77c64] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9c604e]"
+                >
+                  WhatsApp me
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
+          ) : null}
         </div>
 
         <p className="reveal mt-16 font-hand text-2xl text-neutral-500">{contact.closingNote}</p>

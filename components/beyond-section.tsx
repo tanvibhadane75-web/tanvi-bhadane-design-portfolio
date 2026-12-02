@@ -2,6 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent } from 'react';
 import Image from 'next/image';
+import { BookOpen, Music, Palette, Sunrise, type LucideIcon } from 'lucide-react';
 import { beyond } from '@/lib/content';
 
 type JournalPhoto = {
@@ -62,13 +63,34 @@ const photos: JournalPhoto[] = [
     caption: 'A new page.',
     aspect: 'portrait',
   },
+  {
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-12-02%20at%203.14.26%20PM-T8RRMG2PJqMB5v6LeJa3BpE21kTcZK.jpeg',
+    alt: 'A collage of cricket photographs of a player in an India jersey, celebrating, bowling and batting.',
+    caption: 'Cricket days are the best days.',
+    aspect: 'portrait',
+  },
 ];
 
 const musicPhotoIndices = [0];
 const sunsetPhotoIndices = [1, 2, 3, 4, 5, 6, 7];
+const cricketPhotoIndices = [8];
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return <p className="section-label font-hand text-xl text-[#8a5e4b]"><span className="section-label-star" aria-hidden="true" />{children}</p>;
+}
+
+function InterestHeader({ icon: Icon, label, title }: { icon: LucideIcon; label: string; title: string }) {
+  return (
+    <>
+      <div className="flex items-center gap-3">
+        <span className="grid size-10 shrink-0 place-items-center border border-[#34312f]/10 bg-[#fffaf1]" aria-hidden="true">
+          <Icon className="size-5 text-[#34312f]" />
+        </span>
+        <SectionLabel>{label}</SectionLabel>
+      </div>
+      <h3 className="mt-4 font-serif-display text-3xl text-[#34312f] md:text-4xl">{title}</h3>
+    </>
+  );
 }
 
 function PhotoCard({ photo, index, onOpen }: { photo: JournalPhoto; index: number; onOpen: (index: number) => void }) {
@@ -136,36 +158,61 @@ export function BeyondSection() {
   return (
     <section id="beyond" className="scroll-mt-24 border-y border-[var(--line)] px-5 py-24 md:px-8 md:py-32">
       <div className="mx-auto max-w-6xl">
-        <header className="reveal flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <SectionLabel>chapter eight — beyond the screen</SectionLabel>
-            <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">{beyond.heading}</h2>
-          </div>
+        <header className="reveal">
+          <SectionLabel>chapter eight — beyond the screen</SectionLabel>
+          <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">{beyond.heading}</h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-[#625c55]">{beyond.subtitle}</p>
         </header>
 
-        <article className="paper-card paper-edge reveal relative mt-12 overflow-hidden p-6 md:p-9">
-          <span className="tape -top-3 left-14 -rotate-3" aria-hidden="true" />
-          <div className="grid items-start gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
-            <div>
-              <SectionLabel>01 — music is my happy place</SectionLabel>
-              <h3 className="mt-3 font-serif-display text-3xl text-[#34312f] md:text-4xl">A little ukulele, a little singing.</h3>
-              <p className="mt-4 leading-relaxed text-[#625c55]">Some feelings are better expressed through music. A little music, a little singing, a lot of happiness.</p>
-              <p className="mt-5 font-hand text-xl text-[#8a5e4b]">Little joyful breaks. · A song for the in-between moments.</p>
-            </div>
-            <PhotoGrid indices={musicPhotoIndices} onOpen={openPhoto} layout="single" />
-          </div>
-        </article>
+        <div className="mt-14 grid gap-8 md:grid-cols-2">
+          <article className="paper-card paper-edge reveal relative p-6 md:p-8">
+            <span className="tape tape-pink -top-3 left-10 -rotate-2" aria-hidden="true" />
+            <InterestHeader icon={Music} label="01 — a little music" title="A Little Music" />
+            <p className="mt-4 leading-relaxed text-[#625c55]">I love singing, learning ukulele and finding little moments to enjoy music.</p>
+            <p className="mt-4 font-hand text-xl text-[#8a5e4b]">Little joyful breaks. · A song for the in-between moments.</p>
+            <div className="mt-7"><PhotoGrid indices={musicPhotoIndices} onOpen={openPhoto} layout="single" /></div>
+          </article>
 
-        <article className="paper-card paper-edge reveal relative mt-8 bg-[#f2e4dc] p-6 md:p-9">
-          <SectionLabel>02 — chasing sunsets</SectionLabel>
-          <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-            <h3 className="font-serif-display text-3xl text-[#34312f] md:text-4xl">A photography journal.</h3>
-            <span className="font-hand text-lg text-[#8a5e4b]">sunrise · golden hour · last light</span>
-          </div>
-          <p className="mt-3 max-w-2xl leading-relaxed text-[#625c55]">I love capturing the sky as the day turns over. Here are a few frames from my own sunrise and sunset photographs.</p>
-          <div className="mt-7"><PhotoGrid indices={sunsetPhotoIndices} onOpen={openPhoto} /></div>
-          <p className="mt-5 text-xs tracking-[0.16em] text-[#766c62]">A FEW MOMENTS FROM MY CAMERA ROLL</p>
-        </article>
+          <article className="paper-card paper-edge reveal relative bg-[#E9EFF6] p-6 md:p-8">
+            <span className="paper-clip -right-2 -top-3" aria-hidden="true" />
+            <InterestHeader icon={BookOpen} label="02 — lost in stories" title="Lost in Stories" />
+            <p className="mt-4 leading-relaxed text-[#4a443e]">Books, mythology and stories that make me curious about different worlds and perspectives.</p>
+            <p className="mt-6 font-hand text-xl text-[#3d5a73]">{beyond.closing}</p>
+          </article>
+
+          <article className="paper-card paper-edge reveal relative bg-[#f2e4dc] p-6 md:col-span-2 md:p-9">
+            <InterestHeader icon={Sunrise} label="03 — chasing sunsets" title="Chasing Sunsets" />
+            <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
+              <p className="max-w-2xl leading-relaxed text-[#625c55]">I love pretty skies, sunrises, sunsets and capturing little moments through my camera.</p>
+              <span className="font-hand text-lg text-[#8a5e4b]">sunrise · golden hour · last light</span>
+            </div>
+            <div className="mt-7"><PhotoGrid indices={sunsetPhotoIndices} onOpen={openPhoto} /></div>
+            <p className="mt-5 text-xs tracking-[0.16em] text-[#766c62]">A FEW MOMENTS FROM MY CAMERA ROLL</p>
+          </article>
+
+          <article className="paper-card paper-edge reveal relative bg-[#e9efe6] p-6 md:p-8" aria-labelledby="cricket-mode-title">
+            <span className="tape -top-3 left-10 rotate-3" aria-hidden="true" />
+            <div className="flex items-center gap-3">
+              <span className="inline-block size-5 shrink-0 rounded-full bg-[#b5473a] shadow-inner" aria-hidden="true" />
+              <SectionLabel>04 — cricket mode</SectionLabel>
+            </div>
+            <h3 id="cricket-mode-title" className="mt-4 font-serif-display text-3xl text-[#34312f] md:text-4xl">Cricket Mode: On</h3>
+            <p className="mt-4 leading-relaxed text-[#625c55]">Cricket is one of the things I genuinely enjoy watching. I watch cricket a lot, and I&apos;m a big fan of Rohit Sharma.</p>
+            <p className="mt-4 font-hand text-xl text-[#4f6550]">&quot;Match day? I&apos;m probably already watching.&quot;</p>
+            <div className="mt-7"><PhotoGrid indices={cricketPhotoIndices} onOpen={openPhoto} layout="single" /></div>
+          </article>
+
+          <article className="paper-card paper-edge reveal relative bg-[#FFF3DF] p-6 md:col-span-2 md:p-9">
+            <span className="tape tape-pink -top-3 right-10 rotate-2" aria-hidden="true" />
+            <InterestHeader icon={Palette} label="05 — a creative corner" title="A Creative Corner" />
+            <p className="mt-4 max-w-2xl leading-relaxed text-[#4a443e]">From making posters in college to playing around with Figma and Canva, I enjoy bringing ideas to life visually.</p>
+            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Creative tools I enjoy">
+              {['Posters', 'Figma', 'Canva'].map((tool) => (
+                <li key={tool} className="border border-[#34312f]/15 bg-[#fffaf1] px-3 py-1 font-hand text-lg text-[#34312f]">{tool}</li>
+              ))}
+            </ul>
+          </article>
+        </div>
 
         <p className="reveal mt-14 text-center font-hand text-2xl text-[#d5cec5]">{beyond.closing}</p>
       </div>
