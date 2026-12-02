@@ -138,7 +138,7 @@ export function BeyondSection() {
       <div className="mx-auto max-w-6xl">
         <header className="reveal flex flex-wrap items-end justify-between gap-5">
           <div>
-            <SectionLabel>chapter seven — beyond the screen</SectionLabel>
+            <SectionLabel>chapter eight — beyond the screen</SectionLabel>
             <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">{beyond.heading}</h2>
           </div>
         </header>

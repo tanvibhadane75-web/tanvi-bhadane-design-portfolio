@@ -14,7 +14,7 @@ export const hero = {
   intro: [
     "Hello, I'm Tanvi!",
     'An engineering graduate curious about people, products and design.',
-    'I like understanding why people do things the way they do, spotting little problems and figuring out how to make things work better. With a background in engineering, data analysis and web development, I\'m exploring the world of UX/UI and product design — where curiosity meets problem-solving.',
+    'I like understanding why people do things the way they do, spotting little problems and figuring out how to make things work better. With a background in engineering, data analysis and web development, I\'m exploring UX/UI and product design — where curiosity meets problem-solving.',
   ],
   status:
     'Currently learning data analytics, exploring UI/UX and looking for opportunities to grow, create and learn.',
@@ -322,7 +322,8 @@ export const certifications = [
 ];
 
 export const contact = {
-  heading: "Have an opportunity or an idea? Let's connect!",
-  intro: "I'm always happy to meet curious people, explore interesting ideas and hear about opportunities where I can learn and contribute.",
-  closingNote: 'Thanks for reading this far — it means a lot.',
+  heading: "Let's make something meaningful.",
+  intro:
+    "Have an opportunity, an interesting idea or just want to talk about design? I'd love to hear from you. I'm currently looking for junior UX/UI and Product Design opportunities. I'm always happy to connect with designers, teams and curious people who enjoy solving problems and making useful things.",
+  closingNote: 'Until the next idea,',
 };

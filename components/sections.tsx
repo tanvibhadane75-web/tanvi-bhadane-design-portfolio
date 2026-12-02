@@ -4,7 +4,9 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import useSWR from 'swr';
 import { achievements, certifications, contact, currently, extracurricularActivities, hero, profile, projects, resume, skills } from '@/lib/content';
+import { BookOpen, Lightbulb, Music, Palette, Sunrise } from 'lucide-react';
 import { PhotoWall } from '@/components/photo-wall';
+import { OrigamiStar } from '@/components/origami-star';
 
 export function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
@@ -111,12 +113,12 @@ function HeroStationery() {
 }
 
 export function About() {
-  const aboutFacts = [
-    { text: 'Curious by nature', tone: 'note-yellow' },
-    { text: 'UI/UX and product design', tone: 'note-blue' },
-    { text: 'Music, singing and a little ukulele', tone: 'note-pink' },
-    { text: 'Sunrises, sunsets and photography', tone: 'note-lime' },
-    { text: 'Books, stories and mythology', tone: 'note-terracotta' },
+  const littleMoreCards = [
+    { icon: Lightbulb, title: 'Always curious', text: 'I love asking questions, exploring ideas and figuring out why things work the way they do.', tone: 'note-yellow' },
+    { icon: Palette, title: 'A creative corner', text: 'From making posters in college to playing around with Figma and Canva, I enjoy bringing ideas to life visually.', tone: 'note-blue' },
+    { icon: Music, title: 'A little music', text: 'Singing, learning ukulele and finding little moments to enjoy music.', tone: 'note-pink' },
+    { icon: Sunrise, title: 'Chasing sunsets', text: 'I love pretty skies, sunrises, sunsets and capturing little moments through my camera.', tone: 'note-lime' },
+    { icon: BookOpen, title: 'Lost in stories', text: 'Books, mythology and stories that make me curious about different worlds and perspectives.', tone: 'note-terracotta' },
   ];
 
   return (
@@ -131,8 +133,14 @@ export function About() {
           <span className="flower-sticker absolute right-8 top-2 hidden rotate-12 md:block" aria-hidden="true" />
         </header>
 
-        <div className="mt-12">
-          <PhotoWall />
+        <div className="mt-14">
+          <div className="reveal max-w-2xl">
+            <h3 className="font-serif-display text-3xl md:text-4xl">Little moments, big memories.</h3>
+            <p className="mt-3 leading-relaxed text-neutral-600">A few snapshots from the places, people and experiences that have been part of my journey.</p>
+          </div>
+          <div className="mt-10">
+            <PhotoWall />
+          </div>
         </div>
 
         <div className="mt-14 grid items-start gap-10 lg:grid-cols-[1.18fr_0.82fr] lg:gap-12">
@@ -143,33 +151,50 @@ export function About() {
               <p className="font-hand text-lg text-[#8a5e4b]">a note about the path so far</p>
               <h3 className="mt-2 font-serif-display text-2xl md:text-3xl">Design, technology and the joy of figuring things out.</h3>
               <p className="mt-4 leading-relaxed">
-                It started with building things. My Diploma in Information Technology at Government Polytechnic Nashik gave me my first real hands-on time with code, and my B.Tech in Electronics and Telecommunication Engineering at VIIT Pune widened the picture.
+                It started with building things. My Diploma in Information Technology at Government Polytechnic Nashik gave me my first real hands-on experience with code, and my B.Tech in Electronics and Telecommunication Engineering at VIIT Pune widened the picture.
               </p>
               <p className="mt-4 leading-relaxed">
-                During my web development internship I worked on features real people would use, and I kept noticing that the hardest part was rarely the code. It was understanding what people were trying to do, and why something felt confusing to them.
+                During my college days, I became involved in different clubs and creative activities. As Design Head at I2IC, I created posters, worked on visual designs and led the design team. What started as making posters gradually became something more. I found myself getting curious about <em className="font-medium text-[#8a5e4b]">colours, layouts, visual storytelling</em> and how a design can catch someone&apos;s attention and communicate an idea. That&apos;s where my interest in design really began to grow.
               </p>
               <p className="mt-4 leading-relaxed">
-                My data analyst internship at VidyaOps Labs showed me how much clearer decisions become once messy information is cleaned and presented well. As Design Head at I2IC I started thinking about how ideas reach an audience, and my NSS volunteering kept reminding me that every tool is built for someone.
+                During my web development internship, I worked on features real people would use, and I kept noticing that the hardest part was rarely the code. It was understanding what people were trying to do, and why something felt confusing to them.
               </p>
               <p className="mt-4 leading-relaxed">
-                That is why I&apos;m now exploring UX/UI and product design. I want to keep asking why people act the way they do, then shape digital products around the answer.
+                My data analyst internship at VidyaOps Labs showed me how much clearer decisions become once messy information is cleaned and presented well. My NSS volunteering also kept reminding me that every tool, idea or solution is ultimately meant for someone.
+              </p>
+              <p className="mt-4 leading-relaxed">
+                Looking back, these experiences slowly brought together two things I enjoy: <em className="font-medium text-[#8a5e4b]">understanding people</em> and <em className="font-medium text-[#8a5e4b]">creating things that communicate well and work better</em>.
+              </p>
+              <p className="mt-4 leading-relaxed">
+                That is why I&apos;m now exploring UX/UI and product design. I want to keep asking why people act the way they do, understand what they need, and shape digital products around those answers.
               </p>
             </article>
           </div>
 
           <div className="relative">
-            <aside className="rotate-[-1deg] lg:mt-6" aria-labelledby="about-facts-title">
-              <div className="sticky-note note-yellow note-edge relative p-5 pt-7 shadow-lg md:p-6 md:pt-8">
-                <span className="tape tape-pink -top-3 left-9 rotate-2" aria-hidden="true" />
-                <h3 id="about-facts-title" className="font-hand text-2xl text-[#34312f]">A few things about me</h3>
-                <ul className="mt-4 flex flex-wrap gap-2.5">
-                  {aboutFacts.map((fact) => (
-                    <li key={fact.text} className={`note-edge px-3 py-2 font-hand text-lg leading-tight text-[#34312f] ${fact.tone}`}>
-                      {fact.text}
+            <aside className="lg:mt-2" aria-labelledby="about-facts-title">
+              <p className="font-hand text-lg text-[#8a5e4b]">little things about me</p>
+              <h3 id="about-facts-title" className="mt-2 font-serif-display text-2xl md:text-3xl">A little more than just design</h3>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-600">Some things I enjoy, little things I notice, and what makes me curious.</p>
+              <ul className="mt-6 space-y-4">
+                {littleMoreCards.map((card, index) => {
+                  const Icon = card.icon;
+                  return (
+                    <li
+                      key={card.title}
+                      className={`note-edge ${card.tone} flex gap-4 p-4 transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none ${index % 2 ? 'rotate-1' : '-rotate-1'}`}
+                    >
+                      <span className="grid size-10 shrink-0 place-items-center border border-[#34312f]/10 bg-[#fffaf1]" aria-hidden="true">
+                        <Icon className="size-5 text-[#34312f]" />
+                      </span>
+                      <span>
+                        <span className="block font-hand text-xl leading-tight text-[#34312f]">{card.title}</span>
+                        <span className="mt-1 block text-sm leading-relaxed text-[#4a443e]">{card.text}</span>
+                      </span>
                     </li>
-                  ))}
-                </ul>
-              </div>
+                  );
+                })}
+              </ul>
             </aside>
           </div>
         </div>
@@ -197,6 +222,17 @@ async function fetchWishes(url: string): Promise<WishResponse> {
 
 const featuredWish = 'Experience the Yi Peng Lantern Festival in Thailand and watch thousands of glowing lanterns light up the night sky.';
 
+const featuredWishEntry: Wish = { id: 'tanvi-featured-wish', name: 'Tanvi', destination: 'Thailand', message: featuredWish, createdAt: '' };
+
+const starColors = ['#F4C7D3', '#D9CCEB', '#BFD7EA', '#F7E7A1', '#F6CBAE', '#FFF3DF'];
+
+const jarStars = Array.from({ length: 26 }, (_, index) => ({
+  x: 12 + ((index * 37) % 72),
+  y: 10 + ((index * 53) % 70),
+  rotate: ((index * 47) % 60) - 30,
+  color: starColors[index % starColors.length],
+}));
+
 function containsDevanagari(value: string) {
   return /[\u0900-\u097f]/.test(value);
 }
@@ -209,8 +245,11 @@ export function DreamWishJar() {
   const [status, setStatus] = useState('');
   const [statusKind, setStatusKind] = useState<'success' | 'error' | ''>('');
   const [selectedWish, setSelectedWish] = useState<Wish | null>(null);
+  const [isPicking, setIsPicking] = useState(false);
+  const [pickedStarColor, setPickedStarColor] = useState(starColors[0]);
   const { data: wishData, error: wishError, isLoading, mutate } = useSWR<WishResponse>('/api/wishes', fetchWishes);
   const wishes = wishData?.wishes ?? [];
+  const jarWishes = [featuredWishEntry, ...wishes];
   const displayStatus = status || (wishError ? 'The jar is resting offline for a moment. You can still leave your wish.' : '');
   const wishTriggerRef = useRef<HTMLButtonElement | null>(null);
   const wishCloseRef = useRef<HTMLButtonElement | null>(null);
@@ -232,6 +271,17 @@ export function DreamWishJar() {
       document.body.style.overflow = previousOverflow;
     };
   }, [selectedWish]);
+
+  function pickLuckyStar(trigger: HTMLButtonElement | null) {
+    const chosenWish = jarWishes[Math.floor(Math.random() * jarWishes.length)];
+    if (trigger) wishTriggerRef.current = trigger;
+    setPickedStarColor(starColors[Math.floor(Math.random() * starColors.length)]);
+    setIsPicking(true);
+    window.setTimeout(() => {
+      setIsPicking(false);
+      setSelectedWish(chosenWish);
+    }, 1100);
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -272,49 +322,60 @@ export function DreamWishJar() {
     <section id="wish-jar" className="grid-paper scroll-mt-24 border-y border-[var(--line)] px-5 py-24 md:px-8 md:py-32">
       <div className="mx-auto max-w-6xl">
         <div className="reveal max-w-2xl">
-          <SectionLabel>chapter six — a little something for the guestbook</SectionLabel>
-          <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">A jar full of dreams</h2>
-          <p className="wish-subtitle mt-2 font-hand text-2xl text-[#E9D18E]">Somewhere I&apos;d love to be...</p>
-          <p className="mt-4 max-w-xl leading-relaxed text-neutral-600">Everyone has a place they&apos;ve dreamed of visiting. What&apos;s yours?</p>
+          <SectionLabel>chapter seven — a little something for the guestbook</SectionLabel>
+          <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">A jar full of dreams.</h2>
+          <p className="wish-subtitle mt-2 font-hand text-2xl text-[#E9D18E]">Little wishes, big plans and a few things I&apos;m hoping to make happen.</p>
         </div>
 
         <div className="mt-14 grid items-center gap-16 md:grid-cols-2 md:gap-20">
           <div className="reveal jar-stage">
-            <div className={`jar-glass ${isDropping ? 'jar-shake' : ''}`}>
-              <div className="jar-neck" />
-              <div className="jar-lid" />
-              <button
-                ref={wishTriggerRef}
-                type="button"
-                className="wish-note wish-note-featured cursor-pointer text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c6953]"
-                aria-label="Read Tanvi's wish about visiting Thailand"
-                onClick={(event) => {
-                  wishTriggerRef.current = event.currentTarget;
-                  setSelectedWish({ id: 'tanvi-featured-wish', name: 'Tanvi', destination: 'Thailand', message: featuredWish, createdAt: '' });
-                }}
-              >
-                {featuredWish}
-              </button>
-              {wishes.slice(0, 3).map((wish, index) => (
-                <button
-                  key={wish.id}
-                  type="button"
-                  className={`wish-note wish-note-visitor visitor-${index + 1} ${/[^\u0000-\u024f]/.test(wish.destination) ? 'wish-note-non-latin' : ''} ${containsDevanagari(`${wish.destination} ${wish.name ?? ''}`) ? 'wish-note-devanagari' : ''} cursor-pointer text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8c6953]`}
-                  aria-label={`Read the wish for ${wish.destination}${wish.name ? ` from ${wish.name}` : ''}`}
-                  onClick={(event) => {
-                    wishTriggerRef.current = event.currentTarget;
-                    setSelectedWish(wish);
-                  }}
-                >
-                  <span className="wish-destination-preview" lang={containsDevanagari(wish.destination) ? 'hi' : undefined}>{wish.destination}</span>
-                  {wish.name ? <span className="wish-name-preview" lang={containsDevanagari(wish.name) ? 'hi' : undefined}>— {wish.name}</span> : null}
-                </button>
-              ))}
-              {isDropping ? <div className="wish-note wish-note-drop">your wish</div> : null}
+            <div className="relative">
+              {isPicking ? <OrigamiStar className="picked-star" color={pickedStarColor} /> : null}
+              <p className="absolute -left-2 top-10 z-10 rotate-[-6deg] border border-[#d8c9b4] bg-[#fffefb] px-3 py-2 font-hand text-lg text-neutral-800 shadow-sm md:-left-6">
+                A jar full of little dreams
+              </p>
+              <div className={`jar-glass ${isDropping ? 'jar-shake' : ''}`}>
+                <div className="jar-neck" />
+                <div className="jar-lid" />
+                {jarStars.map((star, index) => {
+                  const style = { left: `${star.x}%`, top: `${star.y}%`, '--star-rotate': `${star.rotate}deg` } as React.CSSProperties;
+                  const wish = jarWishes[index];
+                  if (!wish) {
+                    return (
+                      <span key={`decorative-star-${index}`} className="dream-star" style={style} aria-hidden="true">
+                        <OrigamiStar color={star.color} />
+                      </span>
+                    );
+                  }
+                  return (
+                    <button
+                      key={`jar-star-${wish.id}`}
+                      type="button"
+                      className="dream-star"
+                      style={style}
+                      aria-label={`Read the wish for ${wish.destination}${wish.name ? ` from ${wish.name}` : ''}`}
+                      onClick={(event) => {
+                        wishTriggerRef.current = event.currentTarget;
+                        setSelectedWish(wish);
+                      }}
+                    >
+                      <OrigamiStar color={star.color} />
+                    </button>
+                  );
+                })}
+                {isDropping ? <div className="wish-note wish-note-drop">your wish</div> : null}
+              </div>
             </div>
-            <div className="absolute right-[4%] top-14 rotate-6 border border-[#d8c9b4] bg-[#fffefb] px-4 py-3 shadow-sm">
-              <span className="font-hand text-lg text-neutral-800">Tanvi&apos;s wish</span>
-              <span className="absolute -bottom-2 left-5 h-3 w-3 rotate-45 border-b border-r border-[#d8c9b4] bg-[#fffefb]" />
+            <div className="mt-8 flex flex-col items-center gap-4 text-center">
+              <button
+                type="button"
+                onClick={(event) => pickLuckyStar(event.currentTarget)}
+                disabled={isPicking}
+                className="inline-flex min-h-11 items-center gap-2 bg-neutral-900 px-5 py-3 text-sm tracking-wide text-white transition-colors hover:bg-[#8a7a5c] disabled:cursor-wait disabled:opacity-60"
+              >
+                Pick a lucky star <span aria-hidden="true">✨</span>
+              </button>
+              <p className="max-w-xs font-hand text-lg text-[#8a8580]">Some dreams are too little to announce, so I keep them in stars.</p>
             </div>
             {wishes.length === 0 && !isLoading ? (
               <p className="mt-5 text-center font-hand text-lg text-[#8a8580]">Be the first visitor to add a little note.</p>
@@ -420,6 +481,16 @@ export function DreamWishJar() {
             <h3 id="wish-dialog-title" lang={containsDevanagari(selectedWish.destination) ? 'hi' : undefined} className="mt-2 font-serif-display text-3xl text-neutral-900">{selectedWish.destination}</h3>
             <p lang={containsDevanagari(selectedWish.message ?? '') ? 'hi' : undefined} className="mt-5 whitespace-pre-wrap leading-relaxed text-neutral-700">{selectedWish.message || 'A little dream, folded up and shared.'}</p>
             {selectedWish.name ? <p lang={containsDevanagari(selectedWish.name) ? 'hi' : undefined} className="mt-6 font-hand text-xl text-neutral-600">— {selectedWish.name}</p> : null}
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedWish(null);
+                pickLuckyStar(wishTriggerRef.current);
+              }}
+              className="mt-7 inline-flex min-h-11 items-center gap-2 border-b border-neutral-900 pb-1 text-sm tracking-wide text-neutral-900 transition-colors hover:text-[#8a7a5c]"
+            >
+              Pick another star <span aria-hidden="true">✨</span>
+            </button>
           </section>
         </div>
       ) : null}
@@ -858,7 +929,7 @@ export function AchievementsAndActivities() {
     <section id="activities" className="scroll-mt-24 border-t border-[var(--line)] bg-[#fbf8f2] px-5 py-24 md:px-8 md:py-32">
       <div className="mx-auto max-w-5xl">
         <div className="reveal max-w-2xl">
-          <SectionLabel>chapter five — beyond the classroom</SectionLabel>
+          <SectionLabel>chapter six — beyond the classroom</SectionLabel>
           <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">Achievements &amp; extracurricular activities</h2>
           <p className="mt-4 leading-relaxed text-neutral-600">A few milestones, teams and communities that have shaped my journey.</p>
         </div>
@@ -918,41 +989,49 @@ export function Contact() {
         </h2>
         <p className="reveal mt-6 text-lg leading-relaxed text-neutral-600">{contact.intro}</p>
 
-        <div className="reveal mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-8">
+        <div className="reveal mt-12 grid gap-5 text-left sm:grid-cols-3">
           <a
             href={`mailto:${profile.email}`}
-            className="group inline-flex items-center gap-2 border-b border-neutral-900 pb-1 text-neutral-900 transition-colors hover:text-[#8a7a5c]"
+            className="contact-card paper-card paper-edge group relative block bg-[#F5EFE5] p-6 -rotate-1 transition-transform duration-300 hover:-translate-y-1 hover:rotate-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9c604e] motion-reduce:transition-none"
           >
-            Email Me<span className="sr-only"> ({profile.email})</span>
+            <span className="tape tape-pink -top-3 left-8 -rotate-2" aria-hidden="true" />
+            <svg width="56" height="40" viewBox="0 0 56 40" fill="none" aria-hidden="true" className="text-[#b77c64]">
+              <rect x="1" y="1" width="54" height="38" rx="3" stroke="currentColor" strokeWidth="1.4" fill="#fffaf1" />
+              <path d="M2 3 L28 22 L54 3" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+            </svg>
+            <span className="mt-5 block font-hand text-lg text-[#8a5e4b]">the quickest way</span>
+            <span className="mt-1 block font-serif-display text-2xl text-neutral-900">Email me</span>
+            <span className="mt-2 block break-all text-sm text-neutral-600">{profile.email}</span>
           </a>
           <a
             href={profile.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 border-b border-neutral-900 pb-1 text-neutral-900 transition-colors hover:text-[#8a7a5c]"
+            className="contact-card paper-card paper-edge group relative block bg-[#E9EFF6] p-6 rotate-1 transition-transform duration-300 hover:-translate-y-1 hover:rotate-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9c604e] motion-reduce:transition-none"
           >
-            Connect on LinkedIn<span className="sr-only">(opens in a new tab)</span>
+            <span className="paper-clip -right-2 -top-3" aria-hidden="true" />
+            <span className="block font-hand text-lg text-[#3d5a73]">a professional note</span>
+            <span className="mt-6 block font-serif-display text-2xl text-neutral-900">Connect on LinkedIn</span>
+            <span className="mt-2 block break-all text-sm text-neutral-600">{profile.linkedin.replace('https://www.', '')}</span>
+            <span className="sr-only">(opens in a new tab)</span>
           </a>
           <a
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 border-b border-neutral-900 pb-1 text-neutral-900 transition-colors hover:text-[#8a7a5c]"
+            className="contact-card paper-card paper-edge group relative block bg-[#FFF3DF] p-6 -rotate-1 transition-transform duration-300 hover:-translate-y-1 hover:rotate-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9c604e] motion-reduce:transition-none"
           >
-            View GitHub<span className="sr-only">(opens in a new tab)</span>
-          </a>
-          <a
-            href="/Tanvi_Bhadane_CV_(2).pdf"
-            download="Tanvi-Bhadane-CV.pdf"
-            className="group inline-flex items-center gap-2 border-b border-neutral-900 pb-1 text-neutral-900 transition-colors hover:text-[#8a7a5c]"
-          >
-            Download Resume
+            <span className="tape -top-3 left-10 rotate-3" aria-hidden="true" />
+            <span className="block font-hand text-lg text-[#8a5e4b]">a little code</span>
+            <span className="mt-6 block font-serif-display text-2xl text-neutral-900">Explore my GitHub</span>
+            <span className="mt-2 block break-all text-sm text-neutral-600">{profile.github.replace('https://', '')}</span>
+            <span className="sr-only">(opens in a new tab)</span>
           </a>
         </div>
 
         <p className="reveal mt-16 font-hand text-2xl text-neutral-500">{contact.closingNote}</p>
-        <p className="reveal mt-2 font-hand text-xl text-[#b6a88f]">— Tanvi</p>
-        <p className="reveal journal-signoff mt-8 font-hand text-xl text-[#a9523d]">Made with curiosity and a little coffee.</p>
+        <p className="reveal mt-2 font-hand text-2xl text-[#34312f]">Tanvi ♡</p>
+        <p className="reveal journal-signoff mt-10 font-hand text-xl text-[#a9523d]">Made with curiosity and a little chai. ♡</p>
       </div>
     </section>
   );
