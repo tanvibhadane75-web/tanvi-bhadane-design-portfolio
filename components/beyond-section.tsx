@@ -2,7 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent } from 'react';
 import Image from 'next/image';
-import { beyond, bookNotes } from '@/lib/content';
+import { beyond } from '@/lib/content';
 
 type JournalPhoto = {
   src: string;
@@ -62,26 +62,10 @@ const photos: JournalPhoto[] = [
     caption: 'A new page.',
     aspect: 'portrait',
   },
-  {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-11-26%20at%2010.03.37%20PM-NMT4mHaBz8iRkLkmYMlIyFoNk6aqJO.jpeg',
-    alt: 'A pencil sketch of an anime character on a sheet of paper.',
-    caption: 'Pencil, paper, patience.',
-    aspect: 'portrait',
-    fit: 'contain',
-  },
-  {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-11-26%20at%2010.03.36%20PM%20%281%29-vliT7U3OTc6JXUZz0voRATRqy7P7Zr.jpeg',
-    alt: 'An open book resting in someone’s hands during a quiet reading moment.',
-    caption: 'A little reading time.',
-    aspect: 'portrait',
-    fit: 'contain',
-  },
 ];
 
 const musicPhotoIndices = [0];
 const sunsetPhotoIndices = [1, 2, 3, 4, 5, 6, 7];
-const artPhotoIndices = [8];
-const readingPhotoIndices = [9];
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return <p className="section-label font-hand text-xl text-[#8a5e4b]"><span className="section-label-star" aria-hidden="true" />{children}</p>;
@@ -182,51 +166,6 @@ export function BeyondSection() {
           <p className="mt-3 max-w-2xl leading-relaxed text-[#625c55]">I love capturing the sky as the day turns over. Here are a few frames from my own sunrise and sunset photographs.</p>
           <div className="mt-7"><PhotoGrid indices={sunsetPhotoIndices} onOpen={openPhoto} /></div>
           <p className="mt-5 text-xs tracking-[0.16em] text-[#766c62]">A FEW MOMENTS FROM MY CAMERA ROLL</p>
-        </article>
-
-        <article className="paper-card paper-edge reveal relative mt-8 bg-[#e5ebe2] p-6 md:p-9">
-          <div className="grid gap-8 md:grid-cols-[.75fr_1.25fr] md:items-center">
-            <div>
-              <SectionLabel>03 — a sketchbook habit</SectionLabel>
-              <h3 className="mt-3 font-serif-display text-3xl text-[#34312f] md:text-4xl">Art, one page at a time.</h3>
-              <p className="mt-3 leading-relaxed text-[#625c55]">Drawing portraits, sketching and painting are a lovely way to slow down and notice the little details.</p>
-              <p className="mt-5 font-hand text-lg text-[#766c62]">A page, a pencil, a little patience.</p>
-            </div>
-            <PhotoGrid indices={artPhotoIndices} onOpen={openPhoto} layout="single" />
-          </div>
-        </article>
-
-        <article className="paper-card paper-edge reveal relative mt-8 bg-[#e8e5eb] p-6 md:p-9">
-          <SectionLabel>04 — a little book obsession</SectionLabel>
-          <div className="mt-3 grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
-            <div>
-              <h3 className="font-serif-display text-3xl text-[#34312f] md:text-4xl">Stories, mythology &amp; ideas.</h3>
-              <p className="mt-3 leading-relaxed text-[#625c55]">I love reading, mythology, stories and following an interesting idea down a rabbit hole.</p>
-              <div className="mt-7"><PhotoGrid indices={readingPhotoIndices} onOpen={openPhoto} layout="single" /></div>
-            </div>
-            <div>
-              <p className="font-hand text-lg text-[#766c62]">A shelf for stories I&apos;ve read, want to read, or want to remember.</p>
-              <div className="book-shelf mt-5 flex min-h-[174px] items-end justify-center gap-3 border-b-[10px] border-[#aa9783] px-2 pb-0 sm:gap-5">
-                {bookNotes.map((book) => (
-                  <details className={`book-card ${book.tone}`} key={book.label}>
-                    <summary aria-label={`${book.label}: open book note`}>
-                      <span className="book-title">{book.title || book.label}</span>
-                      <span className="book-mark" aria-hidden="true" />
-                    </summary>
-                    <div className="book-note" aria-label={`Book note: ${book.label}`}>
-                      <dl className="flex flex-col gap-2 text-left">
-                        <div><dt className="font-hand text-sm text-[#8a5e4b]">Title</dt><dd className="text-sm text-[#34312f]">{book.title || 'Add a book title in lib/content.ts.'}</dd></div>
-                        <div><dt className="font-hand text-sm text-[#8a5e4b]">Author</dt><dd className="text-sm text-[#34312f]">{book.author || 'Add an author in lib/content.ts.'}</dd></div>
-                        <div><dt className="font-hand text-sm text-[#8a5e4b]">A thought to keep</dt><dd className="text-sm text-[#34312f]">{book.thought || 'Add your own personal note in lib/content.ts.'}</dd></div>
-                        <div><dt className="font-hand text-sm text-[#8a5e4b]">Favourite quote</dt><dd className="text-sm text-[#34312f]">{book.quote || 'Add a quote you choose in lib/content.ts.'}</dd></div>
-                      </dl>
-                    </div>
-                  </details>
-                ))}
-              </div>
-              <p className="mt-6 font-hand text-lg text-[#766c62]">Tap a book to open its note. The editable entries live together in <code className="text-sm">lib/content.ts</code>.</p>
-            </div>
-          </div>
         </article>
 
         <p className="reveal mt-14 text-center font-hand text-2xl text-[#d5cec5]">{beyond.closing}</p>
