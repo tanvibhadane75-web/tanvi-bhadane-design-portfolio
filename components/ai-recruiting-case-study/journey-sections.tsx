@@ -1,23 +1,25 @@
 import { CaseSection, CaseSubsection, BulletList, Paragraph } from './primitives';
 import { ImagePlaceholder } from './image-placeholder';
 
+const assetBase = '/projects/ai-recruiting-agent';
+
 const sketchScreens = [
-  'Recruiter Dashboard',
-  'Create Interview',
-  'All Interviews',
-  'Interview Details & AI Feedback',
-  'Candidate Interview',
-  'Candidate Voice Interview',
+  { title: 'Recruiter Dashboard', src: `${assetBase}/sketches/recruiter-dashboard.png` },
+  { title: 'Create Interview', src: `${assetBase}/sketches/create-interview.png` },
+  { title: 'All Interviews', src: `${assetBase}/sketches/all-interviews.png` },
+  { title: 'Interview Details & AI Feedback', src: `${assetBase}/sketches/interview-details.png` },
+  { title: 'Candidate Interview', src: `${assetBase}/sketches/candidate-interview.png` },
+  { title: 'Candidate Voice Interview', src: `${assetBase}/sketches/candidate-voice-interview.png` },
 ];
 
 const wireframeScreens = [
-  'Recruiter Dashboard',
-  'Create Interview',
-  'All Interviews',
-  'Interview Details & AI Feedback',
-  'Candidate Interview — Instructions',
-  'Candidate Voice Interview — AI Speaking',
-  'Interview Completed',
+  { title: 'Recruiter Dashboard', src: `${assetBase}/wireframes/recruiter-dashboard.png` },
+  { title: 'Create Interview' },
+  { title: 'All Interviews', src: `${assetBase}/wireframes/all-interviews.png` },
+  { title: 'Interview Details & AI Feedback', src: `${assetBase}/wireframes/interview-details.png` },
+  { title: 'Candidate Interview — Instructions', src: `${assetBase}/wireframes/candidate-interview-instructions.png` },
+  { title: 'Candidate Voice Interview — AI Speaking', src: `${assetBase}/wireframes/candidate-voice-interview.png` },
+  { title: 'Interview Completed', src: `${assetBase}/wireframes/interview-completed.png` },
 ];
 
 export function MappingSection() {
@@ -34,21 +36,33 @@ export function MappingSection() {
           The overall system flow helped me visualise the relationship between the recruiter and candidate experiences and understand
           the broader journey through the product.
         </Paragraph>
-        <ImagePlaceholder label="Overall System Flow" aspectClassName="aspect-[16/9]" />
+        <ImagePlaceholder
+          label="Overall System Flow"
+          src={`${assetBase}/flows/overall-system-flow.webp`}
+          aspectClassName="aspect-[16/9]"
+        />
       </CaseSubsection>
       <CaseSubsection title="02 — Recruiter User Flow">
         <Paragraph>
           The recruiter flow focused on the steps involved in accessing the dashboard, creating interviews, managing interview information
           and reviewing candidate feedback.
         </Paragraph>
-        <ImagePlaceholder label="Recruiter User Flow" aspectClassName="aspect-[16/9]" />
+        <ImagePlaceholder
+          label="Recruiter User Flow"
+          src={`${assetBase}/flows/recruiter-user-flow.webp`}
+          aspectClassName="aspect-[16/9]"
+        />
       </CaseSubsection>
       <CaseSubsection title="03 — Candidate User Flow">
         <Paragraph>
           The candidate flow mapped the journey from receiving interview instructions to participating in the voice interview and reaching
           the completion screen.
         </Paragraph>
-        <ImagePlaceholder label="Candidate User Flow" aspectClassName="aspect-[16/9]" />
+        <ImagePlaceholder
+          label="Candidate User Flow"
+          src={`${assetBase}/flows/candidate-user-flow.webp`}
+          aspectClassName="aspect-[16/9]"
+        />
       </CaseSubsection>
       <Paragraph>Mapping these journeys gave me a clearer structure for planning the interface screens.</Paragraph>
     </CaseSection>
@@ -64,10 +78,10 @@ export function SketchesAndWireframesSection() {
       </Paragraph>
       <CaseSubsection title="Hand-Drawn Sketches">
         <Paragraph>I explored the initial layouts for:</Paragraph>
-        <BulletList items={sketchScreens} />
+        <BulletList items={sketchScreens.map((screen) => screen.title)} />
         <div className="grid gap-5 md:grid-cols-2">
           {sketchScreens.map((screen) => (
-            <ImagePlaceholder key={screen} label={`Hand-drawn sketch: ${screen}`} />
+            <ImagePlaceholder key={screen.title} label={`Hand-drawn sketch: ${screen.title}`} src={screen.src} />
           ))}
         </div>
       </CaseSubsection>
@@ -79,10 +93,10 @@ export function SketchesAndWireframesSection() {
           This helped me organise the content, understand screen hierarchy and explore how users would navigate through the product.
         </Paragraph>
         <Paragraph>The digital wireframes covered:</Paragraph>
-        <BulletList items={wireframeScreens} />
+        <BulletList items={wireframeScreens.map((screen) => screen.title)} />
         <div className="grid gap-5 md:grid-cols-2">
           {wireframeScreens.map((screen) => (
-            <ImagePlaceholder key={screen} label={`Digital wireframe: ${screen}`} />
+            <ImagePlaceholder key={screen.title} label={`Digital wireframe: ${screen.title}`} src={screen.src} />
           ))}
         </div>
       </CaseSubsection>

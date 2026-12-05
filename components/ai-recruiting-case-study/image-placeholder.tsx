@@ -1,9 +1,18 @@
 type ImagePlaceholderProps = {
   label: string;
+  src?: string;
   aspectClassName?: string;
 };
 
-export function ImagePlaceholder({ label, aspectClassName = 'aspect-[4/3]' }: ImagePlaceholderProps) {
+export function ImagePlaceholder({ label, src, aspectClassName = 'aspect-[4/3]' }: ImagePlaceholderProps) {
+  if (src) {
+    return (
+      <figure className="overflow-hidden border border-[#b9a898] bg-[#fffaf1]">
+        <img src={src} alt={label} loading="lazy" className="h-auto w-full" />
+      </figure>
+    );
+  }
+
   return (
     <div
       role="img"

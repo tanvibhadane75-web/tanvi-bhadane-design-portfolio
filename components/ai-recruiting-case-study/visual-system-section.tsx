@@ -10,7 +10,7 @@ export function VisualSystemSection() {
       </Paragraph>
       <CaseSubsection title="Brand Assets">
         <Paragraph>The brand assets established the visual identity of the product.</Paragraph>
-        <ImagePlaceholder label="Brand Assets" aspectClassName="aspect-[16/9]" />
+        <ImagePlaceholder label="Brand Assets" src="/projects/ai-recruiting-agent/visual-system/brand-assets.png" />
       </CaseSubsection>
       <CaseSubsection title="Components">
         <Paragraph>I organised reusable interface elements to maintain consistency across screens.</Paragraph>
@@ -18,13 +18,13 @@ export function VisualSystemSection() {
           These included the interface components visible in my Figma design, such as buttons, input fields, navigation elements, cards
           and other reusable elements.
         </Paragraph>
-        <ImagePlaceholder label="Components" aspectClassName="aspect-[16/9]" />
+        <ImagePlaceholder label="Components" src="/projects/ai-recruiting-agent/visual-system/components.png" />
       </CaseSubsection>
       <CaseSubsection title="Design System">
         <Paragraph>
           The design system brought together the visual styles and reusable elements used throughout the interface.
         </Paragraph>
-        <ImagePlaceholder label="Design System" aspectClassName="aspect-[16/9]" />
+        <ImagePlaceholder label="Design System" src="/projects/ai-recruiting-agent/visual-system/design-system.png" />
       </CaseSubsection>
       <Paragraph>The intention was to create an interface that felt consistent, organised and easy to understand.</Paragraph>
     </CaseSection>
