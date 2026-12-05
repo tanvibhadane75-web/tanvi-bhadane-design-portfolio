@@ -1,17 +1,10 @@
-import { BulletList, CaseSection, CaseSubsection, Paragraph } from './primitives';
+import { BulletList, CaseSection, Lead, Paragraph } from './primitives';
 
-const recruiterNeeds = [
-  'Navigate between interview-related sections.',
-  'Create and manage interviews.',
-  'Find candidate information.',
-  'Review interview details and AI-generated feedback.',
-];
-
-const candidateNeeds = [
-  'Clear instructions before starting.',
-  'A straightforward interview interface.',
-  'Understandable AI speaking and listening states.',
-  'A clear completion confirmation.',
+const screeningSteps = [
+  'Managing information about different candidates.',
+  'Coordinating and conducting initial screening interviews.',
+  'Keeping track of interview progress.',
+  'Reviewing candidate responses before deciding on the next step.',
 ];
 
 const recruiterResponsibilities = [
@@ -28,86 +21,79 @@ const candidateResponsibilities = [
   'Receive confirmation after completing the interview.',
 ];
 
-const screeningSteps = [
-  'Managing information about different candidates.',
-  'Coordinating and conducting initial screening interviews.',
-  'Keeping track of interview progress.',
-  'Reviewing candidate responses before deciding on the next step.',
-];
+type ExperienceTone = 'paper' | 'night';
 
-export function OverviewSection() {
+const experienceToneClasses: Record<ExperienceTone, { panel: string; title: string; item: string; marker: string }> = {
+  paper: {
+    panel: 'case-note bg-[#fffaf1]',
+    title: '',
+    item: 'text-[#4a4239]',
+    marker: 'bg-[#9c604e]',
+  },
+  night: {
+    panel: 'bg-[#221d19] ring-1 ring-[#E9D18E]/25',
+    title: 'text-[#f5efe5]',
+    item: 'text-[#d5cec5]',
+    marker: 'bg-[#E9D18E]',
+  },
+};
+
+function ExperiencePanel({ tone, title, items }: { tone: ExperienceTone; title: string; items: string[] }) {
+  const classes = experienceToneClasses[tone];
+
   return (
-    <CaseSection id="project-overview" title="01. Project Overview">
-      <Paragraph>
-        Recruitment involves several stages, and one of the first challenges recruiters face is initial candidate screening. When
-        multiple candidates apply for a position, reviewing and screening each applicant can require considerable time and effort.
-      </Paragraph>
-      <Paragraph>The AI Recruiter Voice Agent explores how AI-powered voice interviews could support this initial screening stage.</Paragraph>
-      <Paragraph>
-        The concept provides two connected experiences: a recruiter interface to manage interviews and review candidate information,
-        and a candidate interface to participate in voice-based interviews.
-      </Paragraph>
-      <Paragraph>The goal was to explore a more organised and straightforward screening experience for both recruiters and candidates.</Paragraph>
-    </CaseSection>
+    <div className={`flex flex-col gap-5 p-6 md:p-8 ${classes.panel}`}>
+      <h3 className={`font-serif-display text-2xl ${classes.title}`}>{title}</h3>
+      <ul className="flex flex-col gap-3">
+        {items.map((item) => (
+          <li key={item} className={`flex gap-3 text-sm leading-relaxed ${classes.item}`}>
+            <span aria-hidden="true" className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${classes.marker}`} />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
 export function ProblemSection() {
   return (
-    <CaseSection id="the-problem" title="02. The Problem — The Effort Behind Initial Screening">
-      <Paragraph>Before moving forward with suitable candidates, recruiters need to complete an initial screening process.</Paragraph>
-      <Paragraph>When there are multiple applicants, this stage can involve:</Paragraph>
+    <CaseSection id="the-problem" number="01" title="The Problem">
+      <Lead>
+        Recruitment involves several stages, and one of the first challenges recruiters face is initial candidate screening. When
+        multiple candidates apply for a position, reviewing and screening each applicant can require considerable time and effort.
+      </Lead>
+      <Paragraph>
+        Before moving forward with suitable candidates, recruiters need to complete an initial screening process. When there are
+        multiple applicants, this stage can involve:
+      </Paragraph>
       <BulletList items={screeningSteps} />
       <Paragraph>Handling these activities manually can add to a recruiter&apos;s workload.</Paragraph>
-      <Paragraph>
-        <strong className="font-semibold text-[#f5efe5]">The design challenge:</strong> How might we explore an AI-powered voice
-        interview experience that supports recruiters during the initial screening stage while keeping the candidate experience simple?
-      </Paragraph>
+      <p className="max-w-3xl border-t border-white/15 pt-8 font-serif-display text-2xl leading-snug text-[#f5efe5]">
+        <strong className="font-semibold text-[#E9D18E]">The design challenge: </strong>
+        How might we explore an AI-powered voice interview experience that supports recruiters during the initial screening stage while
+        keeping the candidate experience simple?
+      </p>
     </CaseSection>
   );
 }
 
-export function IdeaSection() {
+export function ConceptSection() {
   return (
-    <CaseSection id="the-idea" title="03. The Idea — A Voice-Based Screening Experience">
+    <CaseSection id="the-concept" number="02" title="The Concept">
+      <Lead>
+        The AI Recruiter Voice Agent explores how AI-powered voice interviews could support this initial screening stage.
+      </Lead>
       <Paragraph>
-        The idea was to explore an AI-powered voice interview system that could support the first stage of candidate screening.
+        The concept provides two connected experiences: a recruiter interface to manage interviews and review candidate information,
+        and a candidate interface to participate in voice-based interviews.
       </Paragraph>
       <Paragraph>Instead of making the recruiter interface the only focus, I considered the experience from two perspectives.</Paragraph>
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="flex flex-col gap-4">
-          <p className="font-serif-display text-xl text-[#f5efe5]">For recruiters</p>
-          <BulletList items={recruiterResponsibilities} />
-        </div>
-        <div className="flex flex-col gap-4">
-          <p className="font-serif-display text-xl text-[#f5efe5]">For candidates</p>
-          <BulletList items={candidateResponsibilities} />
-        </div>
+        <ExperiencePanel tone="paper" title="For recruiters" items={recruiterResponsibilities} />
+        <ExperiencePanel tone="night" title="For candidates" items={candidateResponsibilities} />
       </div>
       <Paragraph>The two experiences work together to form one connected product concept.</Paragraph>
-    </CaseSection>
-  );
-}
-
-export function UsersSection() {
-  return (
-    <CaseSection id="understanding-the-users" title="04. Understanding the Users">
-      <Paragraph>
-        Before planning the interface, I explored the product from the perspective of its two main user groups.
-      </Paragraph>
-      <CaseSubsection title="Recruiters — Primary Users">
-        <Paragraph>
-          Recruiters are the primary users because the central purpose of the concept is to support their initial screening workload.
-        </Paragraph>
-        <Paragraph>Their interface needed to make it easier to:</Paragraph>
-        <BulletList items={recruiterNeeds} />
-      </CaseSubsection>
-      <CaseSubsection title="Candidates — Secondary Users">
-        <Paragraph>Candidates interact with the system to complete their voice interviews.</Paragraph>
-        <Paragraph>Their experience needed to provide:</Paragraph>
-        <BulletList items={candidateNeeds} />
-      </CaseSubsection>
-      <Paragraph>This helped me consider both sides of the experience while planning the screens.</Paragraph>
       <p className="max-w-3xl text-sm italic leading-relaxed text-[#e6c7a8]">
         Note: This stage represents product understanding and design exploration, not formal user interviews or validated user research.
       </p>

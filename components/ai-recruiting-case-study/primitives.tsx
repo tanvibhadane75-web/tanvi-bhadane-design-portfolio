@@ -1,12 +1,15 @@
 import type { ReactNode } from 'react';
 
-export function CaseSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+export function CaseSection({ id, number, title, children }: { id: string; number: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="mt-16 border-t border-white/15 pt-10">
-      <h2 id={id} className="font-serif-display text-3xl leading-tight text-[#f5efe5] md:text-4xl">
-        {title}
-      </h2>
-      <div className="mt-8 flex flex-col gap-6">{children}</div>
+    <section aria-labelledby={id} className="mt-24 border-t border-dashed border-white/20 pt-12 md:mt-28 md:pt-14">
+      <div className="flex flex-col gap-3">
+        <p className="font-hand text-2xl text-[#E9D18E]">{number}</p>
+        <h2 id={id} className="font-serif-display text-4xl leading-tight text-[#f5efe5] md:text-5xl">
+          {title}
+        </h2>
+      </div>
+      <div className="mt-10 flex flex-col gap-8">{children}</div>
     </section>
   );
 }
@@ -20,17 +23,20 @@ export function CaseSubsection({ title, children }: { title: string; children: R
   );
 }
 
-export function CaseDetail({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-4">
-      <h4 className="font-serif-display text-xl text-[#f5efe5]">{title}</h4>
-      {children}
-    </div>
-  );
+export function Lead({ children }: { children: ReactNode }) {
+  return <p className="max-w-3xl font-serif-display text-2xl leading-snug text-[#f5efe5] md:text-3xl">{children}</p>;
 }
 
 export function Paragraph({ children }: { children: ReactNode }) {
   return <p className="max-w-3xl text-base leading-relaxed text-[#d5cec5]">{children}</p>;
+}
+
+export function StickyNote({ children }: { children: ReactNode }) {
+  return (
+    <p className="w-fit -rotate-2 bg-[#E9D18E] px-4 py-2 font-hand text-lg leading-snug text-[#2b2620] shadow-[0_10px_18px_-14px_rgba(0,0,0,.7)]">
+      {children}
+    </p>
+  );
 }
 
 export function BulletList({ items }: { items: string[] }) {
