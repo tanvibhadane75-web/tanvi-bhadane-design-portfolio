@@ -66,7 +66,7 @@ const candidateScreens: Screen[] = [
     descriptions: [
       'The voice interview screen focuses on the interaction between the candidate and the AI interviewer.',
       'The interface explores different interview states, including when the AI is speaking and when it is listening.',
-      'Visual indicators, microphone controls and the timer help communicate the interview interaction.',
+      'Visual indicators and microphone controls help communicate the interview interaction.',
     ],
   },
   {
@@ -80,6 +80,19 @@ const candidateScreens: Screen[] = [
   },
 ];
 
+function DesktopFrame({ src, label }: { src: string; label: string }) {
+  return (
+    <figure className="overflow-hidden border border-white/15 bg-[#2a2420] shadow-[0_18px_30px_-24px_rgba(0,0,0,.7)]">
+      <div aria-hidden="true" className="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#9c604e]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#E9D18E]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#8a9a7b]" />
+      </div>
+      <img src={src} alt={label} loading="lazy" className="block h-auto w-full" />
+    </figure>
+  );
+}
+
 function ScreenEntry({ screen }: { screen: Screen }) {
   return (
     <div className="flex flex-col gap-5">
@@ -89,14 +102,14 @@ function ScreenEntry({ screen }: { screen: Screen }) {
           <Paragraph key={text}>{text}</Paragraph>
         ))}
       </div>
-      <ImagePlaceholder label={screen.label} src={screen.src} aspectClassName="aspect-[7/5]" />
+      <DesktopFrame label={screen.label} src={screen.src} />
     </div>
   );
 }
 
 export function HighFidelitySection() {
   return (
-    <CaseSection id="final-ui" number="06" title="Final UI">
+    <CaseSection id="final-ui" number="07" title="Final UI">
       <Paragraph>After exploring the layouts and visual system, I developed the high-fidelity screens in Figma.</Paragraph>
       <Paragraph>
         I grouped the final screens into two experiences: the recruiter dashboard and management journey, followed by the candidate

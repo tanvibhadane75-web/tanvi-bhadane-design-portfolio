@@ -58,7 +58,7 @@ function ExperiencePanel({ tone, title, items }: { tone: ExperienceTone; title: 
 
 export function ProblemSection() {
   return (
-    <CaseSection id="the-problem" number="01" title="The Problem">
+    <CaseSection id="the-problem" number="02" title="The Problem">
       <Lead>
         Recruitment involves several stages, and one of the first challenges recruiters face is initial candidate screening. When
         multiple candidates apply for a position, reviewing and screening each applicant can require considerable time and effort.
@@ -80,7 +80,7 @@ export function ProblemSection() {
 
 export function ConceptSection() {
   return (
-    <CaseSection id="the-concept" number="02" title="The Concept">
+    <CaseSection id="the-concept" number="03" title="The Concept">
       <Lead>
         The AI Recruiter Voice Agent explores how AI-powered voice interviews could support this initial screening stage.
       </Lead>
