@@ -5,7 +5,7 @@ const assetBase = '/projects/ai-recruiting-agent/visual-system';
 
 export function VisualSystemSection() {
   return (
-    <CaseSection id="design-system" number="05" title="Design System">
+    <CaseSection id="design-system" number="06" title="Design System">
       <Paragraph>
         After planning the screen layouts, I explored a consistent visual direction for the product. The design system helped bring the
         different screens together and maintain consistency across recruiter and candidate interfaces.
@@ -16,10 +16,6 @@ export function VisualSystemSection() {
       </CaseSubsection>
       <CaseSubsection title="Components">
         <Paragraph>I organised reusable interface elements to maintain consistency across screens.</Paragraph>
-        <Paragraph>
-          These included the interface components visible in my Figma design, such as buttons, input fields, navigation elements, cards and
-          other reusable elements.
-        </Paragraph>
         <ImagePlaceholder label="Components" src={`${assetBase}/components.png`} aspectClassName="aspect-[16/10]" />
       </CaseSubsection>
       <CaseSubsection title="Design System">

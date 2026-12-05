@@ -24,7 +24,7 @@ const learnings = [
 
 export function RoleSection() {
   return (
-    <CaseSection id="my-contribution" number="07" title="My Contribution">
+    <CaseSection id="my-contribution" number="08" title="My Contribution">
       <Paragraph>This was a four-member academic team project during my Fourth Year, Semester 1.</Paragraph>
       <Paragraph>
         My primary focus was understanding the product from a user and interface perspective, particularly the challenges associated with
@@ -41,7 +41,7 @@ export function RoleSection() {
 
 export function LearningSection() {
   return (
-    <CaseSection id="reflection" number="08" title="Reflection">
+    <CaseSection id="reflection" number="09" title="Reflection">
       <CaseSubsection title="Key learnings">
         <Paragraph>
           Working on this project helped me understand that designing a product involves more than creating visually appealing screens.

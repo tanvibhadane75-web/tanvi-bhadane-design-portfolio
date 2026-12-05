@@ -77,7 +77,7 @@ function SketchWireframePair({ title, sketch, wireframe }: { title: string; sket
 
 export function MappingSection() {
   return (
-    <CaseSection id="mapping-the-experience" number="03" title="Mapping the Experience">
+    <CaseSection id="mapping-the-experience" number="04" title="Mapping the Experience">
       <Paragraph>Before moving into interface design, I mapped the overall experience using hand-drawn flowcharts.</Paragraph>
       <Paragraph>
         This helped me understand how the different parts of the product connect and what steps each user needs to follow.
@@ -95,7 +95,7 @@ export function MappingSection() {
 
 export function SketchesAndWireframesSection() {
   return (
-    <CaseSection id="wireframing" number="04" title="Wireframing">
+    <CaseSection id="wireframing" number="05" title="Wireframing">
       <Paragraph>Once the user journeys were mapped, I started exploring the screen structure.</Paragraph>
       <Paragraph>
         I began with hand-drawn sketches to quickly explore possible layouts and decide what information each screen should contain.
