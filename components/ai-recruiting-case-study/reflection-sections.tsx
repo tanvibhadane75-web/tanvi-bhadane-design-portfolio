@@ -22,50 +22,9 @@ const learnings = [
   'Connect design thinking with frontend development.',
 ];
 
-export function DecisionsSection() {
-  return (
-    <CaseSection id="key-design-decisions" title="09. Key Design Decisions">
-      <Paragraph>During the design process, I focused on a few important interface decisions.</Paragraph>
-      <CaseSubsection title="Separate Experiences for Different Users">
-        <Paragraph>
-          Recruiters and candidates have different goals, so I explored separate interfaces for each user group rather than combining
-          everything into one experience.
-        </Paragraph>
-      </CaseSubsection>
-      <CaseSubsection title="Organised Recruiter Navigation">
-        <Paragraph>
-          The recruiter interface uses dedicated sections for Dashboard, Create Interview, All Interviews and Profile to keep the main
-          navigation organised.
-        </Paragraph>
-      </CaseSubsection>
-      <CaseSubsection title="Clear Information Hierarchy">
-        <Paragraph>
-          I structured information according to its purpose so recruiters could distinguish between interview records, individual
-          candidate details and feedback.
-        </Paragraph>
-      </CaseSubsection>
-      <CaseSubsection title="Understandable Voice Interaction">
-        <Paragraph>
-          The candidate voice interview interface explores clear speaking and listening states so candidates can understand what is
-          happening during the interaction.
-        </Paragraph>
-      </CaseSubsection>
-      <CaseSubsection title="Consistent Components">
-        <Paragraph>
-          Reusable components and a consistent visual language helped maintain continuity across the different screens.
-        </Paragraph>
-      </CaseSubsection>
-      <Paragraph>
-        These decisions represent the design intentions explored in the interface, rather than usability outcomes validated through
-        testing.
-      </Paragraph>
-    </CaseSection>
-  );
-}
-
 export function RoleSection() {
   return (
-    <CaseSection id="my-role" title="10. My Role & Contribution">
+    <CaseSection id="my-contribution" number="07" title="My Contribution">
       <Paragraph>This was a four-member academic team project during my Fourth Year, Semester 1.</Paragraph>
       <Paragraph>
         My primary focus was understanding the product from a user and interface perspective, particularly the challenges associated with
@@ -82,13 +41,13 @@ export function RoleSection() {
 
 export function LearningSection() {
   return (
-    <CaseSection id="what-i-learned" title="11. What I Learned">
-      <Paragraph>
-        Working on this project helped me understand that designing a product involves more than creating visually appealing screens.
-      </Paragraph>
-      <Paragraph>I learned to:</Paragraph>
-      <BulletList items={learnings} />
-      <CaseSubsection title="Reflection">
+    <CaseSection id="reflection" number="08" title="Reflection">
+      <CaseSubsection title="Key learnings">
+        <Paragraph>
+          Working on this project helped me understand that designing a product involves more than creating visually appealing screens.
+        </Paragraph>
+        <Paragraph>I learned to:</Paragraph>
+        <BulletList items={learnings} />
         <Paragraph>
           One of my biggest takeaways was understanding how important the initial planning stage is in the design process.
         </Paragraph>
@@ -96,10 +55,16 @@ export function LearningSection() {
           Mapping the recruiter and candidate journeys helped me see the product as a complete experience rather than a collection of
           individual screens.
         </Paragraph>
+      </CaseSubsection>
+      <CaseSubsection title="Future improvements">
         <Paragraph>
           If I continue developing this project, I would like to gather feedback from actual recruiters and candidates, conduct usability
           testing and refine the experience based on their feedback.
         </Paragraph>
+        <p className="max-w-3xl text-sm italic leading-relaxed text-[#e6c7a8]">
+          Note: These decisions represent the design intentions explored in the interface, rather than usability outcomes validated through
+          testing.
+        </p>
       </CaseSubsection>
       <p className="font-serif-display text-2xl text-[#f5efe5]">Designing with purpose, one screen at a time.</p>
     </CaseSection>

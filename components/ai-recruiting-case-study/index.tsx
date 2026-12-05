@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { projects } from '@/lib/content';
 import { CaseStudyHeader } from './header';
-import { OverviewSection, ProblemSection, IdeaSection, UsersSection } from './story-sections';
+import { ProblemSection, ConceptSection } from './story-sections';
 import { MappingSection, SketchesAndWireframesSection } from './journey-sections';
 import { VisualSystemSection } from './visual-system-section';
 import { HighFidelitySection } from './screens-section';
-import { DecisionsSection, RoleSection, LearningSection } from './reflection-sections';
+import { RoleSection, LearningSection } from './reflection-sections';
 
 export function AiRecruitingCaseStudy() {
   const nextProject = projects[1];
@@ -19,15 +19,12 @@ export function AiRecruitingCaseStudy() {
 
         <CaseStudyHeader />
 
-        <OverviewSection />
         <ProblemSection />
-        <IdeaSection />
-        <UsersSection />
+        <ConceptSection />
         <MappingSection />
         <SketchesAndWireframesSection />
         <VisualSystemSection />
         <HighFidelitySection />
-        <DecisionsSection />
         <RoleSection />
         <LearningSection />
 

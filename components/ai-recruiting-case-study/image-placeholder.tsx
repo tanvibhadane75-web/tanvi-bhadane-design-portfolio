@@ -7,9 +7,11 @@ type ImagePlaceholderProps = {
 export function ImagePlaceholder({ label, src, aspectClassName = 'aspect-[4/3]' }: ImagePlaceholderProps) {
   if (src) {
     return (
-      <figure className="overflow-hidden border border-[#b9a898] bg-[#fffaf1]">
-        <img src={src} alt={label} loading="lazy" className="h-auto w-full" />
-      </figure>
+      <div
+        className={`${aspectClassName} overflow-hidden border border-[#b9a898] bg-[#fffaf1] transition-shadow duration-300 hover:shadow-[0_18px_30px_-22px_rgba(0,0,0,.7)]`}
+      >
+        <img src={src} alt={label} loading="lazy" className="h-full w-full object-contain p-2" />
+      </div>
     );
   }
 
