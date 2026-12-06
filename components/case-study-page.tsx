@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { projects, type Project } from '@/lib/content';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 type CaseStudyPageProps = { project: Project };
 
@@ -216,9 +217,12 @@ export function CaseStudyPage({ project }: CaseStudyPageProps) {
   return (
     <main className="case-file grid-paper min-h-svh px-5 py-10 md:px-8 md:py-16">
       <article className="mx-auto max-w-5xl">
-        <Link href="/#projects" className="font-hand text-xl text-[#e6c7a8] transition-colors hover:text-[#E9D18E]">
-          ← Back to Selected Work
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <Link href="/#work" className="font-hand text-xl text-[#e6c7a8] transition-colors hover:text-[#E9D18E]">
+            ← Back to Work
+          </Link>
+          <ThemeToggle />
+        </div>
 
         <header className="mt-10 flex flex-col gap-10">
           <div className="grid gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(280px,.95fr)] md:items-center">
@@ -310,8 +314,8 @@ export function CaseStudyPage({ project }: CaseStudyPageProps) {
             <Link href={`/projects/${previous.slug}`} className="font-hand text-lg text-[#e6c7a8] hover:text-[#E9D18E]">
               ← Previous: {previous.title}
             </Link>
-            <Link href="/#projects" className="font-hand text-lg text-[#e6c7a8] hover:text-[#E9D18E]">
-              Back to Selected Work
+            <Link href="/work" className="font-hand text-lg text-[#e6c7a8] hover:text-[#E9D18E]">
+              Back to Work
             </Link>
           </div>
         </nav>

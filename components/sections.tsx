@@ -124,7 +124,7 @@ export function About() {
   return (
     <section id="about" className="grid-paper scroll-mt-24 px-5 py-24 md:px-8 md:py-32">
       <div className="mx-auto max-w-6xl">
-        <header className="reveal relative">
+        <header className="reveal is-visible relative">
           <SectionLabel>chapter two — pages from my journal</SectionLabel>
           <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">A little more about me...</h2>
           <p className="mt-4 max-w-2xl leading-relaxed">
@@ -338,12 +338,12 @@ export function DreamWishJar() {
   }
 
   return (
-    <section id="wish-jar" className="grid-paper scroll-mt-24 border-y border-[var(--line)] px-5 py-24 md:px-8 md:py-32">
+    <section id="wish-jar" className="grid-paper theme-divider scroll-mt-24 border-y px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
         <div className="reveal max-w-2xl">
-          <SectionLabel>chapter seven — a little something for the guestbook</SectionLabel>
-          <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">A jar full of dreams.</h2>
-          <p className="wish-subtitle mt-2 font-hand text-2xl text-[#E9D18E]">Everyone has somewhere they&apos;ve dreamed of going. Leave a little wish and let it become a star in this jar.</p>
+          <SectionLabel>a little jar of wishes</SectionLabel>
+          <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">A little jar of wishes ✨</h2>
+          <p className="wish-subtitle mt-2 font-hand text-2xl">Some hopes, little dreams and things I&apos;m looking forward to.</p>
         </div>
 
         <div className="mt-14 grid items-center gap-16 md:grid-cols-2 md:gap-20">
@@ -380,7 +380,7 @@ export function DreamWishJar() {
                 type="button"
                 onClick={(event) => pickLuckyStar(event.currentTarget)}
                 disabled={isPicking}
-                className="inline-flex min-h-11 items-center gap-2 bg-neutral-900 px-5 py-3 text-sm tracking-wide text-white transition-colors hover:bg-[#8a7a5c] disabled:cursor-wait disabled:opacity-60"
+                className="inline-flex min-h-11 items-center gap-2 border border-[#34312f]/20 bg-[#E9D18E] px-5 py-3 text-sm font-medium tracking-wide text-[#2b2620] transition-colors hover:bg-[#D9B7A5] disabled:cursor-wait disabled:opacity-60"
               >
                 Pick a lucky star <span aria-hidden="true">✨</span>
               </button>
@@ -475,7 +475,7 @@ export function DreamWishJar() {
               type="button"
               onClick={() => setShowAllWishes((current) => !current)}
               aria-expanded={showAllWishes}
-              className="mt-6 inline-flex min-h-11 items-center border-b border-neutral-900 pb-1 text-sm tracking-wide text-neutral-900 transition-colors hover:text-[#8a7a5c]"
+              className="theme-link mt-6 inline-flex min-h-11 items-center border-b border-current pb-1 text-sm tracking-wide transition-colors"
             >
               {showAllWishes ? 'Show fewer wishes' : `Show all ${wishes.length} wishes`}
             </button>
@@ -522,25 +522,25 @@ export function DreamWishJar() {
 
 function CurrentlyContent({ embedded = false }: { embedded?: boolean }) {
   return (
-    <div id="currently" className={embedded ? 'scroll-mt-24 pt-16 border-t border-white/15' : 'mx-auto max-w-4xl'}>
+    <div id="currently" className={embedded ? 'theme-divider scroll-mt-24 border-t pt-16' : 'mx-auto max-w-4xl'}>
       <div className="reveal">
-        <p className="font-hand text-xl !text-[#D9B7A5]">a note from right now</p>
-        <h3 className="mt-2 font-serif-display text-3xl text-neutral-900 md:text-4xl">What I&apos;m currently up to.</h3>
+        <p className="theme-accent font-hand text-xl">a note from right now</p>
+        <h3 className="mt-2 font-serif-display text-3xl md:text-4xl">What I&apos;m currently up to.</h3>
       </div>
 
       <div className="relative mt-10">
-        <span aria-hidden="true" className="absolute bottom-2 left-[15px] top-2 w-px bg-white/20" />
+        <span aria-hidden="true" className="theme-divider absolute bottom-2 left-[15px] top-2 border-l" />
         <ol className="space-y-10">
           {currently.map((item, i) => (
             <li key={item.index} className="reveal relative pl-12" style={{ '--reveal-delay': `${i * 130}ms` } as React.CSSProperties}>
               <span aria-hidden="true" className="absolute left-0 top-1.5 h-8 w-8 rounded-full border border-[#ddd0bb] bg-white" />
               <span aria-hidden="true" className="absolute left-[7px] top-[13px] h-2.5 w-2.5 rounded-full bg-[#e8dfd2] ring-4 ring-white" />
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span className="font-hand text-lg text-[#E9D18E]">{item.index}</span>
-                <h4 className="font-serif-display text-2xl text-[#f5efe5]">{item.title}</h4>
-                <span className="font-hand text-lg text-[#D9B7A5]">· {item.note}</span>
+                <span className="theme-accent font-hand text-lg">{item.index}</span>
+                <h4 className="theme-ink-primary font-serif-display text-2xl">{item.title}</h4>
+                <span className="theme-ink-muted font-hand text-lg">· {item.note}</span>
               </div>
-              <p className="mt-2 max-w-xl leading-relaxed text-neutral-600">{item.text}</p>
+              <p className="mt-2 max-w-xl leading-relaxed">{item.text}</p>
             </li>
           ))}
         </ol>
@@ -934,8 +934,8 @@ function AchievementsContent({ embedded = false }: { embedded?: boolean }) {
   return (
     <div id="activities" className={embedded ? 'scroll-mt-24 pt-16' : 'mx-auto max-w-5xl'}>
       <div className="reveal max-w-2xl">
-        <p className="font-hand text-xl !text-[#D9B7A5]">beyond the classroom</p>
-        <h3 className="mt-2 font-serif-display text-3xl text-neutral-900 md:text-4xl">Achievements &amp; extracurricular activities</h3>
+        <p className="theme-accent font-hand text-xl">beyond the classroom</p>
+        <h3 className="mt-2 font-serif-display text-3xl md:text-4xl">Achievements &amp; extracurricular activities</h3>
         <p className="mt-3 leading-relaxed text-neutral-600">A few milestones, teams and communities that have shaped my journey.</p>
       </div>
       <div className="resume-paper paper-card paper-edge mt-8 grid gap-8 overflow-hidden p-7 md:grid-cols-2 md:p-12">
@@ -948,13 +948,13 @@ function AchievementsContent({ embedded = false }: { embedded?: boolean }) {
 
 export function ExperienceAndEducation() {
   return (
-    <section id="resume" className="scroll-mt-24 border-t border-white/15 px-5 py-20 md:px-8 md:py-28">
+    <section id="resume" className="theme-divider scroll-mt-24 border-t px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-5xl space-y-14">
         <div>
           <div className="reveal flex flex-wrap items-end justify-between gap-6">
             <div>
               <SectionLabel>chapter four — experience &amp; education</SectionLabel>
-              <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">Experience &amp; Education</h2>
+              <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">Experience &amp; Education</h2>
             </div>
             <div className="flex flex-wrap gap-3">
               <a
@@ -970,7 +970,7 @@ export function ExperienceAndEducation() {
               <a
                 href="/Tanvi_Bhadane_CV_(2).pdf"
                 download="Tanvi-Bhadane-CV.pdf"
-                className="group inline-flex items-center gap-3 bg-neutral-900 px-5 py-3 text-sm tracking-wide !text-white transition-colors duration-300 hover:bg-[#8a7a5c]"
+                className="group inline-flex items-center gap-3 border border-[#34312f]/20 bg-[#E9D18E] px-5 py-3 text-sm font-medium tracking-wide !text-[#2b2620] transition-colors duration-300 hover:bg-[#D9B7A5]"
               >
                 Download PDF
                 <svg width="15" height="15" viewBox="0 0 15 15" className="transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true">
@@ -994,7 +994,7 @@ export function ExperienceAndEducation() {
 
 export function CertificationsAndLearning() {
   return (
-    <section id="certifications" className="scroll-mt-24 border-t border-white/15 px-5 py-20 md:px-8 md:py-28">
+    <section id="certifications" className="theme-divider scroll-mt-24 border-t px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl space-y-14">
         <div>
           <div className="reveal relative flex flex-wrap items-end justify-between gap-5">

@@ -1,16 +1,8 @@
 import { Nav } from '@/components/nav';
-import {
-  About,
-  BackToTop,
-  CertificationsAndLearning,
-  Contact,
-  DreamWishJar,
-  ExperienceAndEducation,
-  Hero,
-  Projects,
-  Skills,
-} from '@/components/sections';
-import { BeyondSection } from '@/components/beyond-section';
+import { HomeHero, HomeAboutPreview } from '@/components/home-sections';
+import { EditorialWorkSection } from '@/components/editorial-work';
+import { BackToTop, DreamWishJar } from '@/components/sections';
+import { ConnectFooter } from '@/components/connect-footer';
 import { RevealInit } from '@/hooks/use-reveal';
 
 export default function Home() {
@@ -19,16 +11,12 @@ export default function Home() {
       <RevealInit />
       <Nav />
       <main>
-        <Hero />
-        <Projects />
-        <About />
-        <Skills />
-        <ExperienceAndEducation />
-        <CertificationsAndLearning />
-        <BeyondSection />
+        <HomeHero />
+        <EditorialWorkSection />
+        <HomeAboutPreview />
         <DreamWishJar />
-        <Contact />
       </main>
+      <ConnectFooter />
       <BackToTop />
     </>
   );

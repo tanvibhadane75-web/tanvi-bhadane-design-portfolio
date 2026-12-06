@@ -21,9 +21,28 @@
   --radius: 0.25rem;
 }
 
-:root {
-  --paper: #171717;
-  --ink: #F5F2ED;
+:root,
+[data-theme="light"] {
+  --paper: #fbf8f2;
+  --ink: #2c2723;
+  --surface-page: #fbf8f2;
+  --surface-panel: #f3ece0;
+  --grid-line: rgba(98, 92, 85, 0.065);
+  --ink-primary: #2c2723;
+  --ink-secondary: #5e564d;
+  --ink-muted: #7a7066;
+  --accent-warm: #8a5e4b;
+  --accent-gold: #8a6420;
+  --accent-link: #8a5e4b;
+  --accent-link-hover: #6c4333;
+  --border-subtle: rgba(52, 49, 47, 0.14);
+  --border-dashed: rgba(52, 49, 47, 0.22);
+  --nav-bg: rgba(251, 248, 242, 0.94);
+  --nav-bg-top: rgba(251, 248, 242, 0.78);
+  --nav-border: rgba(52, 49, 47, 0.12);
+  --nav-text: #5e564d;
+  --nav-text-active: #2c2723;
+  --nav-accent: #9c604e;
   --dusty-peach: #D9B7A5;
   --sage: #A8B8A0;
   --butter: #E9D18E;
@@ -34,6 +53,29 @@
   --beige-deep: #B77C64;
   --grey: #77716A;
   --line: #E2DBD0;
+}
+
+[data-theme="dark"] {
+  --paper: #171717;
+  --ink: #F5F2ED;
+  --surface-page: #171717;
+  --surface-panel: #221d19;
+  --grid-line: rgba(245, 239, 229, 0.035);
+  --ink-primary: #f5efe5;
+  --ink-secondary: #d5cec5;
+  --ink-muted: #a59b8f;
+  --accent-warm: #D9B7A5;
+  --accent-gold: #E9D18E;
+  --accent-link: #e6c7a8;
+  --accent-link-hover: #E9D18E;
+  --border-subtle: rgba(255, 255, 255, 0.15);
+  --border-dashed: rgba(255, 255, 255, 0.2);
+  --nav-bg: rgba(17, 17, 17, 0.95);
+  --nav-bg-top: rgba(23, 23, 23, 0.8);
+  --nav-border: rgba(255, 255, 255, 0.12);
+  --nav-text: #a3a3a3;
+  --nav-text-active: #f5f5f5;
+  --nav-accent: #E9D18E;
 }
 
 @layer base {
@@ -70,15 +112,17 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-color: #171717;
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
     background-image:
-      linear-gradient(to right, rgba(245, 239, 229, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(245, 239, 229, 0.035) 1px, transparent 1px);
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     background-size: 32px 32px;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
   ::selection {
     background: var(--beige);
-    color: var(--ink);
+    color: #2c2723;
   }
 }
 
@@ -218,38 +262,39 @@
 }
 
 .grid-paper {
-  background-color: #171717;
+  background-color: var(--surface-page);
   background-image:
-    linear-gradient(to right, rgba(245, 239, 229, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 239, 229, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 32px 32px;
-  color: #f5efe5;
+  color: var(--ink-primary);
 }
 
 main > section {
-  background-color: #171717 !important;
-  color: #f5efe5;
+  background-color: var(--surface-page) !important;
+  color: var(--ink-primary);
 }
 
 main > section:not(.grid-paper) {
   background-image:
-    linear-gradient(to right, rgba(245, 239, 229, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 239, 229, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
 main > section h1,
 main > section h2,
-main > section h3 {
-  color: #f5efe5 !important;
+main > section h3,
+main > section h4 {
+  color: var(--ink-primary) !important;
 }
 
 main > section p {
-  color: #d5cec5 !important;
+  color: var(--ink-secondary) !important;
 }
 
 main > section a:not([class*="bg-"]):not(.quick-link) {
-  color: #e6c7a8;
+  color: var(--accent-link);
 }
 
 main > section .paper-card,
@@ -262,11 +307,13 @@ main > section .hero-polaroid {
 main > section .paper-card h1,
 main > section .paper-card h2,
 main > section .paper-card h3,
+main > section .paper-card h4,
 main > section .paper-card p,
 main > section .paper-card a,
 main > section .sticky-note h1,
 main > section .sticky-note h2,
 main > section .sticky-note h3,
+main > section .sticky-note h4,
 main > section .sticky-note p,
 main > section .sticky-note a,
 main > section .quick-link h1,
@@ -283,7 +330,7 @@ main > section .hero-polaroid a {
 }
 
 .section-label {
-  color: #D9B7A5 !important;
+  color: var(--accent-warm) !important;
 }
 main > section .paper-card .section-label {
   color: #8a5e4b !important;
@@ -296,7 +343,65 @@ main > section p.hero-availability {
   color: #4f6550 !important;
 }
 main > section .wish-subtitle {
-  color: #E9D18E !important;
+  color: var(--accent-gold) !important;
+}
+
+.site-nav {
+  background-color: var(--nav-bg-top);
+  color: var(--nav-text-active);
+}
+.site-nav.is-scrolled {
+  background-color: var(--nav-bg);
+  box-shadow: 0 1px 0 var(--nav-border);
+}
+.site-nav-brand {
+  color: var(--nav-text-active);
+}
+.site-nav-link {
+  color: var(--nav-text);
+}
+.site-nav-link:hover {
+  color: var(--accent-gold);
+}
+.site-nav-link.is-active {
+  color: var(--nav-text-active);
+}
+.site-nav-underline {
+  background-color: var(--nav-accent);
+}
+.theme-toggle-btn {
+  border-color: var(--border-subtle);
+  background-color: var(--surface-panel);
+  color: var(--ink-primary);
+}
+.theme-toggle-btn:hover {
+  border-color: var(--accent-warm);
+  color: var(--accent-warm);
+}
+.theme-divider {
+  border-color: var(--border-subtle);
+}
+.theme-panel {
+  background-color: var(--surface-panel);
+  border-color: var(--border-subtle);
+}
+.theme-ink-primary {
+  color: var(--ink-primary);
+}
+.theme-ink-secondary {
+  color: var(--ink-secondary);
+}
+.theme-ink-muted {
+  color: var(--ink-muted);
+}
+.theme-accent {
+  color: var(--accent-warm);
+}
+.theme-link {
+  color: var(--accent-link);
+}
+.theme-link:hover {
+  color: var(--accent-link-hover);
 }
 main > section .resume-paper {
   color: #34312f;
@@ -999,18 +1104,18 @@ button.dream-star:focus-visible { outline: 2px solid #8c6953; outline-offset: 3p
 }
 
 .case-file {
-  color: #d5cec5;
+  color: var(--ink-secondary);
 }
 .case-file h1,
 .case-file h2,
 .case-file h3 {
-  color: #f5efe5;
+  color: var(--ink-primary);
 }
 .case-file p {
-  color: #d5cec5;
+  color: var(--ink-secondary);
 }
-.case-file a {
-  color: #e6c7a8;
+.case-file a:not([class*="bg-"]) {
+  color: var(--accent-link);
 }
 .case-file .case-note h2,
 .case-file .case-note h3,
@@ -1021,14 +1126,34 @@ button.dream-star:focus-visible { outline: 2px solid #8c6953; outline-offset: 3p
 .case-file .case-editable-note p:last-child {
   color: #766c62;
 }
+:root:not([data-theme="dark"]) .case-file [class*="bg-[#221d19]"],
+:root:not([data-theme="dark"]) .case-file [class*="bg-[#2a2420]"] {
+  background-color: var(--surface-panel);
+}
+:root:not([data-theme="dark"]) .case-file [class*="border-white/15"],
+:root:not([data-theme="dark"]) .case-file [class*="border-white/20"],
+:root:not([data-theme="dark"]) .case-file [class*="border-white/10"] {
+  border-color: var(--border-subtle);
+}
+:root:not([data-theme="dark"]) .case-file [class*="text-[#f5efe5]"],
+:root:not([data-theme="dark"]) .case-file [class*="text-[#d5cec5]"] {
+  color: var(--ink-primary);
+}
+:root:not([data-theme="dark"]) .case-file [class*="text-[#e6c7a8]"],
+:root:not([data-theme="dark"]) .case-file [class*="text-[#D9B7A5]"] {
+  color: var(--accent-warm);
+}
+:root:not([data-theme="dark"]) .case-file [class*="text-[#E9D18E]"] {
+  color: var(--accent-gold);
+}
 
 /* About me — scrapbook photo wall */
 .photo-wall {
-  border: 1px dashed rgba(245, 239, 229, 0.14);
+  border: 1px dashed var(--border-dashed);
   touch-action: pan-y;
 }
 .photo-wall-hint {
-  color: #e9d18e;
+  color: var(--accent-gold);
   transform: rotate(-1.5deg);
 }
 .wall-tone-peach { --tone: #d9b7a5; background-color: var(--tone); }
@@ -1192,18 +1317,20 @@ button.dream-star:focus-visible { outline: 2px solid #8c6953; outline-offset: 3p
   backdrop-filter: blur(4px);
 }
 
-/* Fix: Beyond section — override global dark text rule for light-background section */
-#beyond p,
-#beyond h2,
-#beyond h3 {
-  color: inherit !important;
+/* Fix: Beyond section — keep dark text inside paper cards and theme ink outside */
+#beyond h2 {
+  color: var(--ink-primary) !important;
+}
+#beyond > div > header > p,
+#beyond > div > p {
+  color: var(--ink-secondary) !important;
 }
 #beyond .paper-card p,
 #beyond .paper-card h3 {
   color: #625c55 !important;
 }
-#beyond > div > div > p {
-  color: #766c62 !important;
+#beyond .paper-card h3 {
+  color: #34312f !important;
 }
 
 /* Fix: Contact section hover contrast — WCAG AA compliant (#6b5c3e = ~5.1:1 on white) */

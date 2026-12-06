@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { projects } from '@/lib/content';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { CaseStudyLightboxProvider } from './image-lightbox';
 import { CaseStudyHeader } from './header';
 import { ProblemSection, ConceptSection } from './story-sections';
@@ -15,9 +16,12 @@ export function AiRecruitingCaseStudy() {
     <CaseStudyLightboxProvider>
       <main className="case-file grid-paper min-h-svh overflow-x-hidden px-5 py-10 md:px-8 md:py-16">
         <article className="mx-auto w-full min-w-0 max-w-5xl">
-          <Link href="/#projects" className="font-hand text-xl text-[#e6c7a8] transition-colors hover:text-[#E9D18E]">
-            ← Back to Projects
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Link href="/#work" className="font-hand text-xl text-[#e6c7a8] transition-colors hover:text-[#E9D18E]">
+              ← Back to Work
+            </Link>
+            <ThemeToggle />
+          </div>
 
           <CaseStudyHeader />
 
@@ -44,8 +48,8 @@ export function AiRecruitingCaseStudy() {
                 Explore Case Study →
               </Link>
             </div>
-            <Link href="/#projects" className="w-fit font-hand text-lg text-[#e6c7a8] hover:text-[#E9D18E]">
-              ← Back to Selected Work
+            <Link href="/work" className="w-fit font-hand text-lg text-[#e6c7a8] hover:text-[#E9D18E]">
+              ← Back to Work
             </Link>
           </nav>
         </article>

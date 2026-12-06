@@ -10,7 +10,7 @@ const hand = Caveat({ subsets: ['latin'], variable: '--font-hand' });
 export const metadata: Metadata = {
   title: 'Tanvi Bhadane — A Little Journal of a Curious Mind',
   description:
-    'A scrapbook-style portfolio by Tanvi Bhadane, an engineering graduate interested in technology, data, design, music, books and building thoughtful digital experiences.',
+    'A scrapbook-style portfolio by Tanvi Bhadane — exploring UX/UI, product design, data analytics, and building thoughtful digital experiences.',
   keywords: ['Tanvi Bhadane', 'portfolio', 'data analytics', 'UI/UX', 'web development', 'design'],
   openGraph: {
     title: 'Tanvi Bhadane — A Little Journal of a Curious Mind',
@@ -21,11 +21,26 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#171717',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fbf8f2' },
+    { media: '(prefers-color-scheme: dark)', color: '#171717' },
+  ],
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
 };
+
+const themeInitScript = `
+(function(){
+  try {
+    var saved = window.localStorage.getItem('tanvi-portfolio-theme');
+    var theme = saved === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -33,7 +48,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${hand.variable} ${devanagari.variable}`}>
+    <html
+      lang="en"
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${sans.variable} ${serif.variable} ${hand.variable} ${devanagari.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="font-sans">{children}</body>
     </html>
   );
