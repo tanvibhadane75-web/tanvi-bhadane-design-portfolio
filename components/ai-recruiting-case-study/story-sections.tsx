@@ -9,16 +9,16 @@ const screeningSteps = [
 
 const recruiterResponsibilities = [
   'Navigate cleanly across Dashboard, Create Interview, All Interviews, Profile, and Logout.',
-  'Create interviews with job details, duration, and focus type, then preview generated questions.',
-  'Track scheduled, pending, and completed interviews from a unified management table.',
-  'Inspect individual candidate details, structured scores, strengths, areas for improvement, and Q&A highlights.',
+  'Set up job details, duration, and focus type, then preview generated interview questions.',
+  'Track scheduled, pending, and completed interviews from one searchable directory.',
+  'Review candidate details, structured scores, strengths, areas for improvement, and Q&A highlights.',
 ];
 
 const candidateResponsibilities = [
-  'Review clear preparation instructions and confirm microphone permission before starting.',
-  'Follow a calm, distraction-free voice interface with explicit AI speaking and listening turn states.',
-  'Track question progress across the session without feeling lost or rushed.',
-  'Receive immediate confirmation and clear next-step expectations once the interview finishes.',
+  'Read clear instructions and confirm microphone readiness before the session starts.',
+  'Follow a distraction-free voice room with explicit AI speaking and listening states.',
+  'See clear question progress across the interview without feeling rushed or confused.',
+  'Receive immediate confirmation and clear next-step expectations once finished.',
 ];
 
 type ExperienceTone = 'paper' | 'night';
@@ -60,18 +60,18 @@ export function ProblemSection() {
   return (
     <CaseSection id="the-problem" number="02" title="The Problem">
       <Lead>
-        Early-stage hiring often bottlenecks at initial candidate screening. When many applicants apply for a single role, repetitive first-round coordination pulls recruiters away from deeper evaluation.
+        Early-stage hiring often bottlenecks at initial candidate screening. When many applicants apply for a role, repetitive coordination pulls recruiters away from deeper evaluation.
       </Lead>
       <Paragraph>
-        Through secondary research into early-stage recruitment workflows and common screening tools, four recurring points of friction stood out:
+        Looking into typical first-round hiring workflows through secondary research highlighted four recurring points of friction:
       </Paragraph>
       <BulletList items={screeningSteps} />
       <Paragraph>
-        At the same time, automated screening tools can easily feel cold or disorienting for candidates if voice prompts, turn-taking, and audio readiness are not communicated clearly.
+        On the flip side, automated voice interviews can feel disorienting for applicants when audio checks, turn-taking, and progress are unclear.
       </Paragraph>
       <p className="max-w-3xl border-t border-white/15 pt-8 font-serif-display text-2xl leading-snug text-[#f5efe5]">
         <strong className="font-semibold text-[#E9D18E]">The design challenge: </strong>
-        How might we structure a desktop AI Recruiter Voice Agent experience that reduces first-round coordination overhead for recruiters while keeping the voice interview calm, predictable, and transparent for candidates?
+        How might we structure a desktop AI Recruiter Voice Agent experience that reduces screening overhead for recruiters while keeping the voice interview calm and transparent for candidates?
       </p>
     </CaseSection>
   );
@@ -79,22 +79,22 @@ export function ProblemSection() {
 
 export function ConceptSection() {
   return (
-    <CaseSection id="the-concept" number="03" title="The Concept">
+    <CaseSection id="understanding-the-users" number="03" title="Understanding the Users">
       <Lead>
-        AI Recruiter Voice Agent pairs two connected desktop journeys around a single interview link: a structured recruiter workspace and a focused candidate voice room.
+        AI Recruiter Voice Agent connects two very different mindsets around a single interview link: recruiters managing volume and candidates navigating a live voice screen.
       </Lead>
       <Paragraph>
-        Rather than treating the candidate experience as an afterthought, I mapped both sides together so that every piece of setup on the recruiter side translates into a clear, low-friction session for the applicant.
+        Based on secondary research and product exploration, I mapped both user groups separately so neither side was forced into the other&apos;s interface.
       </Paragraph>
       <div className="grid gap-6 md:grid-cols-2">
-        <ExperiencePanel tone="paper" title="For recruiters" items={recruiterResponsibilities} />
-        <ExperiencePanel tone="night" title="For candidates" items={candidateResponsibilities} />
+        <ExperiencePanel tone="paper" title="Recruiters — needing oversight & speed" items={recruiterResponsibilities} />
+        <ExperiencePanel tone="night" title="Candidates — needing calm & clarity" items={candidateResponsibilities} />
       </div>
       <Paragraph>
-        Separating the recruiter management hub from the candidate&apos;s linear voice room kept each interface focused on what that person needs in the moment, without unnecessary chrome.
+        Keeping the recruiter workspace separate from the candidate&apos;s linear voice room allowed dense pipeline tools on one side and minimal, guided focus on the other.
       </Paragraph>
       <p className="max-w-3xl text-sm italic leading-relaxed !text-[#e6c7a8]">
-        Note: This concept and framing reflect secondary research and design exploration, not formal user interviews, usability testing, or measured hiring outcomes.
+        Research scope: Secondary research and product exploration only — no formal user interviews, usability testing, or validated metrics were conducted.
       </p>
     </CaseSection>
   );

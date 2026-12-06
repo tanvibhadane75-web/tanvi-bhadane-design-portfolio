@@ -156,15 +156,15 @@ export function BeyondSection() {
   }
 
   return (
-    <section id="beyond" className="scroll-mt-24 border-y border-[var(--line)] px-5 py-24 md:px-8 md:py-32">
+    <section id="beyond" className="scroll-mt-24 border-y border-white/15 px-5 py-20 md:px-8 md:py-24">
       <div className="mx-auto max-w-6xl">
         <header className="reveal">
-          <SectionLabel>chapter five — beyond the screen</SectionLabel>
+          <SectionLabel>chapter six — beyond the screen</SectionLabel>
           <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">{beyond.heading}</h2>
-          <p className="mt-4 max-w-2xl leading-relaxed text-[#625c55]">{beyond.subtitle}</p>
+          <p className="mt-3 max-w-2xl leading-relaxed text-[#625c55]">{beyond.subtitle}</p>
         </header>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-2">
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
           <article className="paper-card paper-edge reveal relative p-6 md:p-8">
             <span className="tape tape-pink -top-3 left-10 -rotate-2" aria-hidden="true" />
             <InterestHeader icon={Music} label="01 — a little music" title="A Little Music" />

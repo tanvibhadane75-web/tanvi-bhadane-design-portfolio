@@ -1,48 +1,36 @@
 import { BulletList, CaseSection, CaseSubsection, Paragraph } from './primitives';
 
-const originalContributions = [
-  'Conducted secondary research to frame early-stage candidate screening challenges.',
-  'Mapped the overall system flow alongside separate recruiter and candidate user flows.',
-  'Planned screen structure, content hierarchy, and navigation across both journeys.',
-  'Created hand-drawn sketches and low-fidelity wireframes to explore desktop layouts.',
-  'Contributed to frontend development while teammates built the backend and AI voice pipeline.',
+const individualContributions = [
+  'Product understanding and secondary research into first-round screening workflows.',
+  'Overall system flow connecting recruiter setup, AI voice screening, and feedback review.',
+  'Separate recruiter and candidate user flows designed around each role’s context.',
+  'Hand-drawn sketches and digital low-fidelity wireframes to plan desktop structure.',
+  'UI/UX design, reusable design system, and retrospective 1440px high-fidelity screens in Figma.',
+  'Frontend product development and active collaboration across the four-member team.',
 ];
 
-const retrospectiveContributions = [
-  'Revisited the academic project as a retrospective UI/UX redesign in Figma for this portfolio.',
-  'Defined the visual direction, reusable component library, and typography/color tokens.',
-  'Designed all seven high-fidelity desktop screens covering recruiter management and candidate voice interviews.',
-  'Articulated screen-by-screen UX rationale focused on clarity, scannability, and voice turn-taking.',
+const teamDistinction = [
+  'My focus: product understanding, user flows, UI/UX design (original + retrospective Figma redesign), and frontend implementation.',
+  'Wider team: backend architecture, database integration, and AI/voice-agent pipeline setup.',
 ];
 
 const learnings = [
-  'Start with secondary research and problem framing before planning any screens.',
-  'Design around distinct user mindsets — recruiters need scannable oversight, while candidates need calm, linear guidance.',
-  'Map end-to-end user journeys before committing to individual interface layouts.',
-  'Iterate through rough paper sketches and low-fidelity wireframes to catch structural issues early.',
-  'Use reusable Figma components and clear visual states (such as AI Speaking vs. Candidate Answering) to reduce ambiguity.',
-  'Connect frontend implementation awareness with UX structure so designs remain realistic to build.',
+  'Start with secondary research and journey mapping before sketching screens.',
+  'Keep dual-sided products cleanly separated — recruiters need scannable pipeline tools while candidates need calm, linear guidance.',
+  'Use low-fidelity wireframes to catch crowded layouts before investing in visual polish.',
+  'Design explicit state feedback (such as mic readiness and AI Speaking vs. Candidate Answering) for voice-driven interfaces.',
 ];
 
 export function RoleSection() {
   return (
     <CaseSection id="my-contribution" number="08" title="My Contribution">
       <Paragraph>
-        AI Recruiter Voice Agent was built by a four-member academic team during Fourth Year, Semester 1. To be transparent about what was shipped during college versus what was refined afterward, my work spans two phases:
+        AI Recruiter Voice Agent was completed by a four-member academic team during Fourth Year, Semester 1. While backend and AI voice systems were built by teammates, my work covered the user experience, design process, and frontend interface:
       </Paragraph>
+      <BulletList items={individualContributions} />
 
-      <CaseSubsection title="Original academic team project">
-        <Paragraph>
-          During the team project, my primary contributions centered on frontend development, user flows, and screen planning:
-        </Paragraph>
-        <BulletList items={originalContributions} />
-      </CaseSubsection>
-
-      <CaseSubsection title="Retrospective portfolio UI/UX redesign">
-        <Paragraph>
-          After completing the academic build, I redesigned the desktop interface in Figma to present a stronger, cohesive UX case study:
-        </Paragraph>
-        <BulletList items={retrospectiveContributions} />
+      <CaseSubsection title="Separating team &amp; portfolio scope">
+        <BulletList items={teamDistinction} />
       </CaseSubsection>
     </CaseSection>
   );
@@ -51,18 +39,15 @@ export function RoleSection() {
 export function LearningSection() {
   return (
     <CaseSection id="reflection" number="09" title="Reflection">
-      <CaseSubsection title="Key learnings">
-        <Paragraph>
-          Working on both the original team build and the retrospective redesign reinforced that good product design happens well before high-fidelity pixels.
-        </Paragraph>
+      <CaseSubsection title="What I learned">
         <BulletList items={learnings} />
       </CaseSubsection>
-      <CaseSubsection title="Next steps &amp; validation">
+      <CaseSubsection title="What I would improve &amp; explore next">
         <Paragraph>
-          Because this project relied on secondary research and design exploration rather than live user studies, the natural next step would be running moderated usability sessions with both recruiters and job candidates — especially testing how clearly the voice turn-taking states and AI feedback summaries work in practice — and iterating on real feedback.
+          Because discovery relied on secondary research and design exploration, the next step would be conducting moderated interviews and usability sessions with real recruiters and candidates — testing how the voice turn-taking cues and AI feedback summaries perform in real screening scenarios, then iterating on their feedback.
         </Paragraph>
         <p className="max-w-3xl text-sm italic leading-relaxed !text-[#e6c7a8]">
-          Note: All design decisions here reflect secondary research, flow mapping, and retrospective UI exploration rather than user interviews, formal usability testing, or measured product outcomes.
+          Note: No formal user interviews, usability testing, or measured metrics are claimed in this case study.
         </p>
       </CaseSubsection>
       <p className="font-serif-display text-2xl text-[#f5efe5]">Designing with purpose, one screen at a time.</p>

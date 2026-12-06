@@ -25,10 +25,10 @@ export function Hero() {
   ];
 
   return (
-    <section id="top" className="grid-paper relative flex min-h-[100svh] flex-col overflow-hidden px-5 pb-8 pt-24 md:px-8">
+    <section id="top" className="grid-paper relative flex min-h-[calc(100svh-1rem)] flex-col overflow-hidden px-5 pb-6 pt-20 md:px-8">
       <HeroStationery />
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center">
-        <div className="grid flex-1 items-center gap-10 py-8 md:grid-cols-[1.08fr_.92fr] md:gap-12 md:py-10">
+        <div className="grid flex-1 items-center gap-8 py-5 md:grid-cols-[1.08fr_.92fr] md:gap-12 md:py-6">
           <div className="reveal is-visible" style={{ '--reveal-delay': '80ms' } as React.CSSProperties}>
             <p className="hero-kraft-label">FIELD NOTES <span aria-hidden="true">/</span> A PERSONAL JOURNAL</p>
             <p className="hero-availability mt-6 inline-flex items-center gap-2 rounded-full border border-[#a8b8a0] bg-[#e9efe6] px-3 py-1.5 text-xs font-medium tracking-wide text-[#4f6550]">
@@ -144,24 +144,29 @@ export function About() {
               <span className="paper-clip -right-2 -top-3" aria-hidden="true" />
               <p className="font-hand text-lg text-[#8a5e4b]">a note about the path so far</p>
               <h3 className="mt-2 font-serif-display text-2xl md:text-3xl">Design, technology and the joy of figuring things out.</h3>
-              <p className="mt-4 leading-relaxed">
-                It started with building things. My Diploma in Information Technology at Government Polytechnic Nashik gave me my first real hands-on experience with code, and my B.Tech in Electronics and Telecommunication Engineering at VIIT Pune widened the picture.
-              </p>
-              <p className="mt-4 leading-relaxed">
-                During my college days, I became involved in different clubs and creative activities. As Design Head at I2IC, I created posters, worked on visual designs and led the design team. What started as making posters gradually became something more. I found myself getting curious about <em className="font-medium text-[#8a5e4b]">colours, layouts, visual storytelling</em> and how a design can catch someone&apos;s attention and communicate an idea. That&apos;s where my interest in design really began to grow.
-              </p>
-              <p className="mt-4 leading-relaxed">
-                During my web development internship, I worked on features real people would use, and I kept noticing that the hardest part was rarely the code. It was understanding what people were trying to do, and why something felt confusing to them.
-              </p>
-              <p className="mt-4 leading-relaxed">
-                My data analyst internship at VidyaOps Labs showed me how much clearer decisions become once messy information is cleaned and presented well. My NSS volunteering also kept reminding me that every tool, idea or solution is ultimately meant for someone.
-              </p>
-              <p className="mt-4 leading-relaxed">
-                Looking back, these experiences slowly brought together two things I enjoy: <em className="font-medium text-[#8a5e4b]">understanding people</em> and <em className="font-medium text-[#8a5e4b]">creating things that communicate well and work better</em>.
-              </p>
-              <p className="mt-4 leading-relaxed">
-                That is why I&apos;m now exploring UX/UI and product design. I want to keep asking why people act the way they do, understand what they need, and shape digital products around those answers.
-              </p>
+
+              <div className="mt-6 space-y-5">
+                <div>
+                  <h4 className="font-serif-display text-lg text-[#34312f]">From engineering to curiosity</h4>
+                  <p className="mt-1.5 text-sm leading-relaxed md:text-base">
+                    It started with building things. My engineering and IT studies gave me hands-on experience with code, while working on real features taught me that the hardest part is rarely the code — it is understanding what people are trying to do and why something feels confusing.
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="font-serif-display text-lg text-[#34312f]">Discovering visual design</h4>
+                  <p className="mt-1.5 text-sm leading-relaxed md:text-base">
+                    During college clubs and leading poster and visual work as Design Head at I2IC, I became curious about <em className="font-medium text-[#8a5e4b]">colours, layouts and visual storytelling</em> — how thoughtful design catches attention and communicates an idea clearly.
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="font-serif-display text-lg text-[#34312f]">Data, people &amp; what&apos;s next</h4>
+                  <p className="mt-1.5 text-sm leading-relaxed md:text-base">
+                    Analysing data and volunteering with NSS reinforced the same lesson: tools only work when they serve real people clearly. Now I&apos;m exploring UX/UI and product design — combining <em className="font-medium text-[#8a5e4b]">curiosity about people</em> with <em className="font-medium text-[#8a5e4b]">practical product building</em>.
+                  </p>
+                </div>
+              </div>
             </article>
           </div>
 
@@ -336,7 +341,7 @@ export function DreamWishJar() {
     <section id="wish-jar" className="grid-paper scroll-mt-24 border-y border-[var(--line)] px-5 py-24 md:px-8 md:py-32">
       <div className="mx-auto max-w-6xl">
         <div className="reveal max-w-2xl">
-          <SectionLabel>chapter six — a little something for the guestbook</SectionLabel>
+          <SectionLabel>chapter seven — a little something for the guestbook</SectionLabel>
           <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">A jar full of dreams.</h2>
           <p className="wish-subtitle mt-2 font-hand text-2xl text-[#E9D18E]">Everyone has somewhere they&apos;ve dreamed of going. Leave a little wish and let it become a star in this jar.</p>
         </div>
@@ -647,24 +652,24 @@ export function Skills() {
 
 /* ─── Certifications ──────────────────────────────────────── */
 
-function CertificationsContent({ embedded = false }: { embedded?: boolean }) {
+function CertificationsContent({ showHeader = false }: { showHeader?: boolean }) {
   return (
-    <div id="certifications" className={embedded ? 'scroll-mt-24 border-t border-white/15 pt-16' : 'mx-auto max-w-6xl'}>
-      {/* Section header */}
-      <div className="reveal relative flex flex-wrap items-end justify-between gap-5">
-        <div>
-          <p className="font-hand text-xl !text-[#D9B7A5]">always learning</p>
-          <h3 className="mt-2 font-serif-display text-3xl md:text-4xl">
-            Little Things I&apos;ve Learned.
-          </h3>
-          <p className="mt-3 font-hand text-xl text-[#8a8580]">Certifications &amp; continuous learning.</p>
+    <div className="mx-auto max-w-6xl">
+      {showHeader ? (
+        <div className="reveal relative flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <p className="font-hand text-xl !text-[#D9B7A5]">always learning</p>
+            <h3 className="mt-2 font-serif-display text-3xl md:text-4xl">
+              Little Things I&apos;ve Learned.
+            </h3>
+            <p className="mt-3 font-hand text-xl text-[#8a8580]">Certifications &amp; continuous learning.</p>
+          </div>
+          <span className="hidden rotate-6 font-hand text-3xl text-[#D9AEB2] md:block" aria-hidden="true">✦</span>
         </div>
-        {/* Decorative sticker top-right */}
-        <span className="hidden rotate-6 font-hand text-3xl text-[#D9AEB2] md:block" aria-hidden="true">✦</span>
-      </div>
+      ) : null}
 
       {/* Cards grid */}
-      <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={`${showHeader ? 'mt-10' : ''} grid gap-8 sm:grid-cols-2 lg:grid-cols-3`}>
         {certifications.map((cert, i) => (
           <article
             key={cert.id}
@@ -754,55 +759,55 @@ function CertificationsContent({ embedded = false }: { embedded?: boolean }) {
 
 export function Certifications() {
   return (
-    <section className="scroll-mt-24 border-t border-[var(--line)] px-5 py-24 md:px-8 md:py-32">
-      <CertificationsContent />
+    <section id="certifications" className="scroll-mt-24 border-t border-[var(--line)] px-5 py-24 md:px-8 md:py-32">
+      <CertificationsContent showHeader />
     </section>
   );
 }
 
-function ProjectCover({ slug, title, image, note, index, size }: { slug: string; title: string; image: string; note: string; index: number; size: (typeof projects)[number]['size'] }) {
-  const proportions = size === 'large' ? 'aspect-[16/10]' : size === 'medium' ? 'aspect-[4/3]' : 'aspect-square';
-  const tilts = ['-rotate-1', 'rotate-1', '-rotate-2', 'rotate-2'] as const;
-
+function ProjectCover({ slug, title, image, note, index }: { slug: string; title: string; image: string; note: string; index: number }) {
   return (
-    <div className={`project-visual paper-card paper-edge relative overflow-visible project-background-${index % 4} ${tilts[index % tilts.length]}`}>
-      <span className="tape tape-pink left-[18%] top-0 rotate-3" aria-hidden="true" />
-      <span className="paper-clip -right-2 top-5" aria-hidden="true" />
-      <a href={`/projects/${slug}`} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#9c604e]" aria-label={`Open the ${title} project file`}>
-        <div className={`project-cover project-background-${index % 4} relative ${proportions} w-full overflow-hidden`}>
+    <div className={`project-visual paper-card paper-edge relative overflow-visible project-background-${index % 4}`}>
+      <span className="tape tape-pink left-8 -top-3 -rotate-2" aria-hidden="true" />
+      <a href={`/projects/${slug}`} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#9c604e]" aria-label={`Open the ${title} case study`}>
+        <div className={`project-cover project-background-${index % 4} relative aspect-[16/10] w-full overflow-hidden`}>
           <Image
             src={image}
             alt={`${title} project preview`}
             fill
             sizes="(max-width: 768px) 100vw, 60vw"
-            className="object-contain"
+            className="object-contain p-2"
           />
         </div>
       </a>
-      <p className="border-t border-[var(--line)] bg-white px-4 py-3 font-hand text-base text-neutral-600">{note}</p>
+      <p className="border-t border-[var(--line)] bg-white px-4 py-2.5 font-hand text-base text-neutral-600">{note}</p>
     </div>
   );
 }
 
 export function Projects() {
   return (
-    <section id="projects" className="scroll-mt-24 border-t border-white/15 bg-[#fbf8f2] px-5 py-24 md:px-8 md:py-32">
+    <section id="projects" className="scroll-mt-24 border-t border-white/15 bg-[#fbf8f2] px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
         <div className="reveal max-w-2xl">
           <SectionLabel>chapter one — selected work</SectionLabel>
-          <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">Things I&apos;ve made along the way.</h2>
-          <p className="mt-4 leading-relaxed text-neutral-600">A few projects from my notebooks, each a different mix of design, data and development.</p>
+          <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">Selected Work</h2>
+          <p className="mt-3 leading-relaxed text-neutral-600">
+            Four projects blending product thinking, UI/UX design, data, and web development — starting with my featured case study.
+          </p>
         </div>
 
-        <div className="mt-16 space-y-16">
+        <div className="mt-14 space-y-14">
           {projects.map((project, i) => (
             <article
               key={project.number}
-              className="reveal grid items-center gap-8 border-b border-white/15 pb-14 last:border-b-0 md:grid-cols-12 md:gap-12"
+              className={`reveal grid items-center gap-8 border-b border-white/15 pb-12 last:border-b-0 md:grid-cols-12 md:gap-10 ${
+                i === 0 ? 'border border-[#E9D18E]/25 bg-[#1d1a17]/70 p-5 md:p-8' : ''
+              }`}
               style={{ '--reveal-delay': `${i * 60}ms` } as React.CSSProperties}
             >
               <div className={`${i % 2 === 1 ? 'md:order-2' : ''} md:col-span-7`}>
-                <ProjectCover slug={project.slug} title={project.title} image={project.coverImage} note={project.coverNote} index={i} size={project.size} />
+                <ProjectCover slug={project.slug} title={project.title} image={project.coverImage} note={project.coverNote} index={i} />
               </div>
               <div className={`${i % 2 === 1 ? 'md:order-1' : ''} md:col-span-5`}>
                 <ProjectBody project={project} index={i} />
@@ -821,33 +826,35 @@ function ProjectBody({ project, index }: { project: (typeof projects)[number]; i
 
   return (
     <div>
-      {index === 0 ? (
-        <p className="mb-3 inline-block border border-[#E9D18E]/40 bg-[#E9D18E]/15 px-3 py-1 font-hand text-base !text-[#E9D18E]">
-          Featured case study
-        </p>
-      ) : null}
-      <div className="flex items-baseline gap-4">
-        <span className="font-hand text-3xl text-[#d5cab6]">{project.number}</span>
-        <h3 className="font-serif-display text-2xl leading-snug text-neutral-900 md:text-3xl">{project.title}</h3>
+      <div className="flex flex-wrap items-center gap-2.5">
+        <span className="font-hand text-2xl text-[#d5cab6]">{project.number}</span>
+        <span className="border border-white/15 bg-white/5 px-2.5 py-0.5 text-xs tracking-wide text-[#D9B7A5]">
+          {project.category}
+        </span>
+        {project.timeline ? (
+          <span className="text-xs text-[#a59b8f]">{project.timeline}</span>
+        ) : null}
+        {index === 0 ? (
+          <span className="border border-[#E9D18E]/40 bg-[#E9D18E]/15 px-2.5 py-0.5 font-hand text-sm text-[#E9D18E]">
+            Featured
+          </span>
+        ) : null}
       </div>
-      <p className="mt-3 leading-relaxed text-neutral-600">{project.description}</p>
-      <p className="mt-3 border-l-2 border-[#e8dfd2]/40 pl-4 text-sm leading-relaxed text-neutral-500">
+
+      <h3 className="mt-3 font-serif-display text-2xl leading-snug text-neutral-900 md:text-3xl">{project.title}</h3>
+      <p className="mt-3 text-sm leading-relaxed text-neutral-600 md:text-base">{project.description}</p>
+      <p className="mt-3 border-l-2 border-[#e8dfd2]/40 pl-3.5 text-sm leading-relaxed text-neutral-500">
         <span className="font-hand text-base text-[#D9B7A5]">my contribution — </span>
         {project.contribution}
       </p>
-      {project.futureScope ? (
-        <p className="mt-3 text-sm leading-relaxed text-neutral-500">
-          <span className="font-medium text-[#f5efe5]">Future scope: </span>{project.futureScope}
-        </p>
-      ) : null}
-      <ul className="mt-5 flex flex-wrap gap-2">
+      <ul className="mt-4 flex flex-wrap gap-2" aria-label={`Tools used in ${project.title}`}>
         {project.tags.map((tag) => (
           <li key={tag} className={`border border-[#34312f]/10 px-2.5 py-1 text-xs text-[#34312f] ${tagTones[(index + project.tags.indexOf(tag)) % tagTones.length]}`}>
             {tag}
           </li>
         ))}
       </ul>
-      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
         <a
           href={`/projects/${project.slug}`}
           className="group inline-flex min-h-11 items-center gap-2 bg-[#E9D18E] px-4 py-2 text-sm font-medium tracking-wide !text-[#2b2620] transition-colors hover:bg-[#f5efe5]"
@@ -939,15 +946,15 @@ function AchievementsContent({ embedded = false }: { embedded?: boolean }) {
   );
 }
 
-export function ExperienceEducationLearning() {
+export function ExperienceAndEducation() {
   return (
-    <section id="resume" className="scroll-mt-24 border-t border-white/15 px-5 py-24 md:px-8 md:py-32">
-      <div className="mx-auto max-w-5xl space-y-16">
+    <section id="resume" className="scroll-mt-24 border-t border-white/15 px-5 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-5xl space-y-14">
         <div>
           <div className="reveal flex flex-wrap items-end justify-between gap-6">
             <div>
-              <SectionLabel>chapter four — experience, education &amp; learning</SectionLabel>
-              <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">Experience, education &amp; learning</h2>
+              <SectionLabel>chapter four — experience &amp; education</SectionLabel>
+              <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">Experience &amp; Education</h2>
             </div>
             <div className="flex flex-wrap gap-3">
               <a
@@ -973,18 +980,45 @@ export function ExperienceEducationLearning() {
             </div>
           </div>
 
-          <ResumeCard showLearningLinks />
+          <ResumeCard />
           <p className="reveal mt-4 text-center font-hand text-lg text-neutral-400">
             the full, formal version of me
           </p>
         </div>
 
         <AchievementsContent embedded />
-        <CertificationsContent embedded />
+      </div>
+    </section>
+  );
+}
+
+export function CertificationsAndLearning() {
+  return (
+    <section id="certifications" className="scroll-mt-24 border-t border-white/15 px-5 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-6xl space-y-14">
+        <div>
+          <div className="reveal relative flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <SectionLabel>chapter five — certifications &amp; learning</SectionLabel>
+              <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">Certifications &amp; Learning</h2>
+              <p className="mt-3 font-hand text-xl text-[#8a8580]">Certifications, continuous study, and what I&apos;m exploring right now.</p>
+            </div>
+            <span className="hidden rotate-6 font-hand text-3xl text-[#D9AEB2] md:block" aria-hidden="true">✦</span>
+          </div>
+
+          <div className="mt-10">
+            <CertificationsContent />
+          </div>
+        </div>
+
         <CurrentlyContent embedded />
       </div>
     </section>
   );
+}
+
+export function ExperienceEducationLearning() {
+  return <ExperienceAndEducation />;
 }
 
 export function Resume() {
@@ -1152,7 +1186,7 @@ export function Contact() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center bg-[#34312f] px-5 py-3 text-sm tracking-wide text-white transition-colors hover:bg-[#b77c64] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9c604e]"
+                  className="inline-flex min-h-11 items-center border border-[#34312f]/25 bg-[#fffaf1] px-5 py-3 text-sm font-medium tracking-wide text-[#34312f] transition-colors hover:bg-[#E9D18E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9c604e]"
                 >
                   WhatsApp me
                   <span className="sr-only">(opens in a new tab)</span>

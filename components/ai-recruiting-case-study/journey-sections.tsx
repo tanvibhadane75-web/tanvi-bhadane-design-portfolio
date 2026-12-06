@@ -113,10 +113,10 @@ function getGalleryIndex(src?: string) {
 
 function SketchWireframePair({ title, sketch, wireframe }: { title: string; sketch?: string; wireframe?: string }) {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex min-w-0 flex-col gap-4">
       <h3 className="font-serif-display text-2xl text-[#f5efe5]">{title}</h3>
-      <div className="grid gap-5 md:grid-cols-2">
-        <div className="flex flex-col gap-3">
+      <div className="grid min-w-0 gap-5 md:grid-cols-2">
+        <div className="flex min-w-0 flex-col gap-3">
           <p className="font-hand text-lg text-[#e6c7a8]">Hand-drawn sketch</p>
           <ImagePlaceholder
             label={`Hand-drawn sketch: ${title}`}
@@ -125,7 +125,7 @@ function SketchWireframePair({ title, sketch, wireframe }: { title: string; sket
             galleryIndex={getGalleryIndex(sketch)}
           />
         </div>
-        <div className="flex flex-col gap-3">
+        <div className="flex min-w-0 flex-col gap-3">
           <p className="font-hand text-lg text-[#e6c7a8]">Digital low-fidelity wireframe</p>
           <ImagePlaceholder
             label={`Digital wireframe: ${title}`}

@@ -2,9 +2,10 @@ import { Nav } from '@/components/nav';
 import {
   About,
   BackToTop,
+  CertificationsAndLearning,
   Contact,
   DreamWishJar,
-  ExperienceEducationLearning,
+  ExperienceAndEducation,
   Hero,
   Projects,
   Skills,
@@ -22,7 +23,8 @@ export default function Home() {
         <Projects />
         <About />
         <Skills />
-        <ExperienceEducationLearning />
+        <ExperienceAndEducation />
+        <CertificationsAndLearning />
         <BeyondSection />
         <DreamWishJar />
         <Contact />

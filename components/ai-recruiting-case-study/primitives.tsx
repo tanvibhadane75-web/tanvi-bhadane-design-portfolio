@@ -2,21 +2,21 @@ import type { ReactNode } from 'react';
 
 export function CaseSection({ id, number, title, children }: { id: string; number: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="mt-24 border-t border-dashed border-white/20 pt-12 md:mt-28 md:pt-14">
+    <section aria-labelledby={id} className="mt-24 min-w-0 border-t border-dashed border-white/20 pt-12 md:mt-28 md:pt-14">
       <div className="flex flex-col gap-3">
         <p className="font-hand text-2xl text-[#E9D18E]">{number}</p>
         <h2 id={id} className="font-serif-display text-4xl leading-tight text-[#f5efe5] md:text-5xl">
           {title}
         </h2>
       </div>
-      <div className="mt-10 flex flex-col gap-8">{children}</div>
+      <div className="mt-10 flex min-w-0 flex-col gap-8">{children}</div>
     </section>
   );
 }
 
 export function CaseSubsection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex min-w-0 flex-col gap-4">
       <h3 className="font-serif-display text-2xl text-[#f5efe5]">{title}</h3>
       {children}
     </div>

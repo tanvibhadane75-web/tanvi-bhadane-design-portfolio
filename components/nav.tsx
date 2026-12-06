@@ -3,23 +3,31 @@
 import { useEffect, useState } from 'react';
 import { profile } from '@/lib/content';
 
-const links = [
+type NavLink = {
+  href: string;
+  label: string;
+  external?: boolean;
+};
+
+const links: NavLink[] = [
   { href: '#top', label: 'Home' },
   { href: '#projects', label: 'Work' },
   { href: '#about', label: 'About' },
-  { href: '#resume', label: 'Resume' },
+  { href: '/Tanvi_Bhadane_CV_(2).pdf', label: 'Resume', external: true },
   { href: '#contact', label: 'Contact' },
 ];
 
 export function Nav() {
-  const [active, setActive] = useState<string>('');
+  const [active, setActive] = useState<string>('#top');
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const sections = links
+      .filter((l) => l.href.startsWith('#'))
       .map((l) => document.querySelector<HTMLElement>(l.href))
       .filter((s): s is HTMLElement => Boolean(s));
+
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -63,13 +71,19 @@ export function Nav() {
           {menuOpen ? 'Close' : 'Menu'}
           <span aria-hidden="true" className={`transition-transform duration-300 ${menuOpen ? 'rotate-45' : ''}`}>+</span>
         </button>
-        <ul id="portfolio-navigation" className={`${menuOpen ? 'grid' : 'hidden'} col-span-2 grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-3 border-t border-[var(--line)] pt-3 text-center md:col-span-1 md:flex md:items-center md:gap-8 md:border-0 md:py-1`}>
+        <ul
+          id="portfolio-navigation"
+          className={`${menuOpen ? 'grid' : 'hidden'} col-span-2 grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-3 border-t border-[var(--line)] pt-3 text-center md:col-span-1 md:flex md:items-center md:gap-8 md:border-0 md:py-1`}
+        >
           {links.map((link) => {
-            const isActive = active === link.href;
+            const isActive = !link.external && active === link.href;
             return (
-              <li key={link.href} className="relative">
+              <li key={link.label} className="relative">
                 <a
                   href={link.href}
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                  aria-label={link.external ? `${link.label} PDF (opens in a new tab)` : undefined}
                   onClick={() => setMenuOpen(false)}
                   aria-current={isActive ? 'true' : undefined}
                   className={`text-[13px] tracking-wide transition-colors duration-300 hover:text-[#E9D18E] ${
@@ -77,6 +91,7 @@ export function Nav() {
                   }`}
                 >
                   {link.label}
+                  {link.external ? <span aria-hidden="true" className="ml-1 text-[11px] opacity-75">↗</span> : null}
                   <span
                     aria-hidden="true"
                     className={`absolute -bottom-1.5 left-0 h-px w-full origin-left bg-[#E9D18E] transition-transform duration-500 ${

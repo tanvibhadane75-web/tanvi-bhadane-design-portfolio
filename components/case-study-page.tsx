@@ -1,39 +1,43 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { projects, type Project } from '@/lib/content';
 
 type CaseStudyPageProps = { project: Project };
 
 type NamedFlow = { title: string; steps: string[] };
 
-function CaseHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
-  return (
-    <>
-      <p className="font-hand text-lg text-[#D9B7A5]">{eyebrow}</p>
-      <h2 className="mt-2 font-serif-display text-2xl text-[#f5efe5]">{title}</h2>
-    </>
-  );
-}
+type DynamicSection = {
+  id: string;
+  navLabel: string;
+  title: string;
+  content: ReactNode;
+};
 
-function CaseSection({ eyebrow, title, children }: { eyebrow: string; title: string; children: React.ReactNode }) {
+function CaseSection({ id, number, title, children }: { id: string; number: string; title: string; children: ReactNode }) {
   return (
-    <section className="mt-10">
-      <CaseHeading eyebrow={eyebrow} title={title} />
-      <div className="mt-4">{children}</div>
+    <section aria-labelledby={id} className="mt-20 border-t border-dashed border-white/20 pt-10 md:mt-24 md:pt-12">
+      <div className="flex flex-col gap-2">
+        <p className="font-hand text-2xl !text-[#E9D18E]">{number}</p>
+        <h2 id={id} className="font-serif-display text-3xl leading-tight text-[#f5efe5] md:text-4xl">
+          {title}
+        </h2>
+      </div>
+      <div className="mt-8 flex flex-col gap-6">{children}</div>
     </section>
   );
 }
 
-function Note({ children }: { children: React.ReactNode }) {
-  return <div className="case-note bg-[#fffaf1] p-5 leading-relaxed text-[#625c55] md:p-6">{children}</div>;
+function Note({ children }: { children: ReactNode }) {
+  return <div className="case-note max-w-3xl bg-[#fffaf1] p-5 text-sm leading-relaxed text-[#4a4239] md:p-6 md:text-base">{children}</div>;
 }
 
 function BulletList({ items, label }: { items: string[]; label: string }) {
   return (
-    <ul className="case-note flex flex-col gap-3 bg-[#fffaf1] p-5 md:p-6" aria-label={label}>
+    <ul className="case-note flex max-w-3xl flex-col gap-3 bg-[#fffaf1] p-5 md:p-6" aria-label={label}>
       {items.map((item) => (
-        <li key={item} className="flex gap-3 text-sm leading-relaxed text-[#625c55]">
-          <span aria-hidden="true" className="mt-1 font-hand text-lg text-[#9c604e]">✳</span>
+        <li key={item} className="flex gap-3 text-sm leading-relaxed text-[#4a4239]">
+          <span aria-hidden="true" className="mt-0.5 font-hand text-lg text-[#9c604e]">✳</span>
           <span>{item}</span>
         </li>
       ))}
@@ -64,9 +68,12 @@ export function CaseStudyPage({ project }: CaseStudyPageProps) {
   const next = projects[(index + 1) % projects.length];
 
   const overview = [
-    { label: 'Project type', value: details.projectType },
-    { label: 'Duration', value: details.duration },
-    { label: 'My role', value: details.role },
+    { label: 'Category', value: project.category },
+    { label: 'Project Type', value: details.projectType },
+    { label: 'Timeline', value: details.duration ?? project.timeline },
+    { label: 'Team', value: details.team },
+    { label: 'My Role', value: details.role },
+    { label: 'Tools', value: (details.technologies ?? project.tags).join(', ') },
   ].filter((item): item is { label: string; value: string } => Boolean(item.value));
 
   const journeyFlows = [
@@ -78,102 +85,80 @@ export function CaseStudyPage({ project }: CaseStudyPageProps) {
   const contributions = details.contributions ?? [project.contribution];
   const visuals = details.visuals ?? [];
 
-  return (
-    <main className="case-file grid-paper min-h-svh px-5 py-10 md:px-8 md:py-16">
-      <article className="mx-auto max-w-5xl">
-        <Link href="/#projects" className="font-hand text-xl text-[#e6c7a8] transition-colors hover:text-[#E9D18E]">← Back to Projects</Link>
+  const dynamicSections: DynamicSection[] = [];
 
-        <header className="mt-9 grid gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(280px,.95fr)] md:items-center">
-          <div>
-            <p className="font-hand text-lg text-[#D9B7A5]">case file {project.number}</p>
-            <h1 className="mt-3 font-serif-display text-4xl leading-tight text-[#f5efe5] md:text-6xl">{project.title}</h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#d5cec5]">{project.description}</p>
-            {project.link ? (
-              <a href={project.link} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-[#e6c7a8] pb-1 text-sm text-[#e6c7a8] hover:text-[#E9D18E]">
-                {project.linkLabel ?? 'Open project'} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            ) : null}
-          </div>
-          <figure className="relative aspect-[4/3] overflow-hidden border border-[#e2d9ce] bg-[#f0e7db] p-3 shadow-[0_12px_24px_-20px_rgba(39,37,34,.5)]">
-            <Image src={project.coverImage} alt={`${project.title} project cover`} fill priority sizes="(max-width: 768px) 100vw, 40vw" className="object-contain p-3" />
-          </figure>
-        </header>
+  if (details.problem) {
+    dynamicSections.push({
+      id: 'the-problem',
+      navLabel: 'The Problem',
+      title: 'The Problem',
+      content: <Note>{details.problem}</Note>,
+    });
+  }
 
-        {overview.length ? (
-          <section className="mt-10 border-y border-white/15 py-7" aria-label="Project overview">
-            <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {overview.map((item) => (
-                <div key={item.label} className="case-note bg-[#fffaf1] p-4">
-                  <dt className="font-hand text-base text-[#8a5e4b]">{item.label}</dt>
-                  <dd className="mt-1 text-sm leading-relaxed text-[#34312f]">{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        ) : null}
+  if (details.users || details.existingProcess) {
+    dynamicSections.push({
+      id: 'understanding-the-users',
+      navLabel: 'Users & Context',
+      title: 'Understanding the Users',
+      content: (
+        <>
+          {details.users ? <Note>{details.users}</Note> : null}
+          {details.existingProcess ? <Note>{details.existingProcess}</Note> : null}
+        </>
+      ),
+    });
+  }
 
-        {details.problem ? (
-          <CaseSection eyebrow="the problem" title="What needed attention?">
-            <Note>{details.problem}</Note>
-          </CaseSection>
-        ) : null}
-
-        {details.users ? (
-          <CaseSection eyebrow="who it is for" title="The people behind the flow">
-            <Note>{details.users}</Note>
-          </CaseSection>
-        ) : null}
-
-        {details.existingProcess ? (
-          <CaseSection eyebrow="what happens today" title="The current process">
-            <Note>{details.existingProcess}</Note>
-          </CaseSection>
-        ) : null}
-
-        {details.solution ? (
-          <CaseSection eyebrow="the idea" title="What I explored">
-            <Note>{details.solution}</Note>
-          </CaseSection>
-        ) : null}
-
-        {journeyFlows.length ? (
-          <CaseSection eyebrow="the journey" title="How the product flows">
-            <div className="grid gap-4">
-              {journeyFlows.map((flow) => <FlowSteps key={flow.title} title={flow.title} steps={flow.steps} />)}
-            </div>
-          </CaseSection>
-        ) : null}
-
-        <section className="mt-10 grid gap-8 md:grid-cols-2">
-          {details.features?.length ? (
-            <div>
-              <CaseHeading eyebrow="key features" title="What it can do" />
-              <div className="mt-4"><BulletList items={details.features} label="Key features" /></div>
+  if (details.solution || journeyFlows.length || details.informationArchitecture?.length) {
+    dynamicSections.push({
+      id: 'mapping-the-experience',
+      navLabel: 'Solution & Flow',
+      title: 'Solution & Product Flow',
+      content: (
+        <>
+          {details.solution ? <Note>{details.solution}</Note> : null}
+          {journeyFlows.map((flow) => (
+            <FlowSteps key={flow.title} title={flow.title} steps={flow.steps} />
+          ))}
+          {details.informationArchitecture?.length ? (
+            <div className="case-note bg-[#fffaf1] p-5 md:p-6">
+              <p className="font-hand text-lg !text-[#8a5e4b]">screens &amp; destinations</p>
+              <ul className="mt-3 flex flex-wrap gap-2" aria-label="Screens and destinations">
+                {details.informationArchitecture.map((item) => (
+                  <li key={item} className="border border-[#d7cabc] bg-[#f3ece2] px-3 py-2 text-sm text-[#34312f]">{item}</li>
+                ))}
+              </ul>
             </div>
           ) : null}
-          <div>
-            <CaseHeading eyebrow="my contribution" title="The part I worked on" />
-            <div className="mt-4"><BulletList items={contributions} label="My contributions" /></div>
-          </div>
-        </section>
+        </>
+      ),
+    });
+  }
 
-        {details.informationArchitecture?.length ? (
-          <CaseSection eyebrow="how the pieces connect" title="Screens and destinations">
-            <ul className="case-note flex flex-wrap gap-2 bg-[#fffaf1] p-5 md:p-7" aria-label="Screens and destinations">
-              {details.informationArchitecture.map((item) => (
-                <li key={item} className="border border-[#d7cabc] bg-[#f3ece2] px-3 py-2 text-sm text-[#34312f]">{item}</li>
-              ))}
-            </ul>
-          </CaseSection>
-        ) : null}
+  if (details.features?.length) {
+    dynamicSections.push({
+      id: 'key-features',
+      navLabel: 'Key Features',
+      title: 'Key Features',
+      content: <BulletList items={details.features} label="Key features" />,
+    });
+  }
 
-        {visuals.length ? (
-          <CaseSection eyebrow="sketches and screens" title="Wireframes and final screens">
+  if (details.designDecisions?.length || visuals.length) {
+    dynamicSections.push({
+      id: 'design-decisions',
+      navLabel: 'Design Decisions',
+      title: 'Design Decisions & Visuals',
+      content: (
+        <>
+          {details.designDecisions?.length ? <BulletList items={details.designDecisions} label="Design decisions" /> : null}
+          {visuals.length ? (
             <ul className="grid gap-5 md:grid-cols-2">
               {visuals.map((visual) => (
                 <li key={visual.src}>
                   <figure className="paper-edge bg-[#fffaf1] p-3">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-[#f0e7db]">
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#f0e7db]">
                       <Image src={visual.src} alt={visual.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-contain p-2" />
                     </div>
                     <figcaption className="mt-3 font-hand text-lg text-[#625c55]">{visual.caption}</figcaption>
@@ -181,48 +166,154 @@ export function CaseStudyPage({ project }: CaseStudyPageProps) {
                 </li>
               ))}
             </ul>
-          </CaseSection>
-        ) : null}
+          ) : null}
+        </>
+      ),
+    });
+  }
 
-        {details.designDecisions?.length ? (
-          <CaseSection eyebrow="design decisions" title="Choices along the way">
-            <BulletList items={details.designDecisions} label="Design decisions" />
-          </CaseSection>
-        ) : null}
+  dynamicSections.push({
+    id: 'my-contribution',
+    navLabel: 'Contribution',
+    title: 'My Contribution',
+    content: (
+      <>
+        <BulletList items={contributions} label="My contributions" />
+        <div className="case-note max-w-3xl bg-[#fffaf1] p-5 md:p-6">
+          <p className="font-hand text-lg !text-[#8a5e4b]">tools &amp; technologies</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {(details.technologies ?? project.tags).map((tool) => (
+              <li className="case-tag" key={tool}>{tool}</li>
+            ))}
+          </ul>
+        </div>
+      </>
+    ),
+  });
 
-        <CaseSection eyebrow="tools" title="Tools used across the project">
-          <div className="case-note bg-[#fffaf1] p-5 md:p-6">
-            <p className="text-sm leading-relaxed text-[#625c55]">These tools were used across the wider project, not only in my own part of the work.</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {(details.technologies ?? project.tags).map((tool) => <li className="case-tag" key={tool}>{tool}</li>)}
-            </ul>
+  if (details.learnings || details.reflection || project.futureScope) {
+    dynamicSections.push({
+      id: 'reflection',
+      navLabel: 'Reflection',
+      title: 'Reflection & Next Steps',
+      content: (
+        <>
+          {details.learnings ? <Note>{details.learnings}</Note> : null}
+          {details.reflection ? <Note>{details.reflection}</Note> : null}
+          {project.futureScope ? (
+            <div className="case-note max-w-3xl border-l-2 border-[#b77c64] bg-[#f3ece2] px-5 py-5">
+              <p className="font-hand text-xl !text-[#8a5e4b]">looking ahead</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#4a4239] md:text-base">{project.futureScope}</p>
+            </div>
+          ) : null}
+        </>
+      ),
+    });
+  }
+
+  const formatNum = (num: number) => String(num).padStart(2, '0');
+
+  return (
+    <main className="case-file grid-paper min-h-svh px-5 py-10 md:px-8 md:py-16">
+      <article className="mx-auto max-w-5xl">
+        <Link href="/#projects" className="font-hand text-xl text-[#e6c7a8] transition-colors hover:text-[#E9D18E]">
+          ← Back to Selected Work
+        </Link>
+
+        <header className="mt-10 flex flex-col gap-10">
+          <div className="grid gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(280px,.95fr)] md:items-center">
+            <div>
+              <p className="font-hand text-lg !text-[#D9B7A5]">case file {project.number} · {project.category}</p>
+              <h1 className="mt-3 font-serif-display text-4xl leading-tight text-[#f5efe5] md:text-6xl">{project.title}</h1>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#d5cec5]">{project.description}</p>
+              {project.link ? (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-[#e6c7a8] pb-1 text-sm text-[#e6c7a8] hover:text-[#E9D18E]"
+                >
+                  {project.linkLabel ?? 'Open project'} <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ) : null}
+            </div>
+            <figure className="relative aspect-[16/10] overflow-hidden border border-[#e2d9ce] bg-[#f0e7db] p-3 shadow-[0_12px_24px_-20px_rgba(39,37,34,.5)]">
+              <Image src={project.coverImage} alt={`${project.title} project cover`} fill priority sizes="(max-width: 768px) 100vw, 45vw" className="object-contain p-3" />
+            </figure>
           </div>
-        </CaseSection>
 
-        {details.learnings ? (
-          <CaseSection eyebrow="what I learned" title="Lessons from the work">
-            <Note>{details.learnings}</Note>
+          <nav aria-label="Case study sections" className="border-y border-white/15 py-4">
+            <ul className="flex flex-wrap gap-2">
+              <li>
+                <a
+                  href="#overview"
+                  className="inline-flex items-center gap-1.5 border border-white/15 bg-[#221d19] px-3 py-1.5 text-xs tracking-wide text-[#e6c7a8] transition-colors hover:border-[#E9D18E] hover:text-[#E9D18E]"
+                >
+                  <span className="font-hand text-sm text-[#E9D18E]">01</span>
+                  <span>Overview</span>
+                </a>
+              </li>
+              {dynamicSections.map((section, idx) => (
+                <li key={section.id}>
+                  <a
+                    href={`#${section.id}`}
+                    className="inline-flex items-center gap-1.5 border border-white/15 bg-[#221d19] px-3 py-1.5 text-xs tracking-wide text-[#e6c7a8] transition-colors hover:border-[#E9D18E] hover:text-[#E9D18E]"
+                  >
+                    <span className="font-hand text-sm text-[#E9D18E]">{formatNum(idx + 2)}</span>
+                    <span>{section.navLabel}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {overview.length ? (
+            <section id="overview" aria-labelledby="overview-heading" className="pt-2">
+              <p className="font-hand text-2xl !text-[#E9D18E]">01</p>
+              <h2 id="overview-heading" className="mt-2 font-serif-display text-3xl leading-tight text-[#f5efe5] md:text-4xl">
+                Project Overview
+              </h2>
+              <dl className="mt-8 grid gap-x-8 gap-y-5 border-y border-white/15 py-7 sm:grid-cols-2 lg:grid-cols-3">
+                {overview.map((item) => (
+                  <div key={item.label}>
+                    <dt className="font-hand text-lg text-[#D9B7A5]">{item.label}</dt>
+                    <dd className="mt-1 text-sm leading-relaxed text-[#f5efe5]">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ) : null}
+        </header>
+
+        {dynamicSections.map((section, idx) => (
+          <CaseSection key={section.id} id={section.id} number={formatNum(idx + 2)} title={section.title}>
+            {section.content}
           </CaseSection>
-        ) : null}
+        ))}
 
-        {details.reflection ? (
-          <CaseSection eyebrow="looking back" title="A final thought">
-            <Note>{details.reflection}</Note>
-          </CaseSection>
-        ) : null}
-
-        {project.futureScope ? (
-          <section className="case-note mt-10 border-l-2 border-[#b77c64] bg-[#f3ece2] px-5 py-5" aria-labelledby="future-scope-title">
-            <p className="font-hand text-xl text-[#8a5e4b]">looking ahead</p>
-            <h2 id="future-scope-title" className="mt-1 font-serif-display text-xl text-[#34312f]">Possible next steps</h2>
-            <p className="mt-2 leading-relaxed text-[#625c55]">{project.futureScope}</p>
-          </section>
-        ) : null}
-
-        <nav className="mt-12 grid gap-4 border-t border-white/15 pt-6 sm:grid-cols-3" aria-label="Navigate project case studies">
-          <Link href={`/projects/${previous.slug}`} className="font-hand text-lg text-[#e6c7a8] hover:text-[#E9D18E]">← Previous: {previous.title}</Link>
-          <Link href="/#projects" className="font-hand text-lg text-[#e6c7a8] hover:text-[#E9D18E] sm:text-center">Back to Projects</Link>
-          <Link href={`/projects/${next.slug}`} className="font-hand text-lg text-[#e6c7a8] hover:text-[#E9D18E] sm:text-right">Next: {next.title} →</Link>
+        <nav className="mt-16 flex flex-col gap-6 border-t border-white/15 pt-8" aria-label="Navigate project case studies">
+          <div className="flex flex-col justify-between gap-4 border border-white/15 bg-[#221d19] p-6 sm:flex-row sm:items-center">
+            <div className="max-w-xl">
+              <p className="font-hand text-lg !text-[#D9B7A5]">next project · {next.number}</p>
+              <p className="mt-1 font-serif-display text-2xl !text-[#f5efe5]">{next.title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#d5cec5]">{next.description}</p>
+            </div>
+            <Link
+              href={`/projects/${next.slug}`}
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 bg-[#E9D18E] px-5 py-2.5 text-sm font-medium tracking-wide !text-[#2b2620] transition-colors hover:bg-[#f5efe5]"
+            >
+              Explore Case Study →
+            </Link>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Link href={`/projects/${previous.slug}`} className="font-hand text-lg text-[#e6c7a8] hover:text-[#E9D18E]">
+              ← Previous: {previous.title}
+            </Link>
+            <Link href="/#projects" className="font-hand text-lg text-[#e6c7a8] hover:text-[#E9D18E]">
+              Back to Selected Work
+            </Link>
+          </div>
         </nav>
       </article>
     </main>
