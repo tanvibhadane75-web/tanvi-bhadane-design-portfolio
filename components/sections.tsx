@@ -19,8 +19,8 @@ export function SectionLabel({ children }: { children: React.ReactNode }) {
 
 export function Hero() {
   const quickLinks = [
-    { href: '#about', title: 'About me', note: 'My story', tone: 'quick-link-sage' },
     { href: '#projects', title: 'My projects', note: "Things I've made", tone: 'quick-link-peach' },
+    { href: '#about', title: 'About me', note: 'My story', tone: 'quick-link-sage' },
     { href: '/Tanvi_Bhadane_CV_(2).pdf', title: 'My resume', note: 'Take a look', tone: 'quick-link-butter', external: true },
   ];
 
@@ -125,7 +125,7 @@ export function About() {
     <section id="about" className="grid-paper scroll-mt-24 px-5 py-24 md:px-8 md:py-32">
       <div className="mx-auto max-w-6xl">
         <header className="reveal relative">
-          <SectionLabel>chapter one — pages from my journal</SectionLabel>
+          <SectionLabel>chapter two — pages from my journal</SectionLabel>
           <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">A little more about me...</h2>
           <p className="mt-4 max-w-2xl leading-relaxed">
             The person behind the notes, the sketches and the things I make.
@@ -336,7 +336,7 @@ export function DreamWishJar() {
     <section id="wish-jar" className="grid-paper scroll-mt-24 border-y border-[var(--line)] px-5 py-24 md:px-8 md:py-32">
       <div className="mx-auto max-w-6xl">
         <div className="reveal max-w-2xl">
-          <SectionLabel>chapter seven — a little something for the guestbook</SectionLabel>
+          <SectionLabel>chapter six — a little something for the guestbook</SectionLabel>
           <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">A jar full of dreams.</h2>
           <p className="wish-subtitle mt-2 font-hand text-2xl text-[#E9D18E]">Everyone has somewhere they&apos;ve dreamed of going. Leave a little wish and let it become a star in this jar.</p>
         </div>
@@ -515,33 +515,39 @@ export function DreamWishJar() {
   );
 }
 
+function CurrentlyContent({ embedded = false }: { embedded?: boolean }) {
+  return (
+    <div id="currently" className={embedded ? 'scroll-mt-24 pt-16 border-t border-white/15' : 'mx-auto max-w-4xl'}>
+      <div className="reveal">
+        <p className="font-hand text-xl !text-[#D9B7A5]">a note from right now</p>
+        <h3 className="mt-2 font-serif-display text-3xl text-neutral-900 md:text-4xl">What I&apos;m currently up to.</h3>
+      </div>
+
+      <div className="relative mt-10">
+        <span aria-hidden="true" className="absolute bottom-2 left-[15px] top-2 w-px bg-white/20" />
+        <ol className="space-y-10">
+          {currently.map((item, i) => (
+            <li key={item.index} className="reveal relative pl-12" style={{ '--reveal-delay': `${i * 130}ms` } as React.CSSProperties}>
+              <span aria-hidden="true" className="absolute left-0 top-1.5 h-8 w-8 rounded-full border border-[#ddd0bb] bg-white" />
+              <span aria-hidden="true" className="absolute left-[7px] top-[13px] h-2.5 w-2.5 rounded-full bg-[#e8dfd2] ring-4 ring-white" />
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span className="font-hand text-lg text-[#E9D18E]">{item.index}</span>
+                <h4 className="font-serif-display text-2xl text-[#f5efe5]">{item.title}</h4>
+                <span className="font-hand text-lg text-[#D9B7A5]">· {item.note}</span>
+              </div>
+              <p className="mt-2 max-w-xl leading-relaxed text-neutral-600">{item.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}
+
 export function Currently() {
   return (
-    <section id="currently" className="scroll-mt-24 px-5 py-24 md:px-8 md:py-32">
-      <div className="mx-auto max-w-4xl">
-        <div className="reveal">
-          <SectionLabel>a note from right now</SectionLabel>
-          <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">What I&apos;m currently up to.</h2>
-        </div>
-
-        <div className="relative mt-14">
-          <span aria-hidden="true" className="absolute bottom-2 left-[15px] top-2 w-px bg-[var(--line)]" />
-          <ol className="space-y-12">
-            {currently.map((item, i) => (
-              <li key={item.index} className="reveal relative pl-12" style={{ '--reveal-delay': `${i * 130}ms` } as React.CSSProperties}>
-                <span aria-hidden="true" className="absolute left-0 top-1.5 h-8 w-8 rounded-full border border-[#ddd0bb] bg-white" />
-                <span aria-hidden="true" className="absolute left-[7px] top-[13px] h-2.5 w-2.5 rounded-full bg-[#e8dfd2] ring-4 ring-white" />
-                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <span className="font-hand text-lg text-[#8a8580]">{item.index}</span>
-                  <h3 className="font-serif-display text-2xl text-neutral-900">{item.title}</h3>
-                  <span className="font-hand text-lg text-[#b6a88f]">· {item.note}</span>
-                </div>
-                <p className="mt-2 max-w-xl leading-relaxed text-neutral-600">{item.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
+    <section className="scroll-mt-24 px-5 py-24 md:px-8 md:py-32">
+      <CurrentlyContent />
     </section>
   );
 }
@@ -641,116 +647,115 @@ export function Skills() {
 
 /* ─── Certifications ──────────────────────────────────────── */
 
+function CertificationsContent({ embedded = false }: { embedded?: boolean }) {
+  return (
+    <div id="certifications" className={embedded ? 'scroll-mt-24 border-t border-white/15 pt-16' : 'mx-auto max-w-6xl'}>
+      {/* Section header */}
+      <div className="reveal relative flex flex-wrap items-end justify-between gap-5">
+        <div>
+          <p className="font-hand text-xl !text-[#D9B7A5]">always learning</p>
+          <h3 className="mt-2 font-serif-display text-3xl md:text-4xl">
+            Little Things I&apos;ve Learned.
+          </h3>
+          <p className="mt-3 font-hand text-xl text-[#8a8580]">Certifications &amp; continuous learning.</p>
+        </div>
+        {/* Decorative sticker top-right */}
+        <span className="hidden rotate-6 font-hand text-3xl text-[#D9AEB2] md:block" aria-hidden="true">✦</span>
+      </div>
+
+      {/* Cards grid */}
+      <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {certifications.map((cert, i) => (
+          <article
+            key={cert.id}
+            className={`cert-card paper-card paper-edge reveal relative p-6 md:p-8 ${i % 2 === 0 ? '-rotate-1' : 'rotate-1'}`}
+            style={{ '--reveal-delay': `${i * 90}ms` } as React.CSSProperties}
+            aria-label={`${cert.course} certificate from ${cert.platform}`}
+          >
+            {/* Tape + clip decorations */}
+            <span className="tape tape-pink -top-3 left-10 -rotate-2" aria-hidden="true" />
+            <span className="paper-clip -right-2 -top-3" aria-hidden="true" />
+
+            {/* Platform badge */}
+            <div className="flex items-center justify-between">
+              <span className="cert-platform-badge inline-flex items-center gap-1.5 border border-[#A9BBD0]/60 bg-[#e8eff7] px-2.5 py-1 font-hand text-sm text-[#3d5a73]">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <circle cx="6" cy="6" r="5.25" stroke="#3d5a73" strokeWidth="1.1" />
+                  <path d="M4 6.5 L5.5 8 L8.5 4.5" stroke="#3d5a73" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {cert.platform}
+              </span>
+              <span className="font-hand text-base text-[#8a8580]">{cert.date}</span>
+            </div>
+
+            {/* UX / design illustration */}
+            <div className="cert-illustration mt-5 flex items-center justify-center" aria-hidden="true">
+              <svg width="68" height="52" viewBox="0 0 68 52" fill="none" className="text-[#b77c64]">
+                <rect x="2" y="2" width="64" height="42" rx="4" stroke="currentColor" strokeWidth="1.4" />
+                <rect x="2" y="2" width="64" height="10" rx="4" fill="currentColor" fillOpacity="0.12" />
+                <circle cx="9" cy="7" r="1.5" fill="currentColor" fillOpacity="0.5" />
+                <circle cx="14" cy="7" r="1.5" fill="currentColor" fillOpacity="0.5" />
+                <circle cx="19" cy="7" r="1.5" fill="currentColor" fillOpacity="0.5" />
+                <rect x="10" y="18" width="28" height="2.5" rx="1.25" fill="currentColor" fillOpacity="0.3" />
+                <rect x="10" y="23" width="20" height="2" rx="1" fill="currentColor" fillOpacity="0.2" />
+                <rect x="10" y="27" width="24" height="2" rx="1" fill="currentColor" fillOpacity="0.2" />
+                <line x1="34" y1="44" x2="34" y2="51" stroke="currentColor" strokeWidth="1.2" strokeDasharray="2 2" />
+                <path d="M56 15 L57.2 18.5 L61 18.5 L58 20.5 L59 24 L56 22 L53 24 L54 20.5 L51 18.5 L54.8 18.5 Z" fill="currentColor" fillOpacity="0.35" />
+              </svg>
+            </div>
+
+            {/* Issued by */}
+            <p className="mt-4 font-hand text-base text-[#8a5e4b]">by {cert.issuedBy}</p>
+
+            {/* Course title */}
+            <h4 className="mt-1 font-serif-display text-xl leading-snug text-[#34312f] md:text-2xl">
+              {cert.course}
+            </h4>
+
+            {/* Personal note */}
+            <p className="mt-3 font-hand text-lg italic text-[#625c55]">{cert.note}</p>
+
+            {/* Ruled line */}
+            <div className="rule-soft mt-5" />
+
+            {/* CTA */}
+            <div className="mt-5">
+              <a
+                href={cert.verifyLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cert-verify-link group inline-flex items-center gap-2 border-b border-[#34312f] pb-1 text-sm tracking-wide text-[#34312f] transition-colors hover:text-[#8a5e4b]"
+              >
+                View Certificate
+                <svg width="13" height="13" viewBox="0 0 13 13" className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">
+                  <path d="M2 11 L11 2 M5 2 H11 V8" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </div>
+          </article>
+        ))}
+
+        {/* "More coming" placeholder card */}
+        <div className="cert-placeholder paper-edge reveal relative flex min-h-[300px] flex-col items-center justify-center gap-4 border border-dashed border-[#d5cabb] bg-[#faf6ef] p-8 text-center rotate-1" style={{ '--reveal-delay': `${certifications.length * 90}ms` } as React.CSSProperties}>
+          <span className="flower-sticker scale-150" aria-hidden="true" />
+          <p className="font-hand text-xl text-[#8a8580]">more little lessons on the way</p>
+          <p className="text-xs uppercase tracking-[0.14em] text-[#b6a88f]">always learning</p>
+        </div>
+      </div>
+
+      {/* Closing note */}
+      <p className="reveal mt-10 font-hand text-xl text-[#8a8580]">
+        Learning never stops — just the certificates do, sometimes. <span aria-hidden="true">✿</span>
+      </p>
+    </div>
+  );
+}
+
 export function Certifications() {
   return (
-    <section id="certifications" className="scroll-mt-24 border-t border-[var(--line)] px-5 py-24 md:px-8 md:py-32">
-      <div className="mx-auto max-w-6xl">
-
-        {/* Section header */}
-        <div className="reveal relative flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <SectionLabel>chapter four — always learning</SectionLabel>
-            <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">
-              Little Things I&apos;ve Learned.
-            </h2>
-            <p className="mt-3 font-hand text-xl text-[#8a8580]">Certifications &amp; continuous learning.</p>
-          </div>
-          {/* Decorative sticker top-right */}
-          <span className="hidden rotate-6 font-hand text-3xl text-[#D9AEB2] md:block" aria-hidden="true">✦</span>
-        </div>
-
-        {/* Cards grid */}
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {certifications.map((cert, i) => (
-            <article
-              key={cert.id}
-              className={`cert-card paper-card paper-edge reveal relative p-6 md:p-8 ${i % 2 === 0 ? '-rotate-1' : 'rotate-1'}`}
-              style={{ '--reveal-delay': `${i * 90}ms` } as React.CSSProperties}
-              aria-label={`${cert.course} certificate from ${cert.platform}`}
-            >
-              {/* Tape + clip decorations */}
-              <span className="tape tape-pink -top-3 left-10 -rotate-2" aria-hidden="true" />
-              <span className="paper-clip -right-2 -top-3" aria-hidden="true" />
-
-              {/* Platform badge */}
-              <div className="flex items-center justify-between">
-                <span className="cert-platform-badge inline-flex items-center gap-1.5 border border-[#A9BBD0]/60 bg-[#e8eff7] px-2.5 py-1 font-hand text-sm text-[#3d5a73]">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                    <circle cx="6" cy="6" r="5.25" stroke="#3d5a73" strokeWidth="1.1" />
-                    <path d="M4 6.5 L5.5 8 L8.5 4.5" stroke="#3d5a73" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  {cert.platform}
-                </span>
-                <span className="font-hand text-base text-[#8a8580]">{cert.date}</span>
-              </div>
-
-              {/* UX / design illustration */}
-              <div className="cert-illustration mt-5 flex items-center justify-center" aria-hidden="true">
-                <svg width="68" height="52" viewBox="0 0 68 52" fill="none" className="text-[#b77c64]">
-                  {/* Wireframe screen */}
-                  <rect x="2" y="2" width="64" height="42" rx="4" stroke="currentColor" strokeWidth="1.4" />
-                  {/* Header bar */}
-                  <rect x="2" y="2" width="64" height="10" rx="4" fill="currentColor" fillOpacity="0.12" />
-                  {/* Three dots */}
-                  <circle cx="9" cy="7" r="1.5" fill="currentColor" fillOpacity="0.5" />
-                  <circle cx="14" cy="7" r="1.5" fill="currentColor" fillOpacity="0.5" />
-                  <circle cx="19" cy="7" r="1.5" fill="currentColor" fillOpacity="0.5" />
-                  {/* Content lines */}
-                  <rect x="10" y="18" width="28" height="2.5" rx="1.25" fill="currentColor" fillOpacity="0.3" />
-                  <rect x="10" y="23" width="20" height="2" rx="1" fill="currentColor" fillOpacity="0.2" />
-                  <rect x="10" y="27" width="24" height="2" rx="1" fill="currentColor" fillOpacity="0.2" />
-                  {/* Prototype connector */}
-                  <line x1="34" y1="44" x2="34" y2="51" stroke="currentColor" strokeWidth="1.2" strokeDasharray="2 2" />
-                  {/* Star sparkle */}
-                  <path d="M56 15 L57.2 18.5 L61 18.5 L58 20.5 L59 24 L56 22 L53 24 L54 20.5 L51 18.5 L54.8 18.5 Z" fill="currentColor" fillOpacity="0.35" />
-                </svg>
-              </div>
-
-              {/* Issued by */}
-              <p className="mt-4 font-hand text-base text-[#8a5e4b]">by {cert.issuedBy}</p>
-
-              {/* Course title */}
-              <h3 className="mt-1 font-serif-display text-xl leading-snug text-[#34312f] md:text-2xl">
-                {cert.course}
-              </h3>
-
-              {/* Personal note */}
-              <p className="mt-3 font-hand text-lg italic text-[#625c55]">{cert.note}</p>
-
-              {/* Ruled line */}
-              <div className="rule-soft mt-5" />
-
-              {/* CTA */}
-              <div className="mt-5">
-                <a
-                  href={cert.verifyLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cert-verify-link group inline-flex items-center gap-2 border-b border-[#34312f] pb-1 text-sm tracking-wide text-[#34312f] transition-colors hover:text-[#8a5e4b]"
-                >
-                  View Certificate
-                  <svg width="13" height="13" viewBox="0 0 13 13" className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">
-                    <path d="M2 11 L11 2 M5 2 H11 V8" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              </div>
-            </article>
-          ))}
-
-          {/* "More coming" placeholder card */}
-          <div className="cert-placeholder paper-edge reveal relative flex min-h-[300px] flex-col items-center justify-center gap-4 border border-dashed border-[#d5cabb] bg-[#faf6ef] p-8 text-center rotate-1" style={{ '--reveal-delay': `${certifications.length * 90}ms` } as React.CSSProperties}>
-            <span className="flower-sticker scale-150" aria-hidden="true" />
-            <p className="font-hand text-xl text-[#8a8580]">more little lessons on the way</p>
-            <p className="text-xs uppercase tracking-[0.14em] text-[#b6a88f]">always learning</p>
-          </div>
-        </div>
-
-        {/* Closing note */}
-        <p className="reveal mt-14 font-hand text-xl text-[#8a8580]">
-          Learning never stops — just the certificates do, sometimes. <span aria-hidden="true">✿</span>
-        </p>
-      </div>
+    <section className="scroll-mt-24 border-t border-[var(--line)] px-5 py-24 md:px-8 md:py-32">
+      <CertificationsContent />
     </section>
   );
 }
@@ -781,10 +786,10 @@ function ProjectCover({ slug, title, image, note, index, size }: { slug: string;
 
 export function Projects() {
   return (
-    <section id="projects" className="scroll-mt-24 border-t border-[var(--line)] bg-[#fbf8f2] px-5 py-24 md:px-8 md:py-32">
+    <section id="projects" className="scroll-mt-24 border-t border-white/15 bg-[#fbf8f2] px-5 py-24 md:px-8 md:py-32">
       <div className="mx-auto max-w-6xl">
         <div className="reveal max-w-2xl">
-          <SectionLabel>chapter two — selected projects</SectionLabel>
+          <SectionLabel>chapter one — selected work</SectionLabel>
           <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">Things I&apos;ve made along the way.</h2>
           <p className="mt-4 leading-relaxed text-neutral-600">A few projects from my notebooks, each a different mix of design, data and development.</p>
         </div>
@@ -793,7 +798,7 @@ export function Projects() {
           {projects.map((project, i) => (
             <article
               key={project.number}
-              className="reveal grid items-center gap-8 border-b border-[var(--line)] pb-12 last:border-b-0 md:grid-cols-12 md:gap-12"
+              className="reveal grid items-center gap-8 border-b border-white/15 pb-14 last:border-b-0 md:grid-cols-12 md:gap-12"
               style={{ '--reveal-delay': `${i * 60}ms` } as React.CSSProperties}
             >
               <div className={`${i % 2 === 1 ? 'md:order-2' : ''} md:col-span-7`}>
@@ -816,18 +821,23 @@ function ProjectBody({ project, index }: { project: (typeof projects)[number]; i
 
   return (
     <div>
+      {index === 0 ? (
+        <p className="mb-3 inline-block border border-[#E9D18E]/40 bg-[#E9D18E]/15 px-3 py-1 font-hand text-base !text-[#E9D18E]">
+          Featured case study
+        </p>
+      ) : null}
       <div className="flex items-baseline gap-4">
         <span className="font-hand text-3xl text-[#d5cab6]">{project.number}</span>
         <h3 className="font-serif-display text-2xl leading-snug text-neutral-900 md:text-3xl">{project.title}</h3>
       </div>
       <p className="mt-3 leading-relaxed text-neutral-600">{project.description}</p>
-      <p className="mt-3 border-l-2 border-[#e8dfd2] pl-4 text-sm leading-relaxed text-neutral-500">
-        <span className="font-hand text-base text-[#8a8580]">my contribution — </span>
+      <p className="mt-3 border-l-2 border-[#e8dfd2]/40 pl-4 text-sm leading-relaxed text-neutral-500">
+        <span className="font-hand text-base text-[#D9B7A5]">my contribution — </span>
         {project.contribution}
       </p>
       {project.futureScope ? (
         <p className="mt-3 text-sm leading-relaxed text-neutral-500">
-          <span className="font-medium text-neutral-700">Future scope: </span>{project.futureScope}
+          <span className="font-medium text-[#f5efe5]">Future scope: </span>{project.futureScope}
         </p>
       ) : null}
       <ul className="mt-5 flex flex-wrap gap-2">
@@ -838,10 +848,13 @@ function ProjectBody({ project, index }: { project: (typeof projects)[number]; i
         ))}
       </ul>
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <a href={`/projects/${project.slug}`} className="group inline-flex items-center gap-2 border-b border-neutral-900 pb-1 text-sm tracking-wide text-neutral-900 transition-colors hover:text-[#8a7a5c]">
+        <a
+          href={`/projects/${project.slug}`}
+          className="group inline-flex min-h-11 items-center gap-2 bg-[#E9D18E] px-4 py-2 text-sm font-medium tracking-wide !text-[#2b2620] transition-colors hover:bg-[#f5efe5]"
+        >
           Explore Case Study
           <svg width="16" height="16" viewBox="0 0 16 16" className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
-            <path d="M2 8 H13 M9 3 L14 8 L9 13" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M2 8 H13 M9 3 L14 8 L9 13" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </a>
         {project.link ? (
@@ -849,7 +862,7 @@ function ProjectBody({ project, index }: { project: (typeof projects)[number]; i
             href={project.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 border-b border-neutral-900 pb-1 text-sm tracking-wide text-neutral-900 transition-colors hover:text-[#8a7a5c]"
+            className="group inline-flex min-h-11 items-center gap-2 border-b border-[#e6c7a8]/60 pb-1 text-sm tracking-wide !text-[#e6c7a8] transition-colors hover:border-[#E9D18E] hover:!text-[#E9D18E]"
           >
             {project.linkLabel ?? 'View project'}
             <svg width="16" height="16" viewBox="0 0 16 16" className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
@@ -863,13 +876,124 @@ function ProjectBody({ project, index }: { project: (typeof projects)[number]; i
   );
 }
 
+function ResumeCard({ showLearningLinks = false }: { showLearningLinks?: boolean }) {
+  return (
+    <div className="resume-paper paper-card paper-edge mt-12 overflow-hidden">
+      <div className="relative border-b border-[var(--line)] px-7 py-10 md:px-12">
+        <span className="tape -top-3 left-14 -rotate-3" aria-hidden="true" />
+        <span className="paper-clip -right-3 top-5" aria-hidden="true" />
+        <span className="resume-stamp">CV / 2026</span>
+        <div className="text-center">
+          <p className="font-hand text-lg text-[#8a8580]">the formal version of me</p>
+          <h3 className="mt-2 font-serif-display text-4xl text-neutral-900 md:text-5xl">{profile.name}</h3>
+          <p className="mt-3 text-sm text-neutral-600">
+            {profile.email} · {profile.phone} · {profile.location}
+          </p>
+          <p className="mt-1 text-xs text-neutral-500">
+            {profile.github.replace('https://', '')} · {profile.linkedin.replace('https://www.', '')}
+          </p>
+        </div>
+      </div>
+
+      <div className="grid md:grid-cols-[170px_1fr]">
+        <aside className="resume-index border-b border-[var(--line)] bg-[#fbf8f2] p-6 md:border-b-0 md:border-r md:p-7">
+          <p className="font-hand text-lg text-[#8a8580]">contents</p>
+          <nav className="mt-4 space-y-3 text-sm" aria-label="Resume sections">
+            <a href="#resume-experience" className="resume-index-link resume-index-orange">Internship</a>
+            <a href="#resume-education" className="resume-index-link resume-index-terracotta">Education</a>
+            <a href="#achievements" className="resume-index-link resume-index-yellow">Achievements</a>
+            <a href="#activities" className="resume-index-link resume-index-blue">Activities</a>
+            {showLearningLinks ? (
+              <>
+                <a href="#certifications" className="resume-index-link resume-index-terracotta">Certifications</a>
+                <a href="#currently" className="resume-index-link resume-index-orange">Currently</a>
+              </>
+            ) : null}
+          </nav>
+          <p className="mt-10 rotate-[-4deg] font-hand text-base text-[#b6a88f]">printed with a little hope</p>
+        </aside>
+
+        <div className="resume-body px-7 py-8 md:px-12 md:py-10">
+          <p className="mb-2 font-hand text-lg text-[#8a8580]">a quick index of the work, learning and people who shaped me</p>
+          <ResumeBlock id="resume-experience" title="Internship" items={resume.experience} accent="orange" />
+          <ResumeBlock id="resume-education" title="Education" items={resume.education} accent="terracotta" last />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AchievementsContent({ embedded = false }: { embedded?: boolean }) {
+  return (
+    <div id="activities" className={embedded ? 'scroll-mt-24 pt-16' : 'mx-auto max-w-5xl'}>
+      <div className="reveal max-w-2xl">
+        <p className="font-hand text-xl !text-[#D9B7A5]">beyond the classroom</p>
+        <h3 className="mt-2 font-serif-display text-3xl text-neutral-900 md:text-4xl">Achievements &amp; extracurricular activities</h3>
+        <p className="mt-3 leading-relaxed text-neutral-600">A few milestones, teams and communities that have shaped my journey.</p>
+      </div>
+      <div className="resume-paper paper-card paper-edge mt-8 grid gap-8 overflow-hidden p-7 md:grid-cols-2 md:p-12">
+        <ResumeBlock id="achievements" title="Achievements" items={achievements} accent="yellow" last />
+        <ResumeBlock id="activities-list" title="Extracurricular activities" items={extracurricularActivities} accent="blue" last />
+      </div>
+    </div>
+  );
+}
+
+export function ExperienceEducationLearning() {
+  return (
+    <section id="resume" className="scroll-mt-24 border-t border-white/15 px-5 py-24 md:px-8 md:py-32">
+      <div className="mx-auto max-w-5xl space-y-16">
+        <div>
+          <div className="reveal flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <SectionLabel>chapter four — experience, education &amp; learning</SectionLabel>
+              <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">Experience, education &amp; learning</h2>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="/Tanvi_Bhadane_CV_(2).pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-[var(--line)] bg-white px-4 py-3 text-sm tracking-wide !text-neutral-800 transition-colors hover:border-[#c8684e] hover:bg-[#fff9f4]"
+              >
+                View printed PDF
+                <span aria-hidden="true">↗</span>
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+              <a
+                href="/Tanvi_Bhadane_CV_(2).pdf"
+                download="Tanvi-Bhadane-CV.pdf"
+                className="group inline-flex items-center gap-3 bg-neutral-900 px-5 py-3 text-sm tracking-wide !text-white transition-colors duration-300 hover:bg-[#8a7a5c]"
+              >
+                Download PDF
+                <svg width="15" height="15" viewBox="0 0 15 15" className="transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true">
+                  <path d="M7.5 1 V10 M3 6.5 L7.5 11 L12 6.5 M2 13.5 H13" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <ResumeCard showLearningLinks />
+          <p className="reveal mt-4 text-center font-hand text-lg text-neutral-400">
+            the full, formal version of me
+          </p>
+        </div>
+
+        <AchievementsContent embedded />
+        <CertificationsContent embedded />
+        <CurrentlyContent embedded />
+      </div>
+    </section>
+  );
+}
+
 export function Resume() {
   return (
     <section id="resume" className="scroll-mt-24 px-5 py-24 md:px-8 md:py-32">
       <div className="mx-auto max-w-5xl">
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div>
-            <SectionLabel>chapter five — on paper</SectionLabel>
+            <SectionLabel>chapter four — on paper</SectionLabel>
             <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">My journey, so far</h2>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -896,43 +1020,7 @@ export function Resume() {
           </div>
         </div>
 
-        <div className="resume-paper paper-card paper-edge mt-12 overflow-hidden">
-          <div className="relative border-b border-[var(--line)] px-7 py-10 md:px-12">
-            <span className="tape -top-3 left-14 -rotate-3" aria-hidden="true" />
-            <span className="paper-clip -right-3 top-5" aria-hidden="true" />
-            <span className="resume-stamp">CV / 2026</span>
-            <div className="text-center">
-              <p className="font-hand text-lg text-[#8a8580]">the formal version of me</p>
-              <h3 className="mt-2 font-serif-display text-4xl text-neutral-900 md:text-5xl">{profile.name}</h3>
-              <p className="mt-3 text-sm text-neutral-600">
-                {profile.email} · {profile.phone} · {profile.location}
-              </p>
-              <p className="mt-1 text-xs text-neutral-500">
-                {profile.github.replace('https://', '')} · {profile.linkedin.replace('https://www.', '')}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid md:grid-cols-[170px_1fr]">
-            <aside className="resume-index border-b border-[var(--line)] bg-[#fbf8f2] p-6 md:border-b-0 md:border-r md:p-7">
-              <p className="font-hand text-lg text-[#8a8580]">contents</p>
-              <nav className="mt-4 space-y-3 text-sm" aria-label="Resume sections">
-                <a href="#resume-education" className="resume-index-link resume-index-terracotta">Education</a>
-                <a href="#resume-experience" className="resume-index-link resume-index-orange">Internship</a>
-                <a href="#achievements" className="resume-index-link resume-index-blue">Achievements</a>
-                <a href="#activities" className="resume-index-link resume-index-yellow">Activities</a>
-              </nav>
-              <p className="mt-10 rotate-[-4deg] font-hand text-base text-[#b6a88f]">printed with a little hope</p>
-            </aside>
-
-            <div className="resume-body px-7 py-8 md:px-12 md:py-10">
-              <p className="mb-2 font-hand text-lg text-[#8a8580]">a quick index of the work, learning and people who shaped me</p>
-              <ResumeBlock id="resume-education" title="Education" items={resume.education} accent="terracotta" />
-              <ResumeBlock id="resume-experience" title="Internship" items={resume.experience} accent="orange" />
-
-            </div>
-          </div>
-        </div>
+        <ResumeCard />
         <p className="reveal mt-4 text-center font-hand text-lg text-neutral-400">
           the full, formal version of me
         </p>
@@ -943,18 +1031,8 @@ export function Resume() {
 
 export function AchievementsAndActivities() {
   return (
-    <section id="activities" className="scroll-mt-24 border-t border-[var(--line)] bg-[#fbf8f2] px-5 py-24 md:px-8 md:py-32">
-      <div className="mx-auto max-w-5xl">
-        <div className="reveal max-w-2xl">
-          <SectionLabel>chapter six — beyond the classroom</SectionLabel>
-          <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">Achievements &amp; extracurricular activities</h2>
-          <p className="mt-4 leading-relaxed text-neutral-600">A few milestones, teams and communities that have shaped my journey.</p>
-        </div>
-        <div className="resume-paper paper-card paper-edge mt-12 grid gap-8 overflow-hidden p-7 md:grid-cols-2 md:p-12">
-          <ResumeBlock id="achievements" title="Achievements" items={achievements} accent="yellow" last />
-          <ResumeBlock id="activities-list" title="Extracurricular activities" items={extracurricularActivities} accent="blue" last />
-        </div>
-      </div>
+    <section className="scroll-mt-24 border-t border-[var(--line)] bg-[#fbf8f2] px-5 py-24 md:px-8 md:py-32">
+      <AchievementsContent />
     </section>
   );
 }
@@ -1084,7 +1162,20 @@ export function Contact() {
           ) : null}
         </div>
 
-        <p className="reveal mt-16 font-hand text-2xl text-neutral-500">{contact.closingNote}</p>
+        <p className="reveal mt-10 flex flex-wrap items-center justify-center gap-2 text-sm text-[#d5cec5]">
+          <span>Portfolio:</span>
+          <a
+            href="https://v0-tanvi-bhadane.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="paper-edge inline-flex items-center gap-1.5 border border-[#e2dbd0] bg-[#fffaf1] px-3 py-1 font-hand text-base text-[#34312f] transition-colors"
+          >
+            v0-tanvi-bhadane.vercel.app
+            <span aria-hidden="true">↗</span>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
+        <p className="reveal mt-10 font-hand text-2xl text-neutral-500">{contact.closingNote}</p>
         <p className="reveal mt-2 font-hand text-2xl text-[#34312f]">Tanvi ♡</p>
         <p className="reveal journal-signoff mt-10 font-hand text-xl text-[#a9523d]">Made with curiosity and a little chai. ♡</p>
       </div>

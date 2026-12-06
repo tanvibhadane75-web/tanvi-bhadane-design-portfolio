@@ -1,15 +1,12 @@
 import { Nav } from '@/components/nav';
 import {
   About,
-  AchievementsAndActivities,
   BackToTop,
-  Certifications,
   Contact,
-  Currently,
   DreamWishJar,
+  ExperienceEducationLearning,
   Hero,
   Projects,
-  Resume,
   Skills,
 } from '@/components/sections';
 import { BeyondSection } from '@/components/beyond-section';
@@ -22,15 +19,12 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <About />
         <Projects />
+        <About />
         <Skills />
-        <Certifications />
-        <Currently />
-        <Resume />
-        <AchievementsAndActivities />
-        <DreamWishJar />
+        <ExperienceEducationLearning />
         <BeyondSection />
+        <DreamWishJar />
         <Contact />
       </main>
       <BackToTop />

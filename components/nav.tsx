@@ -4,11 +4,9 @@ import { useEffect, useState } from 'react';
 import { profile } from '@/lib/content';
 
 const links = [
+  { href: '#top', label: 'Home' },
   { href: '#projects', label: 'Work' },
   { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#certifications', label: 'Certifications' },
-  { href: '#resume-experience', label: 'Experience' },
   { href: '#resume', label: 'Resume' },
   { href: '#contact', label: 'Contact' },
 ];

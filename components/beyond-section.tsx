@@ -159,7 +159,7 @@ export function BeyondSection() {
     <section id="beyond" className="scroll-mt-24 border-y border-[var(--line)] px-5 py-24 md:px-8 md:py-32">
       <div className="mx-auto max-w-6xl">
         <header className="reveal">
-          <SectionLabel>chapter eight — beyond the screen</SectionLabel>
+          <SectionLabel>chapter five — beyond the screen</SectionLabel>
           <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">{beyond.heading}</h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-[#625c55]">{beyond.subtitle}</p>
         </header>

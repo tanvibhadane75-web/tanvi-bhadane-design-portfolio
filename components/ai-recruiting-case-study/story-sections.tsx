@@ -1,24 +1,24 @@
 import { BulletList, CaseSection, Lead, Paragraph } from './primitives';
 
 const screeningSteps = [
-  'Managing information about different candidates.',
-  'Coordinating and conducting initial screening interviews.',
-  'Keeping track of interview progress.',
-  'Reviewing candidate responses before deciding on the next step.',
+  'Drafting and adapting role-specific screening questions for every opening.',
+  'Coordinating initial screening calls across multiple applicants and schedules.',
+  'Tracking who has completed, scheduled, or missed their first-round screen.',
+  'Reviewing scattered notes and responses before deciding who advances.',
 ];
 
 const recruiterResponsibilities = [
-  'Create and manage interviews.',
-  'View all scheduled or available interviews.',
-  'Access individual interview details.',
-  'Review candidate information and AI-generated feedback.',
+  'Navigate cleanly across Dashboard, Create Interview, All Interviews, Profile, and Logout.',
+  'Create interviews with job details, duration, and focus type, then preview generated questions.',
+  'Track scheduled, pending, and completed interviews from a unified management table.',
+  'Inspect individual candidate details, structured scores, strengths, areas for improvement, and Q&A highlights.',
 ];
 
 const candidateResponsibilities = [
-  'View interview instructions.',
-  'Understand the interview process.',
-  'Participate in an AI-powered voice interview.',
-  'Receive confirmation after completing the interview.',
+  'Review clear preparation instructions and confirm microphone permission before starting.',
+  'Follow a calm, distraction-free voice interface with explicit AI speaking and listening turn states.',
+  'Track question progress across the session without feeling lost or rushed.',
+  'Receive immediate confirmation and clear next-step expectations once the interview finishes.',
 ];
 
 type ExperienceTone = 'paper' | 'night';
@@ -26,7 +26,7 @@ type ExperienceTone = 'paper' | 'night';
 const experienceToneClasses: Record<ExperienceTone, { panel: string; title: string; item: string; marker: string }> = {
   paper: {
     panel: 'case-note bg-[#fffaf1]',
-    title: '',
+    title: 'text-[#34312f]',
     item: 'text-[#4a4239]',
     marker: 'bg-[#9c604e]',
   },
@@ -60,19 +60,18 @@ export function ProblemSection() {
   return (
     <CaseSection id="the-problem" number="02" title="The Problem">
       <Lead>
-        Recruitment involves several stages, and one of the first challenges recruiters face is initial candidate screening. When
-        multiple candidates apply for a position, reviewing and screening each applicant can require considerable time and effort.
+        Early-stage hiring often bottlenecks at initial candidate screening. When many applicants apply for a single role, repetitive first-round coordination pulls recruiters away from deeper evaluation.
       </Lead>
       <Paragraph>
-        Before moving forward with suitable candidates, recruiters need to complete an initial screening process. When there are
-        multiple applicants, this stage can involve:
+        Through secondary research into early-stage recruitment workflows and common screening tools, four recurring points of friction stood out:
       </Paragraph>
       <BulletList items={screeningSteps} />
-      <Paragraph>Handling these activities manually can add to a recruiter&apos;s workload.</Paragraph>
+      <Paragraph>
+        At the same time, automated screening tools can easily feel cold or disorienting for candidates if voice prompts, turn-taking, and audio readiness are not communicated clearly.
+      </Paragraph>
       <p className="max-w-3xl border-t border-white/15 pt-8 font-serif-display text-2xl leading-snug text-[#f5efe5]">
         <strong className="font-semibold text-[#E9D18E]">The design challenge: </strong>
-        How might we explore an AI-powered voice interview experience that supports recruiters during the initial screening stage while
-        keeping the candidate experience simple?
+        How might we structure a desktop AI Recruiter Voice Agent experience that reduces first-round coordination overhead for recruiters while keeping the voice interview calm, predictable, and transparent for candidates?
       </p>
     </CaseSection>
   );
@@ -82,20 +81,20 @@ export function ConceptSection() {
   return (
     <CaseSection id="the-concept" number="03" title="The Concept">
       <Lead>
-        The AI Recruiter Voice Agent explores how AI-powered voice interviews could support this initial screening stage.
+        AI Recruiter Voice Agent pairs two connected desktop journeys around a single interview link: a structured recruiter workspace and a focused candidate voice room.
       </Lead>
       <Paragraph>
-        The concept provides two connected experiences: a recruiter interface to manage interviews and review candidate information,
-        and a candidate interface to participate in voice-based interviews.
+        Rather than treating the candidate experience as an afterthought, I mapped both sides together so that every piece of setup on the recruiter side translates into a clear, low-friction session for the applicant.
       </Paragraph>
-      <Paragraph>Instead of making the recruiter interface the only focus, I considered the experience from two perspectives.</Paragraph>
       <div className="grid gap-6 md:grid-cols-2">
         <ExperiencePanel tone="paper" title="For recruiters" items={recruiterResponsibilities} />
         <ExperiencePanel tone="night" title="For candidates" items={candidateResponsibilities} />
       </div>
-      <Paragraph>The two experiences work together to form one connected product concept.</Paragraph>
-      <p className="max-w-3xl text-sm italic leading-relaxed text-[#e6c7a8]">
-        Note: This stage represents product understanding and design exploration, not formal user interviews or validated user research.
+      <Paragraph>
+        Separating the recruiter management hub from the candidate&apos;s linear voice room kept each interface focused on what that person needs in the moment, without unnecessary chrome.
+      </Paragraph>
+      <p className="max-w-3xl text-sm italic leading-relaxed !text-[#e6c7a8]">
+        Note: This concept and framing reflect secondary research and design exploration, not formal user interviews, usability testing, or measured hiring outcomes.
       </p>
     </CaseSection>
   );
