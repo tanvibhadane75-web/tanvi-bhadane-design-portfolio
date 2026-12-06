@@ -20,7 +20,7 @@ export default function WorkPage() {
         <EditorialWorkSection
           eyebrow="work archive"
           heading="Things I've worked on ✳"
-          subheading="A closer look at the four projects I've explored across UI/UX design, research, data, and web development."
+          subheading="A closer look at the three projects I've explored across UI/UX design, research, data, and web development."
         />
       </main>
       <ConnectFooter />

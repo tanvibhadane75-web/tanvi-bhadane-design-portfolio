@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CaseStudyPage } from '@/components/case-study-page';
-import { projects } from '@/lib/content';
+import { allProjects } from '@/lib/content';
 
 type PageProps = { params: Promise<{ slug: string }> };
 
 function findProject(slug: string) {
-  return projects.find((project) => project.slug === slug);
+  return allProjects.find((project) => project.slug === slug);
 }
 
 export function generateStaticParams() {
-  return projects.map(({ slug }) => ({ slug }));
+  return allProjects.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

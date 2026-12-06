@@ -188,38 +188,49 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'campburger-food-ordering',
+    slug: 'nextgen-school-lms',
     number: '02',
-    category: 'Mobile UI/UX Concept',
-    title: 'CampBurger – Food Ordering App',
+    category: 'UI Design & Frontend Development',
+    timeline: 'Web Platform · Grades 4–9',
+    title: 'NextGen School – Learning Management System (LMS)',
     description:
-      'A mobile food-ordering concept focused on moving someone smoothly from browsing the menu to reviewing their cart and checking out.',
+      'A multi-role K-9 learning management platform (Grades 4–9) with dedicated portals for Students, Teachers, Institutions, and Admins — covering video-led courses, quizzes, assignments, enrollment approvals, and PDF certificates.',
     contribution:
-      'Designed the end-to-end mobile ordering flow and interface screens in Figma.',
-    tags: ['Figma', 'UI/UX', 'Mobile'],
-    link: 'https://www.figma.com/design/6dlNjMgQ3ocnTB9AhGPBCf/Camp-Burger',
-    linkLabel: 'View in Figma',
-    size: 'small',
-    coverNote: 'a little more delight in every order',
-    coverImage: '/project-covers/campburger.png',
+      'UI Design, User Flow Design, and Frontend Development across public and role-based LMS screens.',
+    tags: ['UI Design', 'User Flows', 'Next.js 15', 'TypeScript', 'Tailwind CSS', 'NextAuth'],
+    link: 'https://lms-school-rust.vercel.app/',
+    linkLabel: 'Open live site',
+    size: 'large',
+    coverNote: 'structured learning for four distinct school roles',
+    coverImage: '/projects/nextgen-school-lms/01-landing-hero.png',
     caseStudy: {
-      projectType: 'UI/UX design project',
-      role: 'UI/UX Designer (Mobile Ordering Flow)',
-      problem: 'Ordering food on mobile can feel cluttered when item choices, cart updates, and checkout steps compete for attention.',
-      users: 'Hungry mobile customers looking to browse items quickly, adjust quantities, and complete an order without friction.',
-      solution: 'A focused mobile food-ordering flow in Figma that guides people cleanly from menu discovery through cart review to checkout.',
-      workflow: ['Browse menu', 'Review cart', 'Continue to checkout'],
-      features: ['Clear menu browsing and item hierarchy', 'Dedicated cart review step', 'Streamlined mobile checkout flow'],
-      designDecisions: [
-        'Kept the ordering sequence linear (menu → cart → checkout) so users always know which step comes next.',
-        'Focused card layouts on clear food visuals, pricing, and primary action buttons without extra visual clutter.',
+      projectType: 'Multi-Role Web Application',
+      role: 'UI Designer & Frontend Developer | User Flow Design',
+      problem:
+        'School learning platforms often struggle to balance playful engagement for younger learners (Grades 4–9) with structured course management, approvals, and progress visibility for teachers, institutions, and administrators.',
+      users: 'Four distinct roles: Students (Class 4–9), Teachers, Institutions, and Platform Admins.',
+      solution:
+        'A role-aware web LMS built with Next.js App Router, Tailwind CSS, and NextAuth v5 that pairs an inviting public landing and OTP-verified onboarding flow with separate colour-coded workspaces per role.',
+      workflow: [
+        'Explore public landing page → login or register by role',
+        'Student enrolls in class-grouped courses → watches modules, takes quizzes, submits assignments',
+        'Teacher creates courses & approves enrollments · Institution tracks cohort progress · Admin moderates approvals',
+        'Student earns PDF certificate verified on a public verification route',
+      ],
+      features: [
+        'Role-based dashboards with distinct visual identities and sidebars',
+        'OTP email verification & admin approval gate for teachers/institutions',
+        'Video lesson course player, timed MCQ quizzes, and assignment grading',
+        'Downloadable PDF certificates with public certificate verification URL',
       ],
       contributions: [
-        'Planned the mobile ordering flow from menu to checkout',
-        'Designed the UI screens and visual layout in Figma',
+        'Designed user flows and role boundaries across onboarding and portal navigation',
+        'Designed the UI hierarchy, colour tokens, and responsive layouts',
+        'Implemented interactive frontend screens with Next.js 15, Tailwind CSS, and UI components',
       ],
-      technologies: ['Figma', 'Mobile UI/UX'],
-      learnings: 'Keeping mobile screens focused on one clear decision per step makes everyday flows feel lighter and easier to complete.',
+      technologies: ['Figma', 'Next.js 15', 'React', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'NextAuth v5', 'Recharts'],
+      learnings:
+        'Designing for K-9 learners alongside adult educators requires separating visual tone cleanly between discovery, focused study, and administrative oversight.',
     },
   },
   {
@@ -255,6 +266,45 @@ export const projects: Project[] = [
       ],
       technologies: ['Python', 'REST APIs', 'PostgreSQL', 'QR code integration', 'Vercel'],
       learnings: 'Designing around physical handoffs requires tailoring each dashboard to the exact environment and responsibilities of each role.',
+    },
+  },
+];
+
+// Preserved routes kept accessible by direct URL while omitted from public Work showcases and navigation.
+export const archivedProjects: Project[] = [
+  {
+    slug: 'campburger-food-ordering',
+    number: '02',
+    category: 'Mobile UI/UX Concept',
+    title: 'CampBurger – Food Ordering App',
+    description:
+      'A mobile food-ordering concept focused on moving someone smoothly from browsing the menu to reviewing their cart and checking out.',
+    contribution:
+      'Designed the end-to-end mobile ordering flow and interface screens in Figma.',
+    tags: ['Figma', 'UI/UX', 'Mobile'],
+    link: 'https://www.figma.com/design/6dlNjMgQ3ocnTB9AhGPBCf/Camp-Burger',
+    linkLabel: 'View in Figma',
+    size: 'small',
+    coverNote: 'a little more delight in every order',
+    coverImage: '/project-covers/campburger.png',
+    caseStudy: {
+      projectType: 'UI/UX design project',
+      role: 'UI/UX Designer (Mobile Ordering Flow)',
+      problem: 'Ordering food on mobile can feel cluttered when item choices, cart updates, and checkout steps compete for attention.',
+      users: 'Hungry mobile customers looking to browse items quickly, adjust quantities, and complete an order without friction.',
+      solution: 'A focused mobile food-ordering flow in Figma that guides people cleanly from menu discovery through cart review to checkout.',
+      workflow: ['Browse menu', 'Review cart', 'Continue to checkout'],
+      features: ['Clear menu browsing and item hierarchy', 'Dedicated cart review step', 'Streamlined mobile checkout flow'],
+      designDecisions: [
+        'Kept the ordering sequence linear (menu → cart → checkout) so users always know which step comes next.',
+        'Focused card layouts on clear food visuals, pricing, and primary action buttons without extra visual clutter.',
+      ],
+      contributions: [
+        'Planned the mobile ordering flow from menu to checkout',
+        'Designed the UI screens and visual layout in Figma',
+      ],
+      technologies: ['Figma', 'Mobile UI/UX'],
+      learnings: 'Keeping mobile screens focused on one clear decision per step makes everyday flows feel lighter and easier to complete.',
     },
   },
   {
@@ -293,6 +343,8 @@ export const projects: Project[] = [
     },
   },
 ];
+
+export const allProjects: Project[] = [...projects, ...archivedProjects];
 
 export const resume = {
   education: [

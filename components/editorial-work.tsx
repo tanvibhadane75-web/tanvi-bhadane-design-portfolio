@@ -36,21 +36,21 @@ const editorialMeta: Record<string, EditorialCopy> = {
     ],
     visualBackingClass: 'bg-[#f3ece2]',
   },
-  'campburger-food-ordering': {
-    metaRight: 'Design Exploration',
+  'nextgen-school-lms': {
+    metaRight: 'Multi-Role LMS · Grades 4–9',
     intro:
-      'A mobile food-ordering concept focused on making menu browsing, cart review, and checkout feel straightforward and inviting.',
+      'A multi-role learning management platform designed for Classes 4–9, pairing a bright student study experience with dedicated workspaces for teachers, institutions, and administrators.',
     problemNote:
-      'Ordering food on mobile can feel cluttered when item choices, quantity edits, and checkout actions compete on the same screen.',
+      'K–9 learning platforms have to serve young learners, educators, school coordinators, and platform admins at the same time without cluttering everyday tasks behind generic screens.',
     highlight:
-      'Structured a clean three-step mobile progression (Menu → Cart → Checkout) with clear visual hierarchy in Figma.',
+      'Worked on UI design, user flow structure, and frontend development across public onboarding and role-based portal screens.',
     quickFacts: [
-      { label: 'Role', value: 'UI/UX Designer' },
-      { label: 'Project Type', value: 'Mobile Concept Design' },
-      { label: 'Tools', value: 'Figma' },
-      { label: 'Deliverables', value: 'Mobile Ordering Flow & UI Screens' },
+      { label: 'Role', value: 'UI Design, User Flows & Frontend Dev' },
+      { label: 'Platform Roles', value: 'Student, Teacher, Institution & Admin' },
+      { label: 'Frontend Stack', value: 'Next.js 15, React, TypeScript, Tailwind, shadcn/ui' },
+      { label: 'Live & Source', value: 'Deployed on Vercel · GitHub (LMS_School)' },
     ],
-    visualBackingClass: 'bg-[#e8e3ef]',
+    visualBackingClass: 'bg-[#ebe7f5]',
   },
   'biomedical-waste-management': {
     metaRight: 'Academic Web Portal',
@@ -68,28 +68,24 @@ const editorialMeta: Record<string, EditorialCopy> = {
     ],
     visualBackingClass: 'bg-[#e4ece2]',
   },
-  'document-generator': {
-    metaRight: 'College Application',
-    intro:
-      'A college web application that generates Bonafide Certificates, Leaving Certificates, and Form 15A directly from a student roll number.',
-    problemNote:
-      'Administrative staff had to repeatedly type the same student information manually for every certificate request.',
-    highlight:
-      'Replaced repetitive manual entry with a single roll-number lookup backed by a MySQL student database.',
-    quickFacts: [
-      { label: 'Role', value: 'Web & Database Developer' },
-      { label: 'Project Type', value: 'College Administrative Tool' },
-      { label: 'Tools', value: 'HTML, CSS, Bootstrap, PHP, MySQL' },
-      { label: 'Deliverables', value: 'Web App & 3 Certificate Generators' },
-    ],
-    visualBackingClass: 'bg-[#e4ebf3]',
-  },
 };
 
 function ProjectVisual({ project, index, backingClass }: { project: Project; index: number; backingClass: string }) {
   const isAiRecruiter = project.slug === 'ai-recruiting-agent';
+  const isNextGenLms = project.slug === 'nextgen-school-lms';
 
-  if (isAiRecruiter) {
+  if (isAiRecruiter || isNextGenLms) {
+    const primarySrc = isAiRecruiter
+      ? '/images/ai-recruiting/high-fidelity/01-recruiter-dashboard.png'
+      : '/projects/nextgen-school-lms/01-landing-hero.png';
+    const secondarySrc = isAiRecruiter
+      ? '/images/ai-recruiting/high-fidelity/06-candidate-voice-interview.png'
+      : '/projects/nextgen-school-lms/04-login-screen.png';
+    const headerLabel = isAiRecruiter
+      ? 'Recruiter & Candidate Desktop Flow'
+      : 'Landing & Multi-Role Auth Flow';
+    const badgeLabel = isAiRecruiter ? '1440px UI · 7 screens' : 'Live Next.js App · 4 Roles';
+
     return (
       <Link
         href={`/projects/${project.slug}`}
@@ -103,32 +99,32 @@ function ProjectVisual({ project, index, backingClass }: { project: Project; ind
               <span className="size-2 rounded-full bg-[#E9D18E]" />
               <span className="size-2 rounded-full bg-[#8a9a7b]" />
             </div>
-            <span className="font-hand text-sm text-[#7a7066]">Recruiter &amp; Candidate Desktop Flow</span>
+            <span className="font-hand text-sm text-[#7a7066]">{headerLabel}</span>
           </div>
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f7f8fc]">
             <Image
-              src="/images/ai-recruiting/high-fidelity/01-recruiter-dashboard.png"
-              alt="AI Recruiter Voice Agent desktop dashboard preview"
+              src={primarySrc}
+              alt={`${project.title} desktop preview`}
               fill
-              priority
+              priority={isAiRecruiter}
               sizes="(max-width: 768px) 100vw, 55vw"
               className="object-contain"
             />
           </div>
           <div className="mt-2 flex items-center justify-between pt-1">
             <p className="font-hand text-base text-[#5e564d]">{project.coverNote}</p>
-            <span className="font-hand text-sm text-[#8a5e4b]">1440px UI · 7 screens</span>
+            <span className="font-hand text-sm text-[#8a5e4b]">{badgeLabel}</span>
           </div>
         </div>
 
-        {/* Subtle overlapping secondary voice-room peek on md+ */}
+        {/* Subtle overlapping secondary screen peek on md+ */}
         <div
           aria-hidden="true"
           className="absolute -bottom-5 right-4 hidden w-[44%] border border-[#d7cabc] bg-[#fffaf1] p-1.5 shadow-[0_14px_28px_-14px_rgba(0,0,0,0.4)] transition-transform duration-300 group-hover:translate-y-0.5 md:block"
         >
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f7f8fc]">
             <Image
-              src="/images/ai-recruiting/high-fidelity/06-candidate-voice-interview.png"
+              src={secondarySrc}
               alt=""
               fill
               sizes="260px"
@@ -276,7 +272,7 @@ function EditorialProjectRow({ project, index }: { project: Project; index: numb
 
 export function EditorialWorkSection({
   heading = "Things I've worked on ✳",
-  subheading = "A few projects, ideas and problems I've enjoyed exploring.",
+  subheading = "Three projects, ideas and problems I've enjoyed exploring.",
   eyebrow = 'selected work',
 }: {
   heading?: string;
