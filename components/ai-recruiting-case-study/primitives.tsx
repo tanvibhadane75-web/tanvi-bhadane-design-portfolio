@@ -33,7 +33,7 @@ export function Paragraph({ children }: { children: ReactNode }) {
 
 export function StickyNote({ children }: { children: ReactNode }) {
   return (
-    <p className="w-fit -rotate-2 bg-[#E9D18E] px-4 py-2 font-hand text-lg leading-snug text-[#2b2620] shadow-[0_10px_18px_-14px_rgba(0,0,0,.7)]">
+    <p className="w-fit -rotate-2 bg-[#E9D18E] px-4 py-2 font-hand text-lg leading-snug !text-[#2b2620] shadow-[0_10px_18px_-14px_rgba(0,0,0,.7)]">
       {children}
     </p>
   );

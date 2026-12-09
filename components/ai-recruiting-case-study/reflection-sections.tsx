@@ -1,37 +1,43 @@
-import { BulletList, CaseSection, CaseSubsection, Paragraph } from './primitives';
+import { BulletList, CaseSection, CaseSubsection, Lead, Paragraph } from './primitives';
 
 const individualContributions = [
-  'Product understanding and secondary research into first-round screening workflows.',
-  'Overall system flow connecting recruiter setup, AI voice screening, and feedback review.',
-  'Separate recruiter and candidate user flows designed around each role’s context.',
-  'Hand-drawn sketches and digital low-fidelity wireframes to plan desktop structure.',
-  'UI/UX design, reusable design system, and retrospective 1440px high-fidelity screens in Figma.',
-  'Frontend product development and active collaboration across the four-member team.',
+  'Secondary research and product exploration across first-round recruiter screening and candidate voice workflows.',
+  'System entry flow, separate recruiter and candidate user flows, paper sketches, and low-fidelity digital wireframes.',
+  'Visual design system (typography scale, semantic status tokens, reusable UI components) and all 7 retrospective 1440px Figma screens.',
+  'Frontend UI implementation in Next.js, React, and TypeScript, collaborating with teammates to connect screens cleanly during development.',
 ];
 
 const teamDistinction = [
-  'My focus: product understanding, user flows, UI/UX design (original + retrospective Figma redesign), and frontend implementation.',
-  'Wider team: backend architecture, database integration, and AI/voice-agent pipeline setup.',
+  'My ownership (UI/UX Designer & Researcher | Product Development): Secondary research, user flows, wireframes, design system, Figma UI design, and frontend interface implementation.',
+  'Wider 4-member team ownership: Backend engineering, Supabase / PostgreSQL database architecture, and integrating the VAPI AI voice-agent pipeline.',
+  'Shared product development: Cross-team collaboration on interview state transitions, prompt/feedback structure, and connecting UI flows with backend endpoints.',
 ];
 
 const learnings = [
-  'Start with secondary research and journey mapping before sketching screens.',
-  'Keep dual-sided products cleanly separated — recruiters need scannable pipeline tools while candidates need calm, linear guidance.',
-  'Use low-fidelity wireframes to catch crowded layouts before investing in visual polish.',
-  'Design explicit state feedback (such as mic readiness and AI Speaking vs. Candidate Answering) for voice-driven interfaces.',
+  'Separating dual-sided products at the flow stage prevents structural rework later — removing the recruiter sidebar from candidate views kept live voice sessions focused and uncluttered.',
+  'Low-fidelity sketches and wireframes surfaced crowded setup options (Create Interview) and generic feedback layouts (Interview Details) early before locking anything into high-fidelity UI.',
+  'Voice-driven screens require explicit visual state cues: pairing written prompt cards with AI Speaking / Candidate Answering toggles reduces ambiguity during audio turns.',
+  'Defining semantic status colors, contrast tokens, and consistent component patterns upfront keeps data-dense tables and calm candidate screens part of one cohesive product.',
 ];
 
 export function RoleSection() {
   return (
     <CaseSection id="my-contribution" number="08" title="My Contribution">
-      <Paragraph>
-        AI Recruiter Voice Agent was completed by a four-member academic team during Fourth Year, Semester 1. While backend and AI voice systems were built by teammates, my work covered the user experience, design process, and frontend interface:
-      </Paragraph>
-      <BulletList items={individualContributions} />
+      <Lead>
+        My role on this four-member academic project was UI/UX Designer &amp; Researcher | Product Development — owning the user experience, research, design system, and frontend UI while teammates built the backend and AI voice infrastructure.
+      </Lead>
 
-      <CaseSubsection title="Separating team &amp; portfolio scope">
+      <CaseSubsection title="What I personally handled">
+        <BulletList items={individualContributions} />
+      </CaseSubsection>
+
+      <CaseSubsection title="Individual vs. collaborative team scope">
         <BulletList items={teamDistinction} />
       </CaseSubsection>
+
+      <Paragraph>
+        Stepping back from both the college build and the retrospective Figma redesign surfaced four practical lessons I would carry directly into future user testing.
+      </Paragraph>
     </CaseSection>
   );
 }
@@ -42,13 +48,10 @@ export function LearningSection() {
       <CaseSubsection title="What I learned">
         <BulletList items={learnings} />
       </CaseSubsection>
-      <CaseSubsection title="What I would improve &amp; explore next">
+      <CaseSubsection title="What I would validate &amp; improve next">
         <Paragraph>
-          Because discovery relied on secondary research and design exploration, the next step would be conducting moderated interviews and usability sessions with real recruiters and candidates — testing how the voice turn-taking cues and AI feedback summaries perform in real screening scenarios, then iterating on their feedback.
+          Because project discovery relied on secondary research and workflow exploration rather than moderated testing, the highest-value next step would be running usability sessions with real recruiters and candidates — testing whether the pre-call microphone check, live turn-taking dock, and structured feedback summaries support real interviews without confusion or hesitation, and iterating directly on their feedback.
         </Paragraph>
-        <p className="max-w-3xl text-sm italic leading-relaxed !text-[#e6c7a8]">
-          Note: No formal user interviews, usability testing, or measured metrics are claimed in this case study.
-        </p>
       </CaseSubsection>
       <p className="font-serif-display text-2xl text-[#f5efe5]">Designing with purpose, one screen at a time.</p>
     </CaseSection>

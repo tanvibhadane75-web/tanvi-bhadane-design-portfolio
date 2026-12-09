@@ -9,15 +9,15 @@ const projectDetails = [
   { label: 'Project Type', value: 'Academic Team Project' },
   { label: 'Team', value: '4 Members' },
   { label: 'Timeline', value: 'Fourth Year — Semester 1' },
-  { label: 'My Role', value: 'UI/UX Design, Secondary Research & Frontend Dev' },
+  { label: 'My Role', value: 'UI/UX Designer & Researcher | Product Development' },
   { label: 'Tools', value: 'Figma, Next.js, React, TypeScript, Supabase, PostgreSQL, VAPI AI' },
-  { label: 'UI Format', value: '1440px Desktop Designs (Retrospective Figma Redesign)' },
+  { label: 'Deliverables', value: 'Flows, Wireframes, Design System, 1440px UI Redesign & Frontend' },
 ];
 
 const sectionLinks = [
   { href: '#overview', num: '01', label: 'Overview' },
-  { href: '#the-problem', num: '02', label: 'The Problem' },
-  { href: '#understanding-the-users', num: '03', label: 'Users' },
+  { href: '#the-problem', num: '02', label: 'Problem & Context' },
+  { href: '#understanding-the-users', num: '03', label: 'Research' },
   { href: '#mapping-the-experience', num: '04', label: 'Flows' },
   { href: '#wireframing', num: '05', label: 'Wireframing' },
   { href: '#design-system', num: '06', label: 'Design System' },
@@ -84,7 +84,7 @@ export function CaseStudyHeader() {
           </span>
         </button>
         <figcaption className="font-hand text-xl text-[#e6c7a8]">
-          Recruiter Dashboard (1440px desktop) — from the retrospective Figma redesign, not a screenshot of the original college build.
+          Recruiter Dashboard (1440px desktop) — retrospective Figma UI/UX redesign.
         </figcaption>
       </figure>
 
@@ -106,7 +106,7 @@ export function CaseStudyHeader() {
 
       <CaseSection id="overview" number="01" title="Project Overview">
         <Lead>
-          AI Recruiter Voice Agent began as a four-member academic team project in Fourth Year, Semester 1, and was later revisited as a retrospective 1440px UI/UX redesign in Figma.
+          AI Recruiter Voice Agent began as a four-member academic team project in Fourth Year, Semester 1 — pairing a recruiter web workspace with a voice-guided screening room for job candidates.
         </Lead>
         <dl className="grid gap-x-8 gap-y-5 border-y border-white/15 py-7 sm:grid-cols-2 lg:grid-cols-3">
           {projectDetails.map((item) => (
@@ -117,13 +117,13 @@ export function CaseStudyHeader() {
           ))}
         </dl>
         <div className="case-note max-w-3xl bg-[#fffaf1] p-5 text-sm leading-relaxed text-[#4a4239] md:p-6">
-          <p className="font-hand text-xl !text-[#8a5e4b]">original academic project vs. portfolio redesign</p>
+          <p className="font-hand text-xl !text-[#8a5e4b]">academic build &amp; retrospective portfolio redesign</p>
           <p className="mt-2">
-            During college, our four-member team built the working application using Next.js, Supabase, PostgreSQL, and VAPI AI, where I worked on product research, flows, sketches, wireframes, UI design, and frontend development. The seven high-fidelity 1440px screens in Section 07 are a <strong>retrospective UI/UX redesign in Figma</strong> for this portfolio — not screenshots of the original college implementation.
+            During college, our four-member team built the working application with Next.js, Supabase, PostgreSQL, and VAPI AI, where I handled secondary research, user flows, wireframes, UI design, and frontend implementation. For this portfolio, I revisited the interface through a <strong>retrospective 1440px UI/UX redesign in Figma</strong> (Sections 06–07) to refine hierarchy, visual consistency, and voice-state clarity. Discovery relied on secondary research and product exploration rather than formal user interviews, usability testing, or measured outcomes.
           </p>
         </div>
         <Paragraph>
-          Discovery relied on <strong>secondary research</strong> and product exploration rather than formal user interviews, usability testing, or measured outcomes.
+          To understand why the product needed two very different workspaces, we started by examining where initial candidate screening breaks down for both recruiters and applicants.
         </Paragraph>
       </CaseSection>
     </header>
