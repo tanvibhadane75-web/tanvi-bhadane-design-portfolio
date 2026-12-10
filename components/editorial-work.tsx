@@ -21,6 +21,13 @@ type EditorialCopy = {
   visualBackingClass: string;
 };
 
+const figmaDesignLinks: Record<string, string> = {
+  'ai-recruiting-agent':
+    'https://www.figma.com/design/f3pi50eQqTZOh8tTbgMli8/AI-Recruiter-Voice-Agent-%E2%80%93-UI-UX-design?node-id=0-1&t=NsMUFLEnm7clTyXk-1',
+  'biomedical-waste-management':
+    'https://www.figma.com/design/pQcHPQ8Dj1rwQ7u72P71ih/Workspace?node-id=1-1833&t=hJfdfHu3UiIChulR-1',
+};
+
 const editorialMeta: Record<string, EditorialCopy> = {
   'ai-recruiting-agent': {
     metaRight: 'Academic Team Project · Fourth Year',
@@ -185,6 +192,7 @@ function ProjectVisual({ project, index, backingClass }: { project: Project; ind
 
 function EditorialProjectRow({ project, index }: { project: Project; index: number }) {
   const [expanded, setExpanded] = useState(false);
+  const figmaUrl = figmaDesignLinks[project.slug];
   const meta = editorialMeta[project.slug] ?? {
     metaRight: project.timeline ?? 'Project',
     intro: project.description,
@@ -258,6 +266,18 @@ function EditorialProjectRow({ project, index }: { project: Project; index: numb
             >
               {expanded ? '- Hide details' : '+ Quick details'}
             </button>
+
+            {figmaUrl ? (
+              <a
+                href={figmaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="theme-panel theme-divider inline-flex min-h-11 items-center gap-1.5 border px-4 py-2.5 text-sm font-medium transition-colors hover:border-[#8a5e4b]"
+              >
+                View Figma Design <span aria-hidden="true">↗</span>
+                <span className="sr-only"> for {project.title} (opens in a new tab)</span>
+              </a>
+            ) : null}
 
             {project.link ? (
               <a

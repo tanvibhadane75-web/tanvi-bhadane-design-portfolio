@@ -47,6 +47,17 @@ export function ReflectionSection() {
           If I continued developing this project, I would want to test the flows with people who handle biomedical waste collection and refine the screens based on what they find difficult.
         </Paragraph>
       </div>
+      <div className="pt-2">
+        <a
+          href="https://www.figma.com/design/pQcHPQ8Dj1rwQ7u72P71ih/Workspace?node-id=1-1833&t=hJfdfHu3UiIChulR-1"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center gap-2 bg-[#E9D18E] px-5 py-2.5 text-sm font-medium tracking-wide !text-[#2b2620] transition-colors hover:bg-[#D9B7A5]"
+        >
+          View Figma Design <span aria-hidden="true">↗</span>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </div>
     </CaseSection>
   );
 }

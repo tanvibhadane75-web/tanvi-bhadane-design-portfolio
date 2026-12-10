@@ -60,6 +60,17 @@ export function HeroAndOverviewSection() {
             I used this project to explore how each user role could access the information and actions relevant to their work.
           </p>
         </div>
+        <div className="mt-2 flex flex-wrap items-center gap-4">
+          <a
+            href="https://www.figma.com/design/pQcHPQ8Dj1rwQ7u72P71ih/Workspace?node-id=1-1833&t=hJfdfHu3UiIChulR-1"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 bg-[#E9D18E] px-5 py-2.5 text-sm font-medium tracking-wide !text-[#2b2620] transition-colors hover:bg-[#D9B7A5]"
+          >
+            View Figma Design <span aria-hidden="true">↗</span>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
       </div>
 
       <ZoomableFigure

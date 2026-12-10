@@ -54,6 +54,17 @@ export function LearningSection() {
         </Paragraph>
       </CaseSubsection>
       <p className="font-serif-display text-2xl text-[#f5efe5]">Designing this taught me how much clarity depends on small layout choices.</p>
+      <div className="pt-2">
+        <a
+          href="https://www.figma.com/design/f3pi50eQqTZOh8tTbgMli8/AI-Recruiter-Voice-Agent-%E2%80%93-UI-UX-design?node-id=0-1&t=NsMUFLEnm7clTyXk-1"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center gap-2 bg-[#E9D18E] px-5 py-2.5 text-sm font-medium tracking-wide !text-[#2b2620] transition-colors hover:bg-[#D9B7A5]"
+        >
+          View Figma Design <span aria-hidden="true">↗</span>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </div>
     </CaseSection>
   );
 }
