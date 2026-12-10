@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Nav } from '@/components/nav';
 import { EditorialWorkSection } from '@/components/editorial-work';
+import { BeyondInterfacesSection } from '@/components/beyond-interfaces';
 import { ConnectFooter } from '@/components/connect-footer';
 import { BackToTop } from '@/components/sections';
 import { RevealInit } from '@/hooks/use-reveal';
@@ -23,6 +24,7 @@ export default function WorkPage() {
           subheading="A closer look at the three projects I've explored across UI/UX design, product thinking, research, and frontend development."
           headingTag="h1"
         />
+        <BeyondInterfacesSection />
       </main>
       <ConnectFooter />
       <BackToTop />
