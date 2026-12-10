@@ -50,7 +50,7 @@ export function DesignSystemSection() {
   }
 
   return (
-    <CaseSection id="design-system" number="08" title="A visual language for operational work">
+    <CaseSection id="design-system" number="09" title="A visual language for operational work">
       <Paragraph>
         I wanted the interface to feel calm and organised, while making important statuses easy to recognise.
       </Paragraph>

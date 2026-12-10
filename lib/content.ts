@@ -1,11 +1,13 @@
 export const profile = {
   name: 'Tanvi Bhadane',
   firstName: 'Tanvi',
-  role: 'Engineering graduate focused on UI/UX design, data, and technology',
+  role: 'Engineering graduate transitioning toward UX/UI, Product, and Interaction Design',
+  targetRole: 'Junior UX/UI Designer | Product Design | Interaction Design',
   email: 'tanvibhadane75@gmail.com',
   phone: '+91 9356933719',
   linkedin: 'https://www.linkedin.com/in/tanvi-bhadane-b22907293/',
   github: 'https://github.com/tanvibhadane75-web',
+  portfolio: 'https://v0-tanvi-bhadane.vercel.app/',
   location: 'Pune, India',
 };
 
@@ -59,44 +61,44 @@ export const beyond = {
 export const currently = [
   {
     index: '01',
-    title: 'Learning data analytics',
-    text: 'Exploring Python, SQL, data cleaning and visualisation.',
-    note: 'slowly but surely',
-  },
-  {
-    index: '02',
-    title: 'Exploring UI/UX',
-    text: 'Learning about design, visual hierarchy, layouts and user experiences.',
+    title: 'Practicing UX/UI & Product Design',
+    text: 'Refining user flows, wireframes, component systems and product case studies in Figma and Google Stitch.',
     note: 'every screen is a small argument',
   },
   {
+    index: '02',
+    title: 'Applying data & frontend thinking',
+    text: 'Using my background in Python, SQL, data cleaning and Next.js to understand constraints and design practical interfaces.',
+    note: 'bridging design and build',
+  },
+  {
     index: '03',
-    title: 'Looking for opportunities',
-    text: 'Interested in starting my professional journey in technology, data and design-related roles.',
-    note: 'open to ideas',
+    title: 'Open to junior design opportunities',
+    text: 'Looking for Junior UX/UI Designer, UI Designer, Associate Product Designer, Interaction Designer or UX Research Intern roles.',
+    note: 'ready to learn and contribute',
   },
 ];
 
 export const skills = [
   {
     group: 'Design',
-    note: 'where things feel right',
-    items: ['Figma', 'Canva', 'UI Design', 'Typography', 'Layout', 'Visual Design'],
+    note: 'where structure becomes visual',
+    items: ['Figma', 'Canva', 'Wireframing', 'UI Design', 'User Flows', 'Visual Design', 'Typography', 'Layout'],
   },
   {
-    group: 'Development',
-    note: 'where things get built',
-    items: ['Python', 'SQL', 'HTML', 'CSS', 'PHP', 'FastAPI', 'Next.js'],
+    group: 'Product & UX',
+    note: 'how screens connect for people',
+    items: ['Interaction Design', 'Information Architecture', 'Secondary Research', 'Prototyping', 'Design Systems'],
   },
   {
-    group: 'Data & Analytics',
-    note: 'where things make sense',
-    items: ['Pandas', 'NumPy', 'Matplotlib', 'Data Cleaning', 'Data Analysis', 'PostgreSQL', 'MySQL'],
+    group: 'Technology',
+    note: 'understanding how things get built',
+    items: ['HTML', 'CSS', 'TypeScript', 'Next.js', 'Python', 'SQL'],
   },
   {
-    group: 'Tools',
-    note: 'the quiet helpers',
-    items: ['Git', 'GitHub', 'VS Code', 'Excel', 'PowerPoint'],
+    group: 'Data',
+    note: 'working with structured information',
+    items: ['Excel', 'Data Cleaning', 'Data Analysis', 'Pandas', 'NumPy'],
   },
 ];
 
@@ -236,36 +238,36 @@ export const projects: Project[] = [
   {
     slug: 'biomedical-waste-management',
     number: '03',
-    category: 'Full Stack Web & Database',
+    category: 'UX/UI Design Case Study',
     title: 'Smart Biomedical Waste Management System',
     description:
-      'A web portal using QR codes and PostgreSQL to track biomedical waste handoffs reliably across hospitals, staff, and collection drivers.',
+      'A UX/UI design case study for BioTrack, exploring QR-based biomedical waste tracking across hospital staff, collection drivers (proposed mobile concept) and administrators.',
     contribution:
-      'Built role-based dashboards for administrators, hospital staff, and collection drivers.',
+      'Retrospective UX/UI redesign in Google Stitch (flows, wireframes, high-fidelity screens and design system); original academic role to be confirmed.',
     futureScope:
-      'Possible next steps include real-time alerts, compliance reports, analytics and support for more hospitals.',
-    tags: ['Python', 'REST APIs', 'PostgreSQL', 'QR Code Integration', 'Vercel'],
+      'Testing the role flows and proposed driver QR scanning concept with people involved in biomedical waste collection.',
+    tags: ['Google Stitch', 'UX/UI Design', 'User Flows', 'Wireframing', 'Design System'],
     size: 'medium',
     coverNote: 'making every handoff count',
     coverImage: '/project-covers/biomedical-waste.png',
     caseStudy: {
-      projectType: 'Web Application & Database Project',
-      role: 'Dashboard & Web Application Development',
-      problem: 'Hospitals need a reliable, traceable way to record biomedical waste handoffs instead of relying on manual tracking.',
-      users: 'Three distinct operational roles: administrators overseeing records, hospital staff logging waste, and drivers handling transport.',
-      solution: 'A web-based portal combining QR code checkpoints with PostgreSQL storage and separate role-based dashboards.',
-      workflow: ['Log waste batch with QR code', 'Driver scans handoff', 'Store record in PostgreSQL', 'Admin reviews trail'],
-      features: ['QR-code-supported waste tracking', 'Role-based dashboards for administrators, hospital staff and drivers', 'PostgreSQL data storage'],
+      projectType: 'Academic Project & Retrospective UX/UI Redesign',
+      role: 'UX/UI Design (Retrospective Stitch Redesign) · Academic Role To Be Confirmed',
+      problem: 'Biomedical waste passes through different stages of handling and collection. When tracking is manual or hard to access, it becomes harder to follow container status and spot delayed pickups.',
+      users: 'Three distinct operational roles: hospital staff registering containers, collection drivers (proposed mobile scanning concept) and administrators reviewing records.',
+      solution: 'A role-based system design connecting QR container registration, proposed mobile QR scanning and administrative monitoring.',
+      workflow: ['Hospital staff registers container and assigns QR code', 'Driver scans QR code (proposed mobile concept)', 'System logs collection status automatically', 'Admin reviews records and reports'],
+      features: ['Role-based interfaces for hospital staff and administrators', 'QR code assignment beside container registration', 'Proposed mobile QR scanning concept for drivers'],
       designDecisions: [
-        'Separated views by role (admin, hospital staff, driver) so each user sees only the actions and records relevant to their handoff stage.',
-        'Used QR code scanning to tie physical waste containers directly to persistent PostgreSQL records.',
+        'Separated navigation by role so each user sees only the tasks and screens relevant to their work.',
+        'Placed QR code assignment beside the registration form so identification stays visible while entering details.',
       ],
       contributions: [
-        'Built role-based dashboards for administrators, hospital staff, and drivers',
-        'Connected waste-tracking workflows with backend APIs and PostgreSQL records',
+        'Created retrospective system flows, user flows, low-fidelity wireframes, high-fidelity screens and design system in Google Stitch',
+        'Original academic project responsibilities to be confirmed',
       ],
-      technologies: ['Python', 'REST APIs', 'PostgreSQL', 'QR code integration', 'Vercel'],
-      learnings: 'Designing around physical handoffs requires tailoring each dashboard to the exact environment and responsibilities of each role.',
+      technologies: ['Google Stitch (retrospective UI concepts and flowcharts)'],
+      learnings: 'Mapping each role separately made it clearer how much information each person needs on screen, especially keeping the driver scanning concept focused on a single action.',
     },
   },
 ];
@@ -350,25 +352,25 @@ export const resume = {
   education: [
     {
       title: 'B.Tech in Electronics & Telecommunication Engineering',
-      place: 'Vishwakarma Institute of Information Technology, Pune',
-      detail: 'CGPA 8.03',
+      place: 'Vishwakarma Institute of Information Technology, Pune · May 2026',
+      detail: 'CGPA: 8.03',
     },
     {
       title: 'Diploma in Information Technology',
-      place: 'Government Polytechnic, Nashik',
-      detail: '',
+      place: 'Government Polytechnic, Nashik · Jun 2023',
+      detail: 'Percentage: 87%',
     },
   ],
   experience: [
     {
       title: 'Data Analyst Intern',
-      place: 'VidyaOps Labs Private Limited',
-      detail: 'Cleaned and analysed business data and built dashboards.',
+      place: 'VidyaOps Labs Private Limited · Jul 2026 - Sep 2026',
+      detail: 'Collected, cleaned and validated business datasets, analysed trends, and prepared analytical reports and dashboards for stakeholders.',
     },
     {
       title: 'Full Stack Web Developer Intern',
-      place: 'Creator Research Pvt. Ltd.',
-      detail: 'Built and shipped working web features.',
+      place: 'Creator Research Pvt. Ltd. · Jan 2026 - Jun 2026',
+      detail: 'Built client-facing web interfaces with Next.js, TypeScript, Tailwind CSS and APIs, testing and deploying live features with Git/GitHub and Vercel.',
     },
   ],
 };

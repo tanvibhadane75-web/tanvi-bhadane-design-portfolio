@@ -24,7 +24,7 @@ export default function AboutPage() {
       <RevealInit />
       <Nav />
       <main className="pt-12">
-        <About />
+        <About headingTag="h1" />
         <ExperienceAndEducation />
         <Skills />
         <CertificationsAndLearning />

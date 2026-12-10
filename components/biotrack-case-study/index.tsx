@@ -6,6 +6,7 @@ import { CaseStudyLightboxProvider } from '@/components/ai-recruiting-case-study
 import { projects } from '@/lib/content';
 import {
   HeroAndOverviewSection,
+  OriginalContextSection,
   OverallSystemFlowSection,
   ProblemSection,
   ProposedApproachSection,
@@ -32,6 +33,7 @@ export function BiotrackCaseStudy() {
           </div>
 
           <HeroAndOverviewSection />
+          <OriginalContextSection />
           <ProblemSection />
           <ProposedApproachSection />
           <OverallSystemFlowSection />

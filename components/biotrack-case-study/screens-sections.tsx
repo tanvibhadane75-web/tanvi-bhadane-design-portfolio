@@ -41,7 +41,7 @@ const adminScreens = screenPairs.filter((pair) => pair.role === 'admin');
 
 export function LowFidelityWireframesSection() {
   return (
-    <CaseSection id="wireframes" number="06" title="Working out the structure first">
+    <CaseSection id="wireframes" number="07" title="Working out the structure first">
       <Paragraph>
         I started by organising the information and actions on each screen. The wireframes helped define where the navigation, forms, tables and key actions should sit before applying the visual design.
       </Paragraph>
@@ -138,7 +138,7 @@ export function HighFidelityUiSection() {
     roleFilter === 'all' ? screenPairs : screenPairs.filter((pair) => pair.role === roleFilter);
 
   return (
-    <CaseSection id="high-fidelity-ui" number="07" title="Bringing the screens together">
+    <CaseSection id="high-fidelity-ui" number="08" title="Bringing the screens together">
       <Paragraph>
         Once the screen structure was defined, I explored a consistent visual language for BioTrack. The final concepts use a clinical teal palette, light surfaces and clear status indicators to keep operational information easy to scan.
       </Paragraph>
@@ -201,6 +201,31 @@ export function HighFidelityUiSection() {
                 <h3 className="font-serif-display text-2xl text-[#f5efe5] md:text-3xl">{pair.title}</h3>
                 <p className="text-sm leading-relaxed text-[#d5cec5]">{pair.comparisonCaption}</p>
               </div>
+
+              <dl className="case-note grid gap-3 border border-[#e2d9ce] bg-[#fffaf1] p-4 text-xs leading-relaxed text-[#4a4239] sm:grid-cols-2 lg:grid-cols-3 md:gap-4">
+                <div>
+                  <dt className="font-hand text-base !text-[#8a5e4b]">User</dt>
+                  <dd className="mt-1">{pair.roleLabel}</dd>
+                </div>
+                <div>
+                  <dt className="font-hand text-base !text-[#8a5e4b]">Purpose</dt>
+                  <dd className="mt-1">{pair.purpose}</dd>
+                </div>
+                <div>
+                  <dt className="font-hand text-base !text-[#8a5e4b]">Key action</dt>
+                  <dd className="mt-1 font-medium text-[#181C1C]">{pair.keyAction}</dd>
+                </div>
+                <div className="sm:col-span-2 lg:col-span-1">
+                  <dt className="font-hand text-base !text-[#8a5e4b]">Main information</dt>
+                  <dd className="mt-1">{pair.mainInformation}</dd>
+                </div>
+                <div className="sm:col-span-2">
+                  <dt className="font-hand text-base !text-[#8a5e4b]">Layout &amp; design reasoning</dt>
+                  <dd className="mt-1">
+                    <span className="font-medium text-[#181C1C]">{pair.layoutStructure}</span> {pair.designReasoning}
+                  </dd>
+                </div>
+              </dl>
 
               <div className="grid min-w-0 gap-6 md:grid-cols-2">
                 <ZoomableFigure

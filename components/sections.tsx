@@ -112,7 +112,8 @@ function HeroStationery() {
   );
 }
 
-export function About() {
+export function About({ headingTag = 'h2' }: { headingTag?: 'h1' | 'h2' } = {}) {
+  const HeadingTag = headingTag;
   const littleMoreCards = [
     { icon: Lightbulb, title: 'Always curious', text: 'I love asking questions, exploring ideas and figuring out why things work the way they do.', tone: 'note-yellow' },
     { icon: Palette, title: 'A creative corner', text: 'From making posters in college to playing around with Figma and Canva, I enjoy turning ideas into simple visuals.', tone: 'note-blue' },
@@ -126,9 +127,9 @@ export function About() {
       <div className="mx-auto max-w-6xl">
         <header className="reveal is-visible relative">
           <SectionLabel>chapter two: pages from my journal</SectionLabel>
-          <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">A little more about me...</h2>
+          <HeadingTag className="mt-3 font-serif-display text-4xl md:text-5xl">A little more about me...</HeadingTag>
           <p className="mt-4 max-w-2xl leading-relaxed">
-            The person behind the notes, the sketches and the things I make.
+            How an IT diploma, an engineering degree, and a love for visual storytelling led me toward UX/UI and product design.
           </p>
           <span className="flower-sticker absolute right-8 top-2 hidden rotate-12 md:block" aria-hidden="true" />
         </header>
@@ -147,23 +148,23 @@ export function About() {
 
               <div className="mt-6 space-y-5">
                 <div>
-                  <h4 className="font-serif-display text-lg text-[#34312f]">From engineering to curiosity</h4>
+                  <h4 className="font-serif-display text-lg text-[#34312f]">From IT diploma &amp; engineering to product thinking</h4>
                   <p className="mt-1.5 text-sm leading-relaxed md:text-base">
-                    It started with building things. My engineering and IT studies gave me hands-on experience with code, while working on real features taught me that the hardest part is rarely the code. It is understanding what people are trying to do and why something feels confusing.
+                    My path started with a Diploma in Information Technology and continued through my B.Tech in Electronics &amp; Telecommunication Engineering. Building academic and internship projects gave me hands-on familiarity with web interfaces and databases, while showing me that the hardest part of any product is making it clear and approachable for the person using it.
                   </p>
                 </div>
 
                 <div>
-                  <h4 className="font-serif-display text-lg text-[#34312f]">Discovering visual design</h4>
+                  <h4 className="font-serif-display text-lg text-[#34312f]">Finding my footing in visual &amp; interface design</h4>
                   <p className="mt-1.5 text-sm leading-relaxed md:text-base">
-                    During college clubs and leading poster and visual work as Design Head at I2IC, I became curious about <em className="font-medium text-[#8a5e4b]">colours, layouts and visual storytelling</em>: how thoughtful design catches attention and communicates an idea clearly.
+                    Leading event posters and visual communication as Design Lead at I2IC (Institute to Industry Connect) sparked my interest in <em className="font-medium text-[#8a5e4b]">hierarchy, typography and layout</em>. From there, completing the Google Foundations of UX Design course and revisiting my college projects through user flows, wireframes and design systems helped turn that curiosity into structured UX/UI work.
                   </p>
                 </div>
 
                 <div>
-                  <h4 className="font-serif-display text-lg text-[#34312f]">Data, people &amp; what&apos;s next</h4>
+                  <h4 className="font-serif-display text-lg text-[#34312f]">Data, frontend craft &amp; where I&apos;m headed</h4>
                   <p className="mt-1.5 text-sm leading-relaxed md:text-base">
-                    Analysing data and volunteering with NSS reinforced the same lesson: tools only work when they serve real people clearly. Now I&apos;m focused on <strong className="font-semibold text-[#34312f]">UI/UX design, product design, and UX research</strong>, combining <em className="font-medium text-[#8a5e4b]">curiosity about people</em> with my background in data and practical product building.
+                    Working as a Data Analyst Intern and Full Stack Web Developer Intern taught me how structured information and implementation constraints shape an interface. Today I&apos;m looking for junior opportunities in <strong className="font-semibold text-[#34312f]">UX/UI Design, Product Design, and Interaction Design</strong>, bringing practical technical awareness alongside a beginner&apos;s curiosity for people.
                   </p>
                 </div>
               </div>
@@ -301,6 +302,12 @@ export function DreamWishJar() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const trimmedDestination = form.destination.trim();
+    if (trimmedDestination.length < 2) {
+      setStatus('Please enter a dream destination (at least 2 characters).');
+      setStatusKind('error');
+      return;
+    }
     setIsSubmitting(true);
     setStatus('');
     setStatusKind('');
@@ -309,7 +316,13 @@ export function DreamWishJar() {
       const response = await fetch('/api/wishes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, startedAt }),
+        body: JSON.stringify({
+          name: form.name.trim(),
+          destination: trimmedDestination,
+          message: form.message.trim(),
+          website: form.website,
+          startedAt,
+        }),
       });
       const payload = (await response.json().catch(() => ({}))) as { wish?: Wish; error?: string };
 
@@ -889,14 +902,14 @@ function ResumeCard({ showLearningLinks = false }: { showLearningLinks?: boolean
       <div className="relative border-b border-[var(--line)] px-7 py-10 md:px-12">
         <span className="tape -top-3 left-14 -rotate-3" aria-hidden="true" />
         <span className="paper-clip -right-3 top-5" aria-hidden="true" />
-        <span className="resume-stamp">CV / 2026</span>
+        <span className="resume-stamp">UX/UI CV · 2026</span>
         <div className="text-center">
-          <p className="font-hand text-lg text-[#8a8580]">the formal version of me</p>
+          <p className="font-hand text-lg text-[#665e56]">Junior UX/UI Designer · Product Design · Interaction Design</p>
           <h3 className="mt-2 font-serif-display text-4xl text-neutral-900 md:text-5xl">{profile.name}</h3>
-          <p className="mt-3 text-sm text-neutral-600">
+          <p className="mt-3 text-sm text-neutral-700">
             {profile.email} · {profile.phone} · {profile.location}
           </p>
-          <p className="mt-1 text-xs text-neutral-500">
+          <p className="mt-1 text-xs text-neutral-600">
             {profile.github.replace('https://', '')} · {profile.linkedin.replace('https://www.', '')}
           </p>
         </div>
@@ -904,9 +917,11 @@ function ResumeCard({ showLearningLinks = false }: { showLearningLinks?: boolean
 
       <div className="grid md:grid-cols-[170px_1fr]">
         <aside className="resume-index border-b border-[var(--line)] bg-[#fbf8f2] p-6 md:border-b-0 md:border-r md:p-7">
-          <p className="font-hand text-lg text-[#8a8580]">contents</p>
+          <p className="font-hand text-lg text-[#665e56]">contents</p>
           <nav className="mt-4 space-y-3 text-sm" aria-label="Resume sections">
-            <a href="#resume-experience" className="resume-index-link resume-index-orange">Internship</a>
+            <a href="#resume-summary" className="resume-index-link resume-index-yellow">Summary</a>
+            <a href="#resume-projects" className="resume-index-link resume-index-blue">Design Work</a>
+            <a href="#resume-experience" className="resume-index-link resume-index-orange">Internships</a>
             <a href="#resume-education" className="resume-index-link resume-index-terracotta">Education</a>
             <a href="#achievements" className="resume-index-link resume-index-yellow">Achievements</a>
             <a href="#activities" className="resume-index-link resume-index-blue">Activities</a>
@@ -917,12 +932,46 @@ function ResumeCard({ showLearningLinks = false }: { showLearningLinks?: boolean
               </>
             ) : null}
           </nav>
-          <p className="mt-10 rotate-[-4deg] font-hand text-base text-[#b6a88f]">printed with a little hope</p>
+          <p className="mt-10 rotate-[-4deg] font-hand text-base text-[#766c62]">printed with a little hope</p>
         </aside>
 
         <div className="resume-body px-7 py-8 md:px-12 md:py-10">
-          <p className="mb-2 font-hand text-lg text-[#8a8580]">a quick index of the work, learning and people who shaped me</p>
-          <ResumeBlock id="resume-experience" title="Internship" items={resume.experience} accent="orange" />
+          <p className="mb-2 font-hand text-lg text-[#665e56]">a quick index of my design work, internships and education</p>
+
+          <section id="resume-summary" className="resume-section resume-section-yellow reveal border-b border-[var(--line)] pb-8 pt-6">
+            <h4 className="flex items-center gap-3 font-hand text-xl uppercase tracking-widest text-[#665e56]">
+              <span aria-hidden="true" className="resume-section-mark" />
+              Summary &amp; Core Focus
+            </h4>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-700">
+              Engineering graduate (B.Tech ENTC, Diploma in IT) transitioning into UX/UI and Product Design. Experienced in mapping user flows, wireframing, building design systems and designing multi-role web interfaces in Figma and Google Stitch, supported by internship experience in frontend web development (Next.js, TypeScript, Tailwind CSS) and data analysis (Python, SQL, Excel).
+            </p>
+          </section>
+
+          <ResumeBlock
+            id="resume-projects"
+            title="Selected UX/UI Projects"
+            accent="blue"
+            items={[
+              {
+                title: 'AI Recruiter Voice Agent · Academic Team Project (4 Members)',
+                place: 'UI/UX Designer & Researcher | Product Development',
+                detail: 'Created secondary research synthesis, system and user flows, paper sketches, wireframes, design system, 7 retrospective 1440px Figma screens and frontend UI.',
+              },
+              {
+                title: 'NextGen School (LMS) · Multi-Role Web Platform',
+                place: 'UI Designer & Frontend Developer | User Flow Design',
+                detail: 'Designed role-separated user flows and visual hierarchy for Student, Teacher, Institution and Admin portals, and built interactive Next.js frontend screens.',
+              },
+              {
+                title: 'Smart Biomedical Waste Management System (BioTrack)',
+                place: 'UX/UI Design Case Study · Academic Project & Retrospective Stitch Redesign',
+                detail: 'Created retrospective system/user flows, 8 low-fidelity wireframes, 8 high-fidelity screens (including a proposed mobile driver QR scanner) and a clinical design system in Google Stitch.',
+              },
+            ]}
+          />
+
+          <ResumeBlock id="resume-experience" title="Internships" items={resume.experience} accent="orange" />
           <ResumeBlock id="resume-education" title="Education" items={resume.education} accent="terracotta" last />
         </div>
       </div>
@@ -958,21 +1007,21 @@ export function ExperienceAndEducation() {
             </div>
             <div className="flex flex-wrap gap-3">
               <a
-                href="/Tanvi_Bhadane_CV_(2).pdf"
+                href="/Tanvi_Bhadane_UX_UI_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-[var(--line)] bg-white px-4 py-3 text-sm tracking-wide !text-neutral-800 transition-colors hover:border-[#c8684e] hover:bg-[#fff9f4]"
+                className="inline-flex min-h-11 items-center gap-2 border border-[var(--line)] bg-white px-4 py-3 text-sm tracking-wide !text-neutral-800 transition-colors hover:border-[#c8684e] hover:bg-[#fff9f4]"
               >
-                View printed PDF
+                View UX/UI PDF
                 <span aria-hidden="true">↗</span>
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
               <a
-                href="/Tanvi_Bhadane_CV_(2).pdf"
-                download="Tanvi-Bhadane-CV.pdf"
-                className="group inline-flex items-center gap-3 border border-[#34312f]/20 bg-[#E9D18E] px-5 py-3 text-sm font-medium tracking-wide !text-[#2b2620] transition-colors duration-300 hover:bg-[#D9B7A5]"
+                href="/Tanvi_Bhadane_UX_UI_Resume.pdf"
+                download="Tanvi-Bhadane-UX-UI-Resume.pdf"
+                className="group inline-flex min-h-11 items-center gap-3 border border-[#34312f]/20 bg-[#E9D18E] px-5 py-3 text-sm font-medium tracking-wide !text-[#2b2620] transition-colors duration-300 hover:bg-[#D9B7A5]"
               >
-                Download PDF
+                Download UX/UI Resume
                 <svg width="15" height="15" viewBox="0 0 15 15" className="transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true">
                   <path d="M7.5 1 V10 M3 6.5 L7.5 11 L12 6.5 M2 13.5 H13" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>

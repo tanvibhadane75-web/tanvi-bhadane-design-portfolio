@@ -1,5 +1,4 @@
 import { CaseSection, CaseSubsection, Paragraph, BulletList } from '@/components/ai-recruiting-case-study/primitives';
-import { ImagePlaceholder } from '@/components/ai-recruiting-case-study/image-placeholder';
 
 const screenPlanningNotes = [
   {
@@ -97,19 +96,12 @@ export function LmsDesignAndBuildSections() {
           ))}
         </div>
 
-        <CaseSubsection title="Wireframe &amp; IA artifact slots">
-          <Paragraph>
-            Early wireframe scans and Figma low-fidelity boards can be added directly below once exported; clean placeholders are preserved rather than substituting recreated mockups.
-          </Paragraph>
-          <div className="grid gap-6 md:grid-cols-2">
-            <ImagePlaceholder
-              label="Early user-flow sketch or low-fidelity Figma wireframe: Onboarding &amp; Student Workspace"
-              aspectClassName="aspect-[16/10]"
-            />
-            <ImagePlaceholder
-              label="Low-fidelity screen plan: Teacher Course Authoring &amp; Approval Queues"
-              aspectClassName="aspect-[16/10]"
-            />
+        <CaseSubsection title="Wireframe &amp; layout planning status">
+          <div className="case-note max-w-3xl bg-[#fffaf1] p-5 text-sm leading-relaxed text-[#4a4239] md:p-6">
+            <p className="font-hand text-xl !text-[#8a5e4b]">artifact transparency note</p>
+            <p className="mt-2">
+              Separate low-fidelity wireframe files were not archived outside the codebase for this build, as layout structure was iterated directly across shared React shell components (`DashboardLayout`, public auth cards and course views). Rather than presenting recreated mockups as original wireframes, the three layout skeletons above document how information hierarchy and navigation boundaries were planned before styling.
+            </p>
           </div>
         </CaseSubsection>
       </CaseSection>

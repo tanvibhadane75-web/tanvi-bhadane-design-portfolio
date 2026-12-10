@@ -3,7 +3,7 @@ import { CaseSection, JournalNote, Paragraph } from './primitives';
 
 export function DesignDecisionsSection() {
   return (
-    <CaseSection id="design-decisions" number="09" title="A few decisions behind the interface">
+    <CaseSection id="design-decisions" number="10" title="A few decisions behind the interface">
       <div className="grid gap-4 md:grid-cols-2">
         {designDecisions.map((item) => (
           <div key={item.num} className="flex flex-col gap-2 border border-white/15 bg-[#221d19] p-5">
@@ -19,7 +19,7 @@ export function DesignDecisionsSection() {
 
 export function ContributionSection() {
   return (
-    <CaseSection id="my-contribution" number="10" title="My contribution">
+    <CaseSection id="my-contribution" number="11" title="My actual contribution">
       <JournalNote label="original academic project (to be confirmed)">
         <p className="font-medium">[Confirm and add my actual responsibilities in the original academic project.]</p>
       </JournalNote>
@@ -36,7 +36,7 @@ export function ContributionSection() {
 
 export function ReflectionSection() {
   return (
-    <CaseSection id="reflection" number="11" title="What I would take forward">
+    <CaseSection id="reflection" number="12" title="Reflection and future improvements">
       <div className="flex max-w-3xl flex-col gap-4">
         <Paragraph>
           Working through the different roles made me think about how much information each person actually needs. The hospital staff experience centres on registration and tracking, the driver concept keeps scanning as the main action, and the administrator experience brings management and reporting together.

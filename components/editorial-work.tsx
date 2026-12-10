@@ -53,18 +53,18 @@ const editorialMeta: Record<string, EditorialCopy> = {
     visualBackingClass: 'bg-[#ebe7f5]',
   },
   'biomedical-waste-management': {
-    metaRight: 'Academic Web Portal',
+    metaRight: 'Academic Project · Retrospective UX/UI',
     intro:
-      'A web portal using QR codes and PostgreSQL to keep biomedical waste handoffs traceable across hospitals, staff, and collection drivers.',
+      'A UX/UI design case study exploring how QR container identification, collection records and role-based interfaces can make biomedical waste tracking easier to monitor.',
     problemNote:
-      'Manual waste logs make it hard for hospitals and transport teams to verify every container handoff reliably.',
+      'Manual tracking and limited visibility across collection stages make it harder for staff and administrators to follow container status or spot delayed pickups.',
     highlight:
-      'Built separate role-based dashboards tailored to administrators, hospital staff, and drivers around QR checkpoint records.',
+      'Created retrospective system flows, wireframes, high-fidelity screens and a clinical design system in Google Stitch (original academic role to be confirmed).',
     quickFacts: [
-      { label: 'Role', value: 'Dashboard & Web Application Dev' },
-      { label: 'Users', value: 'Admins, Hospital Staff & Drivers' },
-      { label: 'Tools', value: 'Python, REST APIs, PostgreSQL, QR Codes' },
-      { label: 'Deliverables', value: 'Role-Based Portal & Database Tracking' },
+      { label: 'Category', value: 'UX/UI Design Case Study' },
+      { label: 'My Role', value: 'Retrospective UX/UI in Stitch (Academic role TBC)' },
+      { label: 'Users', value: 'Hospital Staff, Drivers (Proposed) & Admins' },
+      { label: 'Tools', value: 'Google Stitch (UI, Flows & Design System)' },
     ],
     visualBackingClass: 'bg-[#e4ece2]',
   },
@@ -73,18 +73,29 @@ const editorialMeta: Record<string, EditorialCopy> = {
 function ProjectVisual({ project, index, backingClass }: { project: Project; index: number; backingClass: string }) {
   const isAiRecruiter = project.slug === 'ai-recruiting-agent';
   const isNextGenLms = project.slug === 'nextgen-school-lms';
+  const isBioTrack = project.slug === 'biomedical-waste-management';
 
-  if (isAiRecruiter || isNextGenLms) {
+  if (isAiRecruiter || isNextGenLms || isBioTrack) {
     const primarySrc = isAiRecruiter
       ? '/images/ai-recruiting/high-fidelity/01-recruiter-dashboard.png'
-      : '/projects/nextgen-school-lms/01-landing-hero.png';
+      : isNextGenLms
+        ? '/projects/nextgen-school-lms/01-landing-hero.png'
+        : '/images/projects/biotrack/hospital-staff-dashboard-high.png';
     const secondarySrc = isAiRecruiter
       ? '/images/ai-recruiting/high-fidelity/06-candidate-voice-interview.png'
-      : '/projects/nextgen-school-lms/04-login-screen.png';
+      : isNextGenLms
+        ? '/projects/nextgen-school-lms/04-login-screen.png'
+        : '/images/projects/biotrack/container-registration-high.png';
     const headerLabel = isAiRecruiter
       ? 'Recruiter & Candidate Desktop Flow'
-      : 'Landing & Multi-Role Auth Flow';
-    const badgeLabel = isAiRecruiter ? '1440px UI · 7 screens' : 'Live Next.js App · 4 Roles';
+      : isNextGenLms
+        ? 'Landing & Multi-Role Auth Flow'
+        : 'Staff, Admin & Proposed Mobile Flow';
+    const badgeLabel = isAiRecruiter
+      ? '1440px UI · 7 screens'
+      : isNextGenLms
+        ? 'Live Next.js App · 4 Roles'
+        : 'Stitch UX/UI · 8 Screens';
 
     return (
       <Link
@@ -99,7 +110,7 @@ function ProjectVisual({ project, index, backingClass }: { project: Project; ind
               <span className="size-2 rounded-full bg-[#E9D18E]" />
               <span className="size-2 rounded-full bg-[#8a9a7b]" />
             </div>
-            <span className="font-hand text-sm text-[#7a7066]">{headerLabel}</span>
+            <span className="font-hand text-sm text-[#5e564d]">{headerLabel}</span>
           </div>
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f7f8fc]">
             <Image
@@ -274,11 +285,15 @@ export function EditorialWorkSection({
   heading = "Things I've worked on ✳",
   subheading = "Three projects, ideas and problems I've enjoyed exploring.",
   eyebrow = 'selected work',
+  headingTag = 'h2',
 }: {
   heading?: string;
   subheading?: string;
   eyebrow?: string;
+  headingTag?: 'h1' | 'h2';
 }) {
+  const HeadingTag = headingTag;
+
   return (
     <section id="work" className="theme-divider scroll-mt-24 border-t px-5 py-20 md:px-8 md:py-24">
       <div className="mx-auto max-w-6xl">
@@ -287,7 +302,7 @@ export function EditorialWorkSection({
             <span className="section-label-star" aria-hidden="true" />
             {eyebrow}
           </p>
-          <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">{heading}</h2>
+          <HeadingTag className="mt-3 font-serif-display text-4xl md:text-5xl">{heading}</HeadingTag>
           <p className="mt-3 leading-relaxed">{subheading}</p>
         </div>
 

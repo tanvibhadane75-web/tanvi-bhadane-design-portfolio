@@ -18,6 +18,11 @@ export type ScreenPair = {
   title: string;
   isProposedMobile?: boolean;
   hasIllustrativeData?: boolean;
+  purpose: string;
+  mainInformation: string;
+  keyAction: string;
+  layoutStructure: string;
+  designReasoning: string;
   lowFi: {
     src: string;
     alt: string;
@@ -43,6 +48,7 @@ export type FlowchartItem = {
   src: string;
   alt: string;
   caption: string;
+  reasoning?: string;
   width: number;
   height: number;
   isProposed?: boolean;
@@ -52,24 +58,26 @@ const IMG_BASE = '/images/projects/biotrack';
 
 export const sectionNavLinks = [
   { href: '#overview', num: '01', label: 'Overview' },
-  { href: '#problem', num: '02', label: 'Problem' },
-  { href: '#approach', num: '03', label: 'Approach' },
-  { href: '#system-flow', num: '04', label: 'System Flow' },
-  { href: '#user-flows', num: '05', label: 'User Flows' },
-  { href: '#wireframes', num: '06', label: 'Wireframes' },
-  { href: '#high-fidelity-ui', num: '07', label: 'Final UI' },
-  { href: '#design-system', num: '08', label: 'Design System' },
-  { href: '#design-decisions', num: '09', label: 'Decisions' },
-  { href: '#my-contribution', num: '10', label: 'Contribution' },
-  { href: '#reflection', num: '11', label: 'Reflection' },
+  { href: '#context', num: '02', label: 'Context' },
+  { href: '#problem', num: '03', label: 'Problem' },
+  { href: '#users', num: '04', label: 'Users' },
+  { href: '#system-flow', num: '05', label: 'System Flow' },
+  { href: '#user-flows', num: '06', label: 'User Flows' },
+  { href: '#wireframes', num: '07', label: 'Wireframes' },
+  { href: '#high-fidelity-ui', num: '08', label: 'High-Fi UI' },
+  { href: '#design-system', num: '09', label: 'Design System' },
+  { href: '#design-decisions', num: '10', label: 'Decisions' },
+  { href: '#my-contribution', num: '11', label: 'Contribution' },
+  { href: '#reflection', num: '12', label: 'Reflection' },
 ];
 
 export const projectOverviewFacts = [
-  { label: 'Project type', value: 'Academic project' },
-  { label: 'My role', value: 'To be confirmed' },
+  { label: 'Category', value: 'UX/UI Design Case Study' },
+  { label: 'Project type', value: 'Academic project (with retrospective Stitch UX/UI redesign)' },
+  { label: 'My role', value: 'Retrospective UX/UI Design in Google Stitch · Original academic role to be confirmed' },
   { label: 'Team', value: 'To be confirmed' },
   { label: 'Duration', value: 'To be confirmed' },
-  { label: 'Tools', value: 'Google Stitch for retrospective UI concepts' },
+  { label: 'Tools', value: 'Google Stitch for retrospective UI concepts and flowcharts' },
 ];
 
 export const problemPoints = [
@@ -96,6 +104,8 @@ export const roleCards = [
     role: 'Hospital Staff',
     badge: 'Desktop Portal',
     description: 'Register waste containers, enter details and follow collection status.',
+    userNeed: 'Staff working in wards or labs need to log container details quickly without losing track of delayed pickups.',
+    interfaceFocus: 'Focuses on two daily views: a status dashboard with delay alerts and a registration form paired with live QR assignment.',
     previewSrc: `${IMG_BASE}/container-registration-high.png`,
     previewAlt: 'High-fidelity Container Registration screen showing the waste container details form beside the QR code assignment panel',
     previewTitle: 'Hospital Staff: Container Registration',
@@ -106,6 +116,8 @@ export const roleCards = [
     role: 'Drivers',
     badge: 'Proposed Mobile Concept',
     description: 'Scan container QR codes during collection. The proposed scanning experience is designed to keep this action simple.',
+    userNeed: 'During physical pickups, drivers need a fast way to confirm a container without typing IDs or hospital names by hand.',
+    interfaceFocus: 'Proposed mobile concept (not an implemented feature) keeping only a QR viewfinder, a large 48px scan button and an auto-logged confirmation card.',
     previewSrc: `${IMG_BASE}/driver-scanning-high.png`,
     previewAlt: 'Proposed mobile concept for the Driver QR Scanner showing camera viewfinder, Scan QR Code button, and auto-logged confirmation',
     previewTitle: 'Drivers: Proposed Mobile QR Scanner',
@@ -117,6 +129,8 @@ export const roleCards = [
     role: 'Administrators',
     badge: 'Desktop Portal',
     description: 'Manage hospital and driver information, review collection records and access reports.',
+    userNeed: 'Operations managers need one workspace to spot missed pickups, keep hospital and driver records updated and filter past logs.',
+    interfaceFocus: 'Separates five tasks cleanly in a persistent 240px sidebar: Dashboard, Hospital Management, Driver Management, Reports & Analytics and Access Control.',
     previewSrc: `${IMG_BASE}/admin-dashboard-high.png`,
     previewAlt: 'High-fidelity Admin Dashboard showing registered hospitals, active drivers, collection schedule, and recent QR-logged activity',
     previewTitle: 'Administrators: Admin Dashboard',
@@ -145,6 +159,7 @@ export const userFlows: FlowchartItem[] = [
     src: `${IMG_BASE}/hospital-staff-flow.png`,
     alt: 'Flowchart 02 Hospital Staff Flow mapping Start, Open BioTrack, Hospital Staff Dashboard, Select Register Container, Enter Hospital and Waste Details, Assign QR Code, Review Information, Details Correct decision loop, Register Container, Registration Recorded, Return to Dashboard, and End',
     caption: 'From the dashboard to container registration, QR assignment and confirmation.',
+    reasoning: 'Includes a "Details Correct?" review loop after QR assignment so staff can catch mistakes and return to edit the form before recording the container.',
     width: 1080,
     height: 619,
   },
@@ -155,7 +170,8 @@ export const userFlows: FlowchartItem[] = [
     subtitle: 'Automated QR Collection Logging (Proposed Mobile Concept)',
     src: `${IMG_BASE}/driver-scanning-flow.png`,
     alt: 'Flowchart 03 Driver Scanning Flow showing Start, Open Driver Scanning Interface, Scan Container QR Code, System Reads Container Details, Automatically Record Collection Event, Update Collection Information, and End',
-    caption: 'A short scanning process where container information is captured automatically.',
+    caption: 'A short scanning process where container information is captured automatically (proposed mobile concept, not an implemented feature).',
+    reasoning: 'Keeps the sequence strictly linear with no manual typing or branch menus, because the container details are already stored when hospital staff assign the QR code.',
     width: 1080,
     height: 418,
     isProposed: true,
@@ -168,6 +184,7 @@ export const userFlows: FlowchartItem[] = [
     src: `${IMG_BASE}/administrator-flow.png`,
     alt: 'Flowchart 04 Administrator Flow branching from Admin Dashboard into Hospital Management, Driver Management, Reports and Analytics, and Access Control before returning to the Admin Dashboard',
     caption: 'The main administrative tasks, including hospital management, driver assignments, reports and access control.',
+    reasoning: 'Branches from one Admin Dashboard hub into four focused management tasks so each admin workflow stays separate and returns cleanly to the overview.',
     width: 1080,
     height: 679,
   },
@@ -181,6 +198,11 @@ export const screenPairs: ScreenPair[] = [
     roleLabel: 'Hospital Staff',
     title: 'Hospital Staff Dashboard',
     hasIllustrativeData: true,
+    purpose: 'Give ward and lab staff a quick overview of registered containers, scheduled pickups and delayed collections.',
+    mainInformation: 'Summary counts (Registered Containers, Scheduled Pickups, Collected/Disposed, Delayed Alerts), active delay alert banners and a searchable Recent Registered Containers table.',
+    keyAction: 'Click + Register Container or search by container ID or ward.',
+    layoutStructure: '240px staff sidebar beside 4 metric cards, a dedicated Collection Alerts block, and a searchable container status table.',
+    designReasoning: 'Placing delayed pickup alerts right below the summary counters ensures overdue containers stand out before staff scroll through the full container table. In high-fidelity, colour-coded status pills separate Scheduled, In Transit, Collected and Disposed states at a glance.',
     lowFi: {
       src: `${IMG_BASE}/hospital-staff-dashboard-low.png`,
       alt: 'Low-fidelity wireframe of Hospital Staff Dashboard with sidebar navigation, four summary metric cards, collection alerts, and recent registered containers table',
@@ -203,6 +225,11 @@ export const screenPairs: ScreenPair[] = [
     role: 'hospital-staff',
     roleLabel: 'Hospital Staff',
     title: 'Container Registration',
+    purpose: 'Log a new biomedical waste container and assign its QR tracking code before pickup.',
+    mainInformation: 'Hospital facility, department or ward, waste category, container type, weight (kg), scheduled collection date and time, handling notes and an auto-generated QR preview.',
+    keyAction: 'Assign QR Code & Register (or Clear Form).',
+    layoutStructure: '12-column content grid split into an 8-column Waste Container Details form and a 4-column QR Code Assignment panel.',
+    designReasoning: 'Keeping the QR preview beside the form instead of on a separate step lets staff verify the generated container ID (BT-2026-0413) and waste category while filling out facility, ward, weight and pickup time.',
     lowFi: {
       src: `${IMG_BASE}/container-registration-low.png`,
       alt: 'Low-fidelity wireframe of Container Registration placing the waste container details form on the left and the QR code assignment preview on the right',
@@ -226,6 +253,11 @@ export const screenPairs: ScreenPair[] = [
     roleLabel: 'Driver (Proposed Mobile Concept)',
     title: 'Driver QR Scanning',
     isProposedMobile: true,
+    purpose: 'Proposed mobile concept allowing drivers to scan a container QR label during pickup without manual entry.',
+    mainInformation: 'Driver duty status, camera QR viewfinder, and auto-logged confirmation details (Container ID, Waste Category, Hospital Name, Collection Time).',
+    keyAction: 'Scan QR Code to log the pickup event automatically.',
+    layoutStructure: '390px single-column mobile layout with a proposed-concept banner, camera QR viewfinder, 48px primary Scan button and auto-logged confirmation card.',
+    designReasoning: 'Desktop sidebars and multi-column tables were dropped for this proposed concept so a driver can scan a label with one tap. Once scanned, the confirmation card shows Container ID, Waste Category, Hospital Name and Collection Time automatically.',
     lowFi: {
       src: `${IMG_BASE}/driver-scanning-low.png`,
       alt: 'Low-fidelity proposed mobile wireframe of Driver QR Scanner showing Proposed Mobile Concept banner, QR viewfinder box, Scan QR Code button, and auto-logged scan confirmation card',
@@ -249,6 +281,11 @@ export const screenPairs: ScreenPair[] = [
     roleLabel: 'Administrator',
     title: 'Admin Dashboard',
     hasIllustrativeData: true,
+    purpose: 'Monitor hospital, driver and daily collection activity across all participating facilities.',
+    mainInformation: '4 summary KPI cards (Hospitals, Drivers, Today Collections, Delayed Collections), weekly activity bar chart, upcoming Collection Schedule, alert banner and Recent Collection Activity table.',
+    keyAction: 'Review Alerts or jump directly to Hospital Management, Driver Management or Reports & Analytics.',
+    layoutStructure: '5-link admin sidebar, 4 KPI cards, a 7:5 split between Collection Activity Overview and Collection Schedule, an alert banner, and Recent Collection Activity.',
+    designReasoning: 'Groups daily oversight into one screen so administrators can compare weekly activity against upcoming pickups and see delayed alerts without jumping between separate management tabs.',
     lowFi: {
       src: `${IMG_BASE}/admin-dashboard-low.png`,
       alt: 'Low-fidelity wireframe of Admin Dashboard with five-link sidebar, four summary cards, weekly activity bar placeholder, collection schedule list, delayed alert bar, and recent collection activity table',
@@ -271,6 +308,11 @@ export const screenPairs: ScreenPair[] = [
     role: 'admin',
     roleLabel: 'Administrator',
     title: 'Hospital Management',
+    purpose: 'Review existing hospital profiles, coordinator contacts and facility onboarding status, or register a new hospital.',
+    mainInformation: 'Searchable Registered Hospitals table (name, campus zone, email, phone, Active/Pending status) paired with an Add Hospital form.',
+    keyAction: 'Add Hospital or search existing hospital records.',
+    layoutStructure: '8-column Registered Hospitals table with search and status badges paired beside a 4-column Add Hospital form.',
+    designReasoning: 'Using the same 8:4 split pattern as Container Registration lets administrators check existing hospital locations and coordinator contacts while adding a new facility.',
     lowFi: {
       src: `${IMG_BASE}/hospital-management-low.png`,
       alt: 'Low-fidelity wireframe of Hospital Management with Registered Hospitals table on the left and Add Hospital form on the right',
@@ -293,6 +335,11 @@ export const screenPairs: ScreenPair[] = [
     role: 'admin',
     roleLabel: 'Administrator',
     title: 'Driver Management',
+    purpose: 'View driver contact information and assign drivers to specific hospitals and pickup windows.',
+    mainInformation: 'Collection Drivers & Assignments table (driver name, contact details, assigned hospital, collection schedule) and Assign Driver to Hospital panel.',
+    keyAction: 'Assign Driver after selecting driver, hospital, collection days and pickup time.',
+    layoutStructure: '8-column Collection Drivers and Assignments table alongside a 4-column Assign Driver to Hospital form.',
+    designReasoning: 'Keeping driver contact details, current hospital assignments and pickup windows visible right next to the assignment form helps prevent overlapping schedules when updating routes.',
     lowFi: {
       src: `${IMG_BASE}/driver-management-low.png`,
       alt: 'Low-fidelity wireframe of Driver Management with Collection Drivers and Assignments table next to Assign Driver to Hospital form',
@@ -316,6 +363,11 @@ export const screenPairs: ScreenPair[] = [
     roleLabel: 'Administrator',
     title: 'Reports & Analytics',
     hasIllustrativeData: true,
+    purpose: 'Filter historical waste collection records by hospital, waste category and date range.',
+    mainInformation: 'Filter dropdowns, summary cards (containers logged, weight collected, disposed count), waste volume by category, status distribution and Collection Records table (illustrative sample data).',
+    keyAction: 'Filter by Hospital, Waste Category or Date range to inspect matching records.',
+    layoutStructure: 'Top 3-column filter bar (Hospital, Waste Category, Date), 3 summary metric cards, 2 category/status breakdowns, and a Collection Records table.',
+    designReasoning: 'Orders the screen from broad filters down to individual container records, while marking the page clearly as illustrative sample data so placeholder totals are never confused with live metrics.',
     lowFi: {
       src: `${IMG_BASE}/reports-analytics-low.png`,
       alt: 'Low-fidelity wireframe of Reports and Analytics with hospital, waste category, and date filters, three summary cards, two chart placeholders, and Collection Records table',
@@ -338,6 +390,11 @@ export const screenPairs: ScreenPair[] = [
     role: 'admin',
     roleLabel: 'Administrator',
     title: 'Access Control',
+    purpose: 'Review and update user roles and permissions across Staff, Driver and Manager accounts.',
+    mainInformation: 'Searchable User Roles & Permissions table displaying user name, role badge (Staff, Driver or Manager) and plain-text permissions.',
+    keyAction: 'Search by user or role, or click Edit to update an account role.',
+    layoutStructure: 'Single full-width searchable User Roles and Permissions table showing user name, colour-coded role pill, permission summary and Edit button.',
+    designReasoning: 'Listing each user alongside plain-language permissions (such as Register Containers or Scan Container QR Codes) makes it easy for an administrator to audit who has access to each role view.',
     lowFi: {
       src: `${IMG_BASE}/access-control-low.png`,
       alt: 'Low-fidelity wireframe of Access Control showing User Roles and Permissions table for Staff, Driver, and Manager accounts with Edit actions',

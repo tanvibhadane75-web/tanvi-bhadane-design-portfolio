@@ -38,7 +38,7 @@ export function HeroAndOverviewSection() {
     <header className="mt-10 flex min-w-0 flex-col gap-10">
       <div className="flex flex-col gap-4">
         <p className="font-hand text-xl text-[#D9B7A5]">
-          case file 03 · academic project · retrospective ui/ux concept
+          case file 03 · ux/ui design case study · academic project &amp; retrospective stitch redesign
         </p>
         <h1 className="font-serif-display text-4xl leading-tight text-[#f5efe5] md:text-6xl">
           Smart Biomedical Waste Management System
@@ -100,22 +100,45 @@ export function HeroAndOverviewSection() {
             </div>
           ))}
         </dl>
-
-        <div className="mt-6">
-          <JournalNote label="a note on scope and status">
-            <p>
-              The wireframes, high-fidelity screens, design system and flowcharts in this case study were created in Google Stitch as a retrospective UI design exercise around the BioTrack academic project concept. The driver mobile interface is a proposed concept rather than an implemented app, and all numbers shown inside the screens are illustrative sample data.
-            </p>
-          </JournalNote>
-        </div>
       </section>
     </header>
   );
 }
 
+export function OriginalContextSection() {
+  return (
+    <CaseSection id="context" number="02" title="Original project context vs. retrospective UX/UI exploration">
+      <Paragraph>
+        BioTrack began as an academic Smart Biomedical Waste Management System concept focused on QR-based container identification, collection status tracking, waste handoff records and monitoring across hospital staff, collection drivers and administrators.
+      </Paragraph>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="border border-white/15 bg-[#221d19] p-5">
+          <p className="font-hand text-lg text-[#D9B7A5]">1. original academic project</p>
+          <p className="mt-2 text-sm leading-relaxed text-[#d5cec5]">
+            Focused on the core system idea: assigning QR identifiers to biomedical waste containers and recording handoff and collection updates across hospital, driver and admin roles. Exact team size, dates and individual implementation responsibilities are left marked for confirmation.
+          </p>
+        </div>
+        <div className="border border-white/15 bg-[#221d19] p-5">
+          <p className="font-hand text-lg text-[#E9D18E]">2. retrospective ux/ui redesign (google stitch)</p>
+          <p className="mt-2 text-sm leading-relaxed text-[#d5cec5]">
+            Created later in Google Stitch to explore information hierarchy, role separation and visual clarity across 4 flowcharts, 8 low-fidelity wireframes, 8 high-fidelity screens and a clinical design system. The driver mobile scanning flow is a proposed concept rather than an implemented feature, and all screen numbers are illustrative sample data.
+          </p>
+        </div>
+      </div>
+
+      <JournalNote label="how qr tracking supports physical handoffs">
+        <p>
+          In physical biomedical waste handling, a container moves from a hospital ward or lab to a collection vehicle and then to disposal. Tying each container to a QR code at registration allows the physical handoff to update the digital status (Scheduled, In Transit, Collected, Disposed) without re-typing container details at every step.
+        </p>
+      </JournalNote>
+    </CaseSection>
+  );
+}
+
 export function ProblemSection() {
   return (
-    <CaseSection id="problem" number="02" title="Why does waste tracking need better visibility?">
+    <CaseSection id="problem" number="03" title="Why does waste tracking need better visibility?">
       <div className="flex max-w-3xl flex-col gap-4">
         <Paragraph>
           Biomedical waste passes through different stages of handling and collection. When information is recorded manually or is difficult to access, it becomes harder to follow the status of a container.
@@ -138,15 +161,15 @@ export function ProblemSection() {
 
 export function ProposedApproachSection() {
   return (
-    <CaseSection id="approach" number="03" title="One connected process for three user roles">
+    <CaseSection id="users" number="04" title="Users, their needs and why each role has its own interface">
       <Paragraph>
-        The proposed system uses QR codes to identify waste containers and record collection information. Each user role has a different responsibility, so the interface is organised around the tasks they need to complete.
+        The proposed system uses QR codes to identify waste containers and record collection information. Because hospital staff, collection drivers and administrators work in different environments and carry out different tasks, putting every module into one shared dashboard would add unnecessary clutter. Instead, each interface is organised around what that role needs to do.
       </Paragraph>
 
       <div className="grid gap-6 md:grid-cols-3">
         {roleCards.map((card, index) => (
           <article key={card.id} className="flex min-w-0 flex-col justify-between gap-4 border border-white/15 bg-[#221d19] p-5">
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-serif-display text-2xl text-[#f5efe5]">{card.role}</h3>
                 <span className="border border-[#E9D18E]/40 bg-[#2a2420] px-2.5 py-0.5 font-hand text-sm text-[#E9D18E]">
@@ -154,6 +177,16 @@ export function ProposedApproachSection() {
                 </span>
               </div>
               <p className="text-sm leading-relaxed text-[#d5cec5]">{card.description}</p>
+              <div className="case-note border border-[#e2d9ce] bg-[#fffaf1] p-3.5 text-xs leading-relaxed text-[#4a4239]">
+                <p>
+                  <span className="font-hand text-base !text-[#8a5e4b]">User need: </span>
+                  {card.userNeed}
+                </p>
+                <p className="mt-1.5">
+                  <span className="font-hand text-base !text-[#8a5e4b]">Interface focus: </span>
+                  {card.interfaceFocus}
+                </p>
+              </div>
             </div>
 
             <ZoomableFigure
@@ -175,7 +208,7 @@ export function ProposedApproachSection() {
 
 export function OverallSystemFlowSection() {
   return (
-    <CaseSection id="system-flow" number="04" title="How the different roles connect">
+    <CaseSection id="system-flow" number="05" title="How the different roles connect">
       <Paragraph>
         The system flow connects container registration, QR scanning, collection records and administrative monitoring.
       </Paragraph>
@@ -197,7 +230,7 @@ export function OverallSystemFlowSection() {
 
 export function UserFlowsSection() {
   return (
-    <CaseSection id="user-flows" number="05" title="Mapping the main tasks">
+    <CaseSection id="user-flows" number="06" title="Mapping the main tasks">
       <Paragraph>
         Before arranging the screens, I mapped the main actions for each role. This helped keep the interfaces focused on what each person needs to do.
       </Paragraph>
@@ -210,6 +243,11 @@ export function UserFlowsSection() {
             badge={flow.isProposed ? 'Proposed Mobile Concept' : undefined}
           >
             <Paragraph>{flow.caption}</Paragraph>
+            {flow.reasoning ? (
+              <JournalNote label="design reasoning">
+                <p>{flow.reasoning}</p>
+              </JournalNote>
+            ) : null}
             <div className="max-w-4xl">
               <ZoomableFigure
                 src={flow.src}

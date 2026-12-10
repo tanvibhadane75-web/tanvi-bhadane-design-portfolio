@@ -26,6 +26,9 @@ export default function ResumePage() {
               on paper
             </p>
             <h1 className="mt-2 font-serif-display text-4xl md:text-5xl">Resume &amp; Background</h1>
+            <p className="mt-2 text-sm font-medium tracking-wide text-[#8a5e4b] md:text-base">
+              {profile.targetRole}
+            </p>
             <div className="theme-panel theme-divider mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border p-4 text-sm">
               <a href={`mailto:${profile.email}`} className="theme-link font-medium underline underline-offset-4">
                 {profile.email}
@@ -39,8 +42,14 @@ export default function ResumePage() {
               <a href={profile.github} target="_blank" rel="noopener noreferrer" className="theme-link underline underline-offset-4">
                 GitHub ↗
               </a>
+              <a href="/Tanvi_Bhadane_UX_UI_Resume.pdf" download="Tanvi-Bhadane-UX-UI-Resume.pdf" className="theme-link font-medium underline underline-offset-4">
+                UX/UI Resume (PDF)
+              </a>
               <a href="/api/resume" download="Tanvi-Bhadane-Resume.txt" className="theme-link underline underline-offset-4">
                 Plain-text CV (.txt)
+              </a>
+              <a href="/Tanvi_Bhadane_CV_(2).pdf" target="_blank" rel="noopener noreferrer" className="theme-link underline underline-offset-4">
+                General Tech/Data CV (PDF) ↗
               </a>
             </div>
           </div>

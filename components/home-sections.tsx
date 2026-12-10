@@ -29,7 +29,10 @@ export function HomeHero() {
             <p className="hero-kraft-label">
               FIELD NOTES <span aria-hidden="true">/</span> A PERSONAL JOURNAL
             </p>
-            <p className="hero-availability mt-5 inline-flex items-center gap-2 rounded-full border border-[#a8b8a0] bg-[#e9efe6] px-3 py-1.5 text-xs font-medium tracking-wide text-[#4f6550]">
+            <p className="mt-4 text-xs font-semibold tracking-[0.16em] text-[#8a5e4b] uppercase">
+              UX/UI DESIGN · PRODUCT DESIGN · INTERACTION DESIGN
+            </p>
+            <p className="hero-availability mt-3 inline-flex items-center gap-2 rounded-full border border-[#a8b8a0] bg-[#e9efe6] px-3 py-1.5 text-xs font-medium tracking-wide text-[#4f6550]">
               <span className="size-2 rounded-full bg-[#728c70]" aria-hidden="true" />
               Open to junior opportunities · always learning
             </p>
@@ -37,10 +40,10 @@ export function HomeHero() {
               Hi, I&apos;m Tanvi!
             </h1>
             <p className="mt-5 max-w-xl font-serif-display text-2xl leading-snug md:text-3xl">
-              I like noticing little things, asking questions and figuring out how to make things better.
+              I enjoy noticing little things, asking questions and understanding how people interact with digital products.
             </p>
             <p className="mt-4 max-w-xl text-base leading-relaxed md:text-lg">
-              These days, I&apos;m exploring UX/UI, playing around with data and learning as I go.
+              I&apos;m exploring UX/UI and product design, bringing together my background in technology, data and visual creativity.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
@@ -50,11 +53,11 @@ export function HomeHero() {
                 Explore my work <span aria-hidden="true">↘</span>
               </a>
               <a
-                href="/Tanvi_Bhadane_CV_(2).pdf"
-                download="Tanvi-Bhadane-CV.pdf"
+                href="/Tanvi_Bhadane_UX_UI_Resume.pdf"
+                download="Tanvi-Bhadane-UX-UI-Resume.pdf"
                 className="inline-flex min-h-11 items-center border border-[#cfc3b4] bg-[#fffdf8] px-5 py-3 text-sm tracking-wide !text-[#34312f] transition-colors hover:border-[#b77c64]"
               >
-                Download resume
+                Download UX/UI resume
               </a>
             </div>
             <p className="mt-5 font-hand text-base">
@@ -109,7 +112,7 @@ export function HomeAboutPreview() {
             Curiosity, technology and making things clearer for people.
           </h2>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed md:text-base">
-            It started with building projects in my IT diploma and engineering degree, then designing posters as Design Head at I2IC and noticing during internships that the hardest part of any product is understanding how people use it. That led me toward <strong className="font-semibold text-[#34312f]">UI/UX Design, Product Design, and UX Research</strong>, backed by my background in data and technology.
+            It started with building projects in my IT diploma and engineering degree, then creating visual communication as Design Lead at I2IC and noticing during internships that the hardest part of any product is understanding how people use it. That led me toward <strong className="font-semibold text-[#34312f]">UX/UI Design, Product Design, and Interaction Design</strong>, backed by my background in data and web development.
           </p>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed md:text-base">
             When I&apos;m not sketching layouts or exploring data, you&apos;ll find me with a ukulele, capturing sunsets, reading mythology, or cheering on Rohit Sharma during a cricket match.

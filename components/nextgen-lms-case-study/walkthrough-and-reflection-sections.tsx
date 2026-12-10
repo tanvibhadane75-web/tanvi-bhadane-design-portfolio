@@ -119,16 +119,17 @@ export function LmsWalkthroughAndReflectionSections() {
           </div>
         </CaseSubsection>
 
-        <CaseSubsection title="Authenticated workspace walkthrough &amp; screenshot slots">
+        <CaseSubsection title="Authenticated portal routes (protected by NextAuth)">
           <Paragraph>
-            Because all role dashboards require authenticated session credentials (with Teacher and Institution portals gated by Admin approval), clean placeholders mark where captured screenshots from logged-in demo sessions can be inserted.
+            Because all four role dashboards require authenticated session credentials (with Teacher and Institution portals gated by Admin approval), live screenshots of logged-in views are omitted here. Below is the verified route and interface breakdown implemented in the NextGen School codebase:
           </Paragraph>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2">
             {authPortalSlots.map((slot) => (
-              <figure key={slot.label} className="case-note flex flex-col gap-3 bg-[#fffaf1] p-4">
-                <ImagePlaceholder label={slot.label} aspectClassName="aspect-[16/10]" />
-                <figcaption className="text-xs leading-relaxed text-[#625c55]">{slot.note}</figcaption>
-              </figure>
+              <div key={slot.label} className="case-note flex flex-col gap-2 border border-[#e2d9ce] bg-[#fffaf1] p-5">
+                <p className="font-hand text-base !text-[#8a5e4b]">auth-gated workspace</p>
+                <h4 className="font-serif-display text-lg text-[#221d19]">{slot.label}</h4>
+                <p className="text-xs leading-relaxed text-[#625c55]">{slot.note}</p>
+              </div>
             ))}
           </div>
         </CaseSubsection>
