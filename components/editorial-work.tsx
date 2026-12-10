@@ -351,7 +351,7 @@ function DeRomaExternalRow() {
               </div>
               <div className="mt-2 flex items-center justify-between pt-1">
                 <p className="font-hand text-base text-[#5e564d]">from pharmacy-green to joyful flavour</p>
-                <span className="font-hand text-sm text-[#8a5e4b]">Figma · Stitch</span>
+                <span className="font-hand text-sm text-[#8a5e4b]">Figma</span>
               </div>
             </div>
           </a>
@@ -392,7 +392,7 @@ function DeRomaExternalRow() {
             </div>
             <div>
               <dt className="theme-accent inline font-hand text-base">tools: </dt>
-              <dd className="inline">Figma and Stitch</dd>
+              <dd className="inline">Figma</dd>
             </div>
           </dl>
 
@@ -431,7 +431,7 @@ function DeRomaExternalRow() {
                 </div>
                 <div className="theme-divider border-t pt-2.5">
                   <dt className="theme-ink-muted text-xs uppercase tracking-wider">Tools</dt>
-                  <dd className="theme-ink-primary mt-1 text-sm leading-snug">Figma and Stitch</dd>
+                  <dd className="theme-ink-primary mt-1 text-sm leading-snug">Figma</dd>
                 </div>
                 <div className="theme-divider border-t pt-2.5">
                   <dt className="theme-ink-muted text-xs uppercase tracking-wider">Destination</dt>
