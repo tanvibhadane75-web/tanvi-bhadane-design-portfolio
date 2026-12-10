@@ -40,10 +40,10 @@ export function HomeHero() {
               Hi, I&apos;m Tanvi!
             </h1>
             <p className="mt-5 max-w-xl font-serif-display text-2xl leading-snug md:text-3xl">
-              I enjoy noticing little things, asking questions and understanding how people interact with digital products.
+              I pay attention to small friction points in everyday tools and work on making screens easier to follow.
             </p>
             <p className="mt-4 max-w-xl text-base leading-relaxed md:text-lg">
-              I&apos;m exploring UX/UI and product design, bringing together my background in technology, data and visual creativity.
+              With a background in engineering, data, and frontend web development, I&apos;m building toward UX/UI and product design where structure meets clear visual communication.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a

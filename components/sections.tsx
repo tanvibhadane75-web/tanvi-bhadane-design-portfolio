@@ -164,7 +164,7 @@ export function About({ headingTag = 'h2' }: { headingTag?: 'h1' | 'h2' } = {}) 
                 <div>
                   <h4 className="font-serif-display text-lg text-[#34312f]">Data, frontend craft &amp; where I&apos;m headed</h4>
                   <p className="mt-1.5 text-sm leading-relaxed md:text-base">
-                    Working as a Data Analyst Intern and Full Stack Web Developer Intern taught me how structured information and implementation constraints shape an interface. Today I&apos;m looking for junior opportunities in <strong className="font-semibold text-[#34312f]">UX/UI Design, Product Design, and Interaction Design</strong>, bringing practical technical awareness alongside a beginner&apos;s curiosity for people.
+                    Working as a Data Analyst Intern and Full Stack Web Developer Intern taught me how structured information and implementation constraints shape an interface. Today I&apos;m looking for junior opportunities in <strong className="font-semibold text-[#34312f]">UX/UI Design, Product Design, and Interaction Design</strong>, combining practical engineering awareness with genuine curiosity about how people read and use digital products.
                   </p>
                 </div>
               </div>
@@ -616,7 +616,7 @@ export function Skills() {
                   {[
                     {
                       name: 'Figma',
-                      description: 'UI/UX Design, Wireframing and Prototyping.',
+                      description: 'UI/UX Design, Wireframes & Design Systems.',
                       href: 'https://www.figma.com/',
                       logo: '',
                     },

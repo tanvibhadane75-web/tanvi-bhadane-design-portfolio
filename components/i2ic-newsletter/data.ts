@@ -15,14 +15,14 @@ export type NewsletterSectionJump = {
 
 export const newsletterMeta = {
   slug: 'i2ic-newsletter',
-  title: 'I2IC Newsletter — Editorial Design',
+  title: 'I2IC Yearly Magazine — Editorial Design',
   organisation: 'I2IC VIIT (Institute to Industry Interaction Cell)',
   academicYear: 'A.Y. 2023–2024',
   category: 'Editorial & Publication Design',
   tool: 'Canva',
-  role: 'Design Team Member (credited on page 26, Editor & Design Team)',
+  role: 'Design Team Member (credited on printed page 26, Editor & Design Team)',
   responsibilities:
-    'Collaborated with the I2IC editorial and design team to lay out multi-page spreads, event summaries, committee tables, and visual accents in Canva.',
+    'Worked alongside the Design Head and editorial teams on page layout, multi-page formatting, committee tables, and visual accents in Canva (separate from my later role as I2IC Design Lead in 2024–2025).',
   pdfPath: '/projects/i2ic-newsletter/i2ic-newsletter.pdf',
   pdfFilename: 'i2ic-newsletter.pdf',
   coverSrc: '/projects/i2ic-newsletter/pages/page-01.webp',

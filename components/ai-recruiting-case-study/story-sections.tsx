@@ -9,8 +9,8 @@ const screeningSteps = [
 
 const researchLayers = [
   {
-    label: 'Secondary Research Observations',
-    text: 'Exploring typical first-round hiring and automated voice workflows showed two clear bottlenecks: recruiters lose time jumping between question prep, status tracking, and unstructured interview notes, while candidates hesitate when audio checks, active questions, or turn-taking cues feel invisible.',
+    label: 'Desk Research Observations',
+    text: 'Reviewing common first-round screening flows and voice-tool patterns highlighted two bottlenecks: recruiters lose time jumping between question prep, tracking tables, and raw notes, while candidates hesitate when mic checks and turn-taking cues stay invisible.',
   },
   {
     label: 'Core Project Requirements',
@@ -18,7 +18,7 @@ const researchLayers = [
   },
   {
     label: 'Working Design Assumptions',
-    text: 'Separating recruiter tools completely from the candidate voice stage reduces visual noise and keeps candidates focused on one question at a time, while pairing audio prompts with written text and explicit state badges makes voice turn-taking easier to follow.',
+    text: 'Without formal user interviews or usability tests, I assumed separating recruiter navigation from the candidate voice stage reduces distraction, and pairing audio prompts with written text and explicit state badges makes voice turn-taking easier to follow.',
   },
 ];
 
@@ -78,7 +78,7 @@ export function ProblemSection() {
         Early-stage hiring often slows down at first-round screening. Recruiters spend hours on repetitive coordination, while automated voice calls can feel confusing for candidates.
       </Lead>
       <Paragraph>
-        Through secondary research into first-round screening workflows, four recurring recruiter pain points stood out:
+        Reviewing first-round screening workflows surfaced four recurring recruiter pain points:
       </Paragraph>
       <BulletList items={screeningSteps} />
       <Paragraph>
@@ -94,9 +94,9 @@ export function ProblemSection() {
 
 export function ConceptSection() {
   return (
-    <CaseSection id="understanding-the-users" number="03" title="Research & Understanding">
+    <CaseSection id="understanding-the-users" number="03" title="Desk Research & Design Assumptions">
       <Lead>
-        Because formal user interviews and usability studies were outside project scope, I grounded design choices by separating secondary research observations, product requirements, and design assumptions.
+        Formal user interviews and external source studies were outside this academic scope. Instead, I structured the early discovery clearly into desk observations, functional requirements, and explicit design assumptions to test later.
       </Lead>
 
       <div className="grid gap-4 md:grid-cols-3">

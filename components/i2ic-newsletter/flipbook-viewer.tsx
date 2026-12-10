@@ -450,7 +450,7 @@ export function FlipbookViewer() {
           <button
             type="button"
             onClick={openFromCover}
-            aria-label="Open the I2IC Newsletter interactive flipbook to explore all 28 pages"
+            aria-label="Open the I2IC Yearly Magazine interactive flipbook to explore all 28 pages"
             className="flipbook-cover-trigger group relative flex flex-col items-center focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#E9D18E]"
           >
             {/* Closed book stack + shadow */}
@@ -484,7 +484,7 @@ export function FlipbookViewer() {
             <div className="mt-6 flex flex-col items-center gap-2 text-center">
               <span className="inline-flex min-h-11 items-center gap-2 bg-[#E9D18E] px-5 py-2.5 text-sm font-medium tracking-wide !text-[#2b2620] shadow-md transition-colors group-hover:bg-[#f5efe5]">
                 <BookOpen className="size-4" aria-hidden="true" />
-                Open the newsletter to explore
+                Open the magazine to explore
               </span>
               <span className="font-hand text-lg !text-[#D9B7A5]">
                 28 pages · click the cover or press Right Arrow
@@ -916,7 +916,7 @@ export function FlipbookViewer() {
         ref={stageFocusRef}
         tabIndex={0}
         onKeyDown={handleKeyDown}
-        aria-label="I2IC Newsletter interactive digital flipbook"
+        aria-label="I2IC Yearly Magazine interactive digital flipbook"
         className="overflow-hidden border border-white/15 bg-[#161310] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.65)] focus-visible:outline-2 focus-visible:outline-[#E9D18E]"
       >
         {renderToolbar(false)}
@@ -963,7 +963,7 @@ export function FlipbookViewer() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Full-screen I2IC Newsletter reader"
+          aria-label="Full-screen I2IC Yearly Magazine reader"
           className="fixed inset-0 z-[100] flex flex-col bg-[#12100e]/95 backdrop-blur-sm"
         >
           {renderToolbar(true)}

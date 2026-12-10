@@ -35,8 +35,8 @@ export async function GET() {
     '- Implemented interactive frontend screens in Next.js 15, React, TypeScript and Tailwind CSS.',
     '',
     'Smart Biomedical Waste Management System (BioTrack)',
-    'Role: UX/UI Design Case Study (Retrospective Google Stitch Redesign · Original Academic Role To Be Confirmed)',
-    '- Created retrospective overall system flow, role user flows, 8 low-fidelity wireframes, 8 high-fidelity screens (including a proposed driver mobile QR scanning concept) and a clinical design system in Google Stitch.',
+    'Role: UX/UI Design Case Study (Retrospective Exploration in Google Stitch)',
+    '- Created retrospective system and role flowcharts, 8 low-fidelity wireframes, 8 high-fidelity screens (including a proposed driver mobile QR scanning concept) and a clinical design system in Google Stitch for an earlier academic team project.',
     '',
     'RELEVANT EXPERIENCE',
     ...resume.experience.flatMap((item) => [

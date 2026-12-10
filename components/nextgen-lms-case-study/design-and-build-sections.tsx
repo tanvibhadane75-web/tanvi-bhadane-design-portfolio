@@ -15,7 +15,7 @@ const screenPlanningNotes = [
   },
   {
     surface: 'Educator & Management Flows (/teacher · /institution · /admin)',
-    focus: 'Consistent sidebar shell (`DashboardLayout`) with summary stat cards, pending approval queues, and Recharts cohort analytics.',
+    focus: 'Consistent sidebar shell (DashboardLayout) with summary stat cards, pending approval queues, and cohort analytics.',
   },
 ];
 
@@ -101,18 +101,17 @@ const designDecisions = [
 ];
 
 const frontendArchitecture = [
-  'Frontend screen routing structured around /dashboard/student, /dashboard/teacher, /dashboard/institution, and /dashboard/admin (access protection connects to NextAuth v5 session & middleware from collaborative team engineering).',
-  'Reusable DashboardLayout component driving role navigation items (roleNavItems), mobile drawer transitions, user session menus, and role-scoped NotificationBell polling UI.',
-  'Form validation and multi-step onboarding (register → 6-digit email OTP verification → success state) plus forgot-password OTP recovery views across account types.',
-  'Interactive learning UIs: YouTube embed URL normalization & module completion state, step-by-step MCQ quiz progress, assignment status badges (Graded, Pending Review, Overdue, Pending), and completion milestone feedback.',
-  'Recharts area, line, and bar chart integrations alongside PDF certificate view triggers and public /verify-certificate/[certNumber] lookup presentation.',
+  'Reusable DashboardLayout component driving role navigation items (roleNavItems), mobile drawer transitions, user menus, and notification bell UI.',
+  'Frontend onboarding flows across role-split login and 3-step registration (adaptive class/institute fields paired with 6-digit OTP verification views).',
+  'Interactive student learning views: embedded YouTube course module toggles, step-by-step MCQ quiz progression, and assignment status badges (Graded, Pending Review, Overdue, Pending).',
+  'Client chart views (Recharts) and certificate download / public /verify-certificate/[certNumber] lookup presentation connected to collaborative backend APIs.',
 ];
 
 export function LmsDesignAndBuildSections() {
   const [openDecisionId, setOpenDecisionId] = useState<string>(designDecisions[0].id);
   return (
     <>
-      <CaseSection id="wireframes" number="05" title="Wireframes and Screen Planning">
+      <CaseSection id="wireframes" number="05" title="Layout Planning & Information Architecture">
         <Paragraph>
           Screen planning focused on keeping shared layouts predictable across roles while adjusting page density to each task: spacious and encouraging for public entry and student lessons, compact and scannable for approvals and analytics.
         </Paragraph>
@@ -126,11 +125,11 @@ export function LmsDesignAndBuildSections() {
           ))}
         </div>
 
-        <CaseSubsection title="Wireframe &amp; layout planning status">
+        <CaseSubsection title="Artifact transparency note">
           <div className="case-note max-w-3xl bg-[#fffaf1] p-5 text-sm leading-relaxed text-[#4a4239] md:p-6">
-            <p className="font-hand text-xl !text-[#8a5e4b]">artifact transparency note</p>
+            <p className="font-hand text-xl !text-[#8a5e4b]">layout planning status</p>
             <p className="mt-2">
-              Separate low-fidelity wireframe files were not archived outside the codebase for this build, as layout structure was iterated directly across shared React shell components (`DashboardLayout`, public auth cards and course views). Rather than presenting recreated mockups as original wireframes, the three layout skeletons above document how information hierarchy and navigation boundaries were planned before styling.
+              Separate low-fidelity wireframe files were not archived outside the codebase for this project, as screen layouts were iterated directly inside shared React components (DashboardLayout, public onboarding cards, and course views). Rather than fabricating retro wireframes as original artefacts, the three layout summaries above document how information hierarchy and role boundaries were planned before styling.
             </p>
           </div>
         </CaseSubsection>
@@ -206,7 +205,7 @@ export function LmsDesignAndBuildSections() {
 
       <CaseSection id="frontend" number="07" title="Frontend Development">
         <Paragraph>
-          Beyond static UI design, I contributed directly to implementing frontend interfaces and interactive flows inside the Next.js codebase so design structure and component behavior stayed tightly coupled.
+          Working within a collaborative repository, I implemented reusable frontend components and interactive UI flows directly in Next.js so visual spacing, role switching, and form feedback behaved cleanly in the browser.
         </Paragraph>
         <BulletList items={frontendArchitecture} />
       </CaseSection>

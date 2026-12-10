@@ -94,8 +94,8 @@ const individualContributions = [
 ];
 
 const teamBoundary = [
-  'My focus: UI design, user flow structure, frontend layout & interactive React/Next.js screen implementation.',
-  'Collaborative team engineering (to be confirmed per module): NextAuth v5 session & role middleware configuration, Neon PostgreSQL queries, API routes, OTP mailer, PDF certificate generation, and Vercel deployment.',
+  'My focus: UI design, user flow structure, frontend screen implementation, reusable interface components (DashboardLayout), and interactive client-side behaviour.',
+  'Collaborative team engineering: Backend API routes, Neon PostgreSQL database queries, NextAuth v5 authentication middleware, email OTP mailer, and server-side PDF rendering.',
 ];
 
 const keyLearnings = [
@@ -280,9 +280,9 @@ export function LmsWalkthroughAndReflectionSections() {
         <CaseSubsection title="Separating design, frontend &amp; collaborative engineering">
           <BulletList items={teamBoundary} />
           <div className="case-note max-w-3xl border border-[#D9B7A5]/50 bg-[#fffaf1] p-4 text-xs leading-relaxed text-[#4a4239]">
-            <p className="font-hand text-base !text-[#8a5e4b]">ownership confirmation note</p>
+            <p className="font-hand text-base !text-[#8a5e4b]">collaboration boundary</p>
             <p className="mt-1">
-              Frontend UI pages and DashboardLayout shells reflect my design and React implementation work; exact individual ownership of NextAuth v5 session configuration and middleware protection remains flagged for author confirmation rather than assumed.
+              NextGen School was built as a shared team codebase. My contribution stayed centered on UI design, user flow structure, reusable interface components, and interactive frontend screens, while database schema, email services, and auth infrastructure were part of collaborative engineering.
             </p>
           </div>
         </CaseSubsection>

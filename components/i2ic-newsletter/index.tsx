@@ -70,11 +70,12 @@ export function I2icNewsletterPage() {
               <div className="case-note border border-[#e2d9ce] bg-[#fffaf1] p-5 text-sm leading-relaxed text-[#4a4239] md:p-6">
                 <p className="font-hand text-xl text-[#9c604e]">about this publication</p>
                 <p className="mt-2">
-                  Unlike digital product interfaces, a printed and shareable PDF publication asks
-                  the reader to scan dense tables, committee photography, and multi-paragraph event
-                  summaries page after page without losing visual rhythm. Working as a Design Team
-                  Member alongside the I2IC editorial and content teams, I helped structure and
-                  format these pages in Canva so the issue felt unified from cover to final credits.
+                  Unlike digital product interfaces, a 28-page yearly magazine asks the reader to
+                  scan placement tables, committee portraits, and multi-paragraph event summaries
+                  page after page without losing visual rhythm. Credited on printed page 26 as a
+                  Design Team Member (separate from my later overall tenure as I2IC Design Lead in
+                  2024–2025), I contributed to formatting and laying out pages in Canva so the issue
+                  felt cohesive from cover to final credits.
                 </p>
               </div>
 
@@ -135,7 +136,7 @@ export function I2icNewsletterPage() {
           <div className="flex flex-col gap-2">
             <p className="theme-accent font-hand text-2xl">02</p>
             <h2 id="flipbook" className="theme-ink-primary scroll-mt-28 font-serif-display text-3xl leading-tight md:text-4xl">
-              Read the Newsletter
+              Read the Yearly Magazine
             </h2>
             <p className="theme-ink-secondary max-w-2xl text-sm leading-relaxed md:text-base">
               Start from the closed cover and open the magazine to browse page by page. On desktop,

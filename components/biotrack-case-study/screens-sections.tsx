@@ -140,11 +140,11 @@ export function HighFidelityUiSection() {
   return (
     <CaseSection id="high-fidelity-ui" number="08" title="Bringing the screens together">
       <Paragraph>
-        Once the screen structure was defined, I explored a consistent visual language for BioTrack. The final concepts use a clinical teal palette, light surfaces and clear status indicators to keep operational information easy to scan.
+        Once the screen structure was defined, I applied a consistent visual system across all eight screens in Google Stitch using clinical teal surfaces, clear status badges, and explicit data labels. All facility names, user names, and collection figures shown inside the screens are illustrative sample data.
       </Paragraph>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-y border-white/15 py-3.5">
-        <StickyNote>Low-Fidelity → High-Fidelity Comparisons</StickyNote>
+        <StickyNote>Low-Fidelity → High-Fidelity Comparisons (All 8 Screens)</StickyNote>
         <div role="group" aria-label="Filter screen comparisons by user role" className="flex flex-wrap gap-2">
           {roleFilters.map((tab) => {
             const isActive = roleFilter === tab.id;
@@ -181,6 +181,11 @@ export function HighFidelityUiSection() {
                     {pair.number} · {pair.roleLabel}
                   </span>
                   <div className="flex flex-wrap items-center gap-2">
+                    {pair.id === 'container-registration' ? (
+                      <span className="border border-[#E9D18E]/60 bg-[#E9D18E] px-2.5 py-0.5 font-hand text-sm !text-[#2b2620]">
+                        Featured Comparison
+                      </span>
+                    ) : null}
                     {pair.isProposedMobile ? (
                       <span className="border border-[#E9D18E]/45 bg-[#2a2420] px-2.5 py-0.5 font-hand text-sm text-[#E9D18E]">
                         Proposed Mobile Concept

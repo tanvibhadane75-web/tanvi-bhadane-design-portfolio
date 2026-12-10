@@ -74,7 +74,7 @@ export const currently = [
   {
     index: '03',
     title: 'Open to junior design opportunities',
-    text: 'Looking for Junior UX/UI Designer, UI Designer, Associate Product Designer, Interaction Designer or UX Research Intern roles.',
+    text: 'Looking for Junior UX/UI Designer, UI Designer, Associate Product Designer or Interaction Designer roles.',
     note: 'ready to learn and contribute',
   },
 ];
@@ -88,7 +88,7 @@ export const skills = [
   {
     group: 'Product & UX',
     note: 'how screens connect for people',
-    items: ['Interaction Design', 'Information Architecture', 'Secondary Research', 'Prototyping', 'Design Systems'],
+    items: ['Interaction Design', 'Information Architecture', 'Desk Research', 'Design Systems', 'Screen Flows'],
   },
   {
     group: 'Technology',
@@ -152,7 +152,7 @@ export const projects: Project[] = [
     description:
       'A dual-sided platform exploring how recruiters can set up structured first-round interviews while candidates speak with a voice-based AI interviewer.',
     contribution:
-      'Secondary research, system and user flows, sketches, wireframes, Figma design system and high-fidelity screens (retrospective redesign), plus frontend UI implementation.',
+      'Desk research, system and user flows, sketches, wireframes, Figma design system and high-fidelity screens (retrospective redesign), plus frontend UI implementation.',
     tags: ['Figma', 'Next.js', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'VAPI AI'],
     link: 'https://github.com/tanvibhadane75-web/ai_recuriting_agent',
     linkLabel: 'View project repository',
@@ -179,7 +179,7 @@ export const projects: Project[] = [
         'Interview results and AI feedback',
       ],
       contributions: [
-        'Product understanding and secondary research',
+        'Product understanding and desk research',
         'Overall system flow, recruiter flow, and candidate flow',
         'Hand-drawn sketches and digital low-fidelity wireframes',
         'UI/UX design, design system, and retrospective high-fidelity screens in Figma',
@@ -241,9 +241,9 @@ export const projects: Project[] = [
     category: 'UX/UI Design Case Study',
     title: 'Smart Biomedical Waste Management System',
     description:
-      'A UX/UI design case study for BioTrack, exploring QR-based biomedical waste tracking across hospital staff, collection drivers (proposed mobile concept) and administrators.',
+      'A retrospective UX/UI design case study for BioTrack, exploring QR-based biomedical waste tracking across hospital staff, collection drivers (proposed mobile concept) and administrators.',
     contribution:
-      'Created retrospective system/user flows, wireframes, high-fidelity screens and a design system in Google Stitch; original academic role to be confirmed.',
+      'Created retrospective system/user flows, wireframes, high-fidelity screens and a design system in Google Stitch for an earlier academic team project.',
     futureScope:
       'Testing the role flows and proposed driver QR scanning concept with people involved in biomedical waste collection.',
     tags: ['Google Stitch', 'UX/UI Design', 'User Flows', 'Wireframing', 'Design System'],
@@ -251,8 +251,8 @@ export const projects: Project[] = [
     coverNote: 'making every handoff count',
     coverImage: '/project-covers/biomedical-waste.png',
     caseStudy: {
-      projectType: 'Academic Project & Retrospective UX/UI Redesign',
-      role: 'UX/UI Design (Retrospective Stitch Redesign) · Academic Role To Be Confirmed',
+      projectType: 'Academic Project & Retrospective UX/UI Exploration',
+      role: 'Retrospective UX/UI Exploration in Google Stitch',
       problem: 'Biomedical waste passes through different stages of handling and collection. When tracking is manual or hard to access, it becomes harder to follow container status and spot delayed pickups.',
       users: 'Three distinct operational roles: hospital staff registering containers, collection drivers (proposed mobile scanning concept) and administrators reviewing records.',
       solution: 'A role-based system design connecting QR container registration, proposed mobile QR scanning and administrative monitoring.',
@@ -263,8 +263,7 @@ export const projects: Project[] = [
         'Placed QR code assignment beside the registration form so identification stays visible while entering details.',
       ],
       contributions: [
-        'Created retrospective system flows, user flows, low-fidelity wireframes, high-fidelity screens and design system in Google Stitch',
-        'Original academic project responsibilities to be confirmed',
+        'BioTrack began as an academic team project whose exact individual implementation records are not archived; the flows, wireframes, high-fidelity screens and design system were created later as a retrospective UX/UI exploration in Google Stitch.',
       ],
       technologies: ['Google Stitch (retrospective UI concepts and flowcharts)'],
       learnings: 'Mapping each role separately made it clearer how much information each person needs on screen, especially keeping the driver scanning concept focused on a single action.',

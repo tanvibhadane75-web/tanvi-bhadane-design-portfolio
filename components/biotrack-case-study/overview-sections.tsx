@@ -107,13 +107,13 @@ export function OriginalContextSection() {
         <div className="border border-white/15 bg-[#221d19] p-5">
           <p className="font-hand text-lg text-[#D9B7A5]">1. original academic project</p>
           <p className="mt-2 text-sm leading-relaxed text-[#d5cec5]">
-            Focused on the core system idea: assigning QR identifiers to biomedical waste containers and recording handoff and collection updates across hospital, driver and admin roles. Exact team size, dates and individual implementation responsibilities are left marked for confirmation.
+            Focused on the underlying concept of assigning QR identifiers to biomedical waste containers and recording handoffs across hospital, pickup, and oversight stages.
           </p>
         </div>
         <div className="border border-white/15 bg-[#221d19] p-5">
-          <p className="font-hand text-lg text-[#E9D18E]">2. retrospective ux/ui redesign (google stitch)</p>
+          <p className="font-hand text-lg text-[#E9D18E]">2. retrospective ux/ui exploration (google stitch)</p>
           <p className="mt-2 text-sm leading-relaxed text-[#d5cec5]">
-            Created later in Google Stitch to explore information hierarchy, role separation and visual clarity across 4 flowcharts, 8 low-fidelity wireframes, 8 high-fidelity screens and a clinical design system. The driver mobile scanning flow is a proposed concept rather than an implemented feature, and all screen numbers are illustrative sample data.
+            Created separately in Google Stitch to work out information hierarchy, wireframes, and high-fidelity screens across 8 screen pairs and 4 flowcharts. The driver mobile scanner is a proposed concept, and all displayed hospital names, metrics, and people are illustrative samples.
           </p>
         </div>
       </div>

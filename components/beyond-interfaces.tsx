@@ -42,19 +42,19 @@ export function BeyondInterfacesSection() {
                   href="/projects/i2ic-newsletter"
                   className="!text-[var(--ink-primary)] transition-colors hover:underline decoration-[#b77c64]/60 underline-offset-4"
                 >
-                  I2IC Newsletter — Editorial Design
+                  I2IC Yearly Magazine — Editorial Design
                 </Link>
               </h3>
 
               <p className="mt-4 text-sm leading-relaxed md:text-base">
-                A multi-page newsletter exploring editorial layouts, visual storytelling and
-                information design.
+                A 28-page student-industry publication created in Canva, bringing together event
+                reports, committee rosters, placement tables, and layout hierarchy.
               </p>
 
               <p className="theme-divider mt-4 border-l-2 pl-3.5 text-sm leading-relaxed">
-                <span className="theme-accent font-hand text-base">my part: </span>
-                Designed and formatted publication spreads, committee tables, and event highlights
-                in Canva as a Design Team Member alongside the I2IC editorial team.
+                <span className="theme-accent font-hand text-base">editorial role: </span>
+                Credited as Design Team Member on this A.Y. 2023–2024 issue for page layout and
+                formatting in Canva (prior to later serving as I2IC Design Lead in 2024–2025).
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-2.5 text-xs">
@@ -91,7 +91,7 @@ export function BeyondInterfacesSection() {
             <div className="md:order-1 md:col-span-6 lg:col-span-5">
               <Link
                 href="/projects/i2ic-newsletter"
-                aria-label="Open I2IC Newsletter — Editorial Design interactive flipbook"
+                aria-label="Open I2IC Yearly Magazine — Editorial Design interactive flipbook"
                 className="group relative block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9c604e]"
               >
                 <span aria-hidden="true" className="tape tape-pink -top-3 left-8 -rotate-2" />
@@ -111,7 +111,7 @@ export function BeyondInterfacesSection() {
                     <div className="flipbook-cover-curl relative aspect-[1132/1600] w-[72%] max-w-[260px] overflow-hidden border border-[#d7cabc] bg-white shadow-[0_14px_26px_-12px_rgba(0,0,0,0.35)]">
                       <img
                         src="/projects/i2ic-newsletter/pages/page-01.webp"
-                        alt="I2IC Newsletter — Editorial Design original cover page"
+                        alt="I2IC Yearly Magazine — Editorial Design original cover page"
                         className="h-full w-full object-contain"
                       />
                       <span

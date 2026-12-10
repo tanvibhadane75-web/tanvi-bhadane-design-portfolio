@@ -23,10 +23,10 @@ type Screen = {
   width: number;
   height: number;
   formatTag: string;
+  hasIllustrativeData?: boolean;
   wireframeLink: string;
-  problemAddressed: string;
   designDecision: string;
-  whatItEnables: string;
+  designReasoning: string;
   annotations: CalloutAnnotation[];
 };
 
@@ -38,13 +38,12 @@ const recruiterScreens: Screen[] = [
     width: 1440,
     height: 1062,
     formatTag: '1440px Desktop Screen',
-    wireframeLink: 'From 01 sketch & wireframe → kept 240px nav, 4 KPIs, and table; added 7-day chart in redesign.',
-    problemAddressed:
-      'Recruiters waste time switching pages just to check screening volume or spot pending candidates.',
+    hasIllustrativeData: true,
+    wireframeLink: 'Kept the 240px nav, 4 KPIs, and table from wireframe 01; added a 7-day chart in the Figma pass.',
     designDecision:
-      'Grouped 4 KPI cards above a 7-day Weekly Interview Activity chart (illustrative sample data) and placed View Feedback, View Details, and Send Reminder buttons directly inside Recent Interviews rows.',
-    whatItEnables:
-      'Check daily screening activity and act on candidate statuses from one starting screen.',
+      'Grouped 4 summary cards above a Weekly Interview Activity chart and placed View Feedback, View Details, and Send Reminder buttons directly inside Recent Interviews rows.',
+    designReasoning:
+      'Recruiters can scan daily volume and jump straight to next candidate actions without switching between separate views.',
     annotations: [
       {
         id: 1,
@@ -82,13 +81,11 @@ const recruiterScreens: Screen[] = [
     width: 1440,
     height: 1046,
     formatTag: '1440px Desktop Screen',
-    wireframeLink: 'From 02 paper sketch → simplified question count, difficulty, and persona chips into Duration, Type, and Sample Preview.',
-    problemAddressed:
-      'Long configuration forms slow setup down, yet recruiters want to know generated prompts fit the role.',
+    wireframeLink: 'Simplified wireframe 02 inputs into Duration, Interview Type pills, and an inline Sample Preview.',
     designDecision:
-      'Trimmed inputs to Job Position, Job Description, Duration, and Interview Type pills above an inline AI-Generated Interview Questions preview card.',
-    whatItEnables:
-      'Set up an interview quickly while checking prompt tone and relevance before generating.',
+      'Reduced setup fields to Job Position, Job Description, Duration, and Interview Type pills above an inline AI-Generated Interview Questions card.',
+    designReasoning:
+      'Recruiters see sample prompts update alongside role inputs instead of configuring complex difficulty sliders blind.',
     annotations: [
       {
         id: 1,
@@ -126,13 +123,12 @@ const recruiterScreens: Screen[] = [
     width: 1440,
     height: 1024,
     formatTag: '1440px Desktop Screen',
-    wireframeLink: 'From 03 sketch & wireframe → kept full table and pagination; added Type and Date filter dropdowns.',
-    problemAddressed:
-      'Showing every historical candidate record on Dashboard makes the home screen noisy as applicant volume grows.',
+    hasIllustrativeData: true,
+    wireframeLink: 'Retained the full table and pagination from 03; added Type and Date filter dropdowns.',
     designDecision:
-      'Moved the full paginated cohort table onto a separate directory page pairing search with Status, Type, and Date dropdowns.',
-    whatItEnables:
-      'Keep Dashboard clean while filtering larger candidate groups in seconds.',
+      'Separated the full paginated candidate directory onto its own page with combined Search, Status, Type, and Date dropdowns.',
+    designReasoning:
+      'Offloading older cohorts keeps the main Dashboard compact while making larger candidate lists easy to filter.',
     annotations: [
       {
         id: 1,
@@ -170,13 +166,12 @@ const recruiterScreens: Screen[] = [
     width: 1440,
     height: 1146,
     formatTag: '1440px Desktop Screen',
-    wireframeLink: 'From 04 sketch & wireframe → replaced blank feedback lines and audio scrubber with Strengths/Improvement cards and Q&A highlights.',
-    problemAddressed:
-      'Listening end-to-end through raw audio or reading long text blocks slows first-round candidate comparisons.',
+    hasIllustrativeData: true,
+    wireframeLink: 'Replaced wireframe 04 raw feedback lines with Strengths/Improvement cards and Q&A timestamps.',
     designDecision:
-      'Ordered feedback top-down: candidate summary bar, 4 illustrative category score cards, side-by-side Strengths and Improvement cards, and timestamped Q&A highlights.',
-    whatItEnables:
-      'Compare signals faster and scan key answers without listening to the entire recording first.',
+      'Ordered the review top-down: candidate header, 4 category score bars, side-by-side Strengths and Improvement cards, and timestamped Q&A highlights.',
+    designReasoning:
+      'Reviewers can compare signals across responses first rather than scrubbing end-to-end through full voice recordings.',
     annotations: [
       {
         id: 1,
@@ -217,13 +212,12 @@ const candidateScreens: Screen[] = [
     width: 1440,
     height: 1024,
     formatTag: '1440px Desktop Screen',
-    wireframeLink: 'From 05 wireframe → excluded recruiter navigation and paired rules + mic-ready badge beside the standby AI card.',
-    problemAddressed:
-      'Automated voice screens feel stressful when applicants cannot confirm mic setup or what happens right after clicking Start.',
+    hasIllustrativeData: true,
+    wireframeLink: 'Excluded recruiter navigation from wireframe 05 and placed rules beside the standby AI card.',
     designDecision:
-      'Left recruiter navigation out completely and placed 4 short rules plus a green mic-ready pill beside a standby AI Interviewer launch card.',
-    whatItEnables:
-      'Confirm audio readiness upfront and begin the interview only when ready.',
+      'Removed the recruiter sidebar completely and paired 4 brief instructions plus a green mic-ready badge with a standby launch card.',
+    designReasoning:
+      'Confirming mic status and session format upfront lowers candidate hesitation before pressing Start Interview.',
     annotations: [
       {
         id: 1,
@@ -261,13 +255,12 @@ const candidateScreens: Screen[] = [
     width: 1440,
     height: 1024,
     formatTag: '1440px Desktop Screen',
-    wireframeLink: 'From 06 sketches & wireframe → dropped recruiter sidebar in sketch 06; added visible prompt text and turn dock in redesign.',
-    problemAddressed:
-      'Audio-only prompts leave candidates unsure which question is active or whether the AI is still speaking or waiting.',
+    hasIllustrativeData: true,
+    wireframeLink: 'Dropped the recruiter sidebar in revised sketch 06 and added visible prompt text and turn dock.',
     designDecision:
-      'Centered one written question card under the AI is speaking stage and added an explicit AI Speaking / Candidate Answering toggle dock below.',
-    whatItEnables:
-      'Focus on one question at a time with clear visual turn-taking and microphone control.',
+      'Centered a single written question card beneath the AI voice stage and separated AI Speaking from Candidate Answering in the bottom dock.',
+    designReasoning:
+      'Reading the active prompt alongside clear turn indicators keeps audio conversations easy to follow when mic turns change.',
     annotations: [
       {
         id: 1,
@@ -305,13 +298,12 @@ const candidateScreens: Screen[] = [
     width: 1440,
     height: 1024,
     formatTag: '1440px Desktop Screen',
-    wireframeLink: 'From 07 wireframe → kept centered summary layout; replaced Back to Home button with a team review notice.',
-    problemAddressed:
-      'Abruptly ending a voice call leaves candidates wondering whether answers saved or what happens next.',
+    hasIllustrativeData: true,
+    wireframeLink: 'Kept wireframe 07 centered confirmation and replaced Back to Home with a next-steps review notice.',
     designDecision:
-      'Centered a clean confirmation card pairing 5 of 5 Completed progress, role summary, and a plain-language next-steps notice.',
-    whatItEnables:
-      'Confirm session submission right away with clear follow-up expectations.',
+      'Centered one completion summary card pairing 5 of 5 progress, candidate/role details, and a short expectation notice.',
+    designReasoning:
+      'Clear closure confirms answers were saved and sets follow-up expectations as soon as the voice session ends.',
     annotations: [
       {
         id: 1,
@@ -350,7 +342,7 @@ const galleryItems: LightboxImage[] = allScreens.map((screen) => ({
   src: screen.src,
   alt: screen.label,
   title: screen.title,
-  caption: `${screen.problemAddressed} ${screen.designDecision}`,
+  caption: `${screen.designDecision} ${screen.designReasoning}`,
 }));
 
 type JourneyFilter = 'all' | 'recruiter' | 'candidate';
@@ -381,26 +373,29 @@ function ScreenEntry({
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-serif-display text-2xl text-[#f5efe5]">{screen.title}</h3>
-          <span className="border border-[#E9D18E]/40 bg-[#221d19] px-2.5 py-0.5 font-hand text-sm text-[#E9D18E]">
-            {screen.formatTag}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            {screen.hasIllustrativeData ? (
+              <span className="border border-white/15 bg-[#221d19] px-2.5 py-0.5 text-[11px] text-[#d5cec5]">
+                Illustrative sample data
+              </span>
+            ) : null}
+            <span className="border border-[#E9D18E]/40 bg-[#221d19] px-2.5 py-0.5 font-hand text-sm text-[#E9D18E]">
+              {screen.formatTag}
+            </span>
+          </div>
         </div>
         <p className="text-xs leading-relaxed text-[#e6c7a8]">{screen.wireframeLink}</p>
       </div>
 
-      {/* Problem -> Design Decision -> What It Enables */}
-      <dl className="case-note grid gap-3 bg-[#fffaf1] p-4 text-xs leading-relaxed text-[#4a4239] md:grid-cols-3 md:gap-5">
+      {/* Key Design Decision & Reasoning */}
+      <dl className="case-note grid gap-3 bg-[#fffaf1] p-4 text-xs leading-relaxed text-[#4a4239] md:grid-cols-2 md:gap-5">
         <div>
-          <dt className="font-hand text-base !text-[#8a5e4b]">Problem addressed</dt>
-          <dd className="mt-1">{screen.problemAddressed}</dd>
-        </div>
-        <div>
-          <dt className="font-hand text-base !text-[#8a5e4b]">Design decision</dt>
+          <dt className="font-hand text-base !text-[#8a5e4b]">Key design decision</dt>
           <dd className="mt-1">{screen.designDecision}</dd>
         </div>
         <div>
-          <dt className="font-hand text-base !text-[#8a5e4b]">What it enables</dt>
-          <dd className="mt-1">{screen.whatItEnables}</dd>
+          <dt className="font-hand text-base !text-[#8a5e4b]">Design reasoning</dt>
+          <dd className="mt-1">{screen.designReasoning}</dd>
         </div>
       </dl>
 
@@ -545,7 +540,7 @@ export function HighFidelitySection() {
   return (
     <CaseSection id="final-ui" number="07" title="Final UI">
       <Paragraph>
-        These seven 1440px desktop screens bring together the user flows, wireframe updates, and visual system in my retrospective Figma redesign. They are split into Recruiter Workspace screens (01-04) and Candidate Voice screens (05-07). Filter by journey, jump directly to a screen below, or select pins 1 to 3 on any screen to inspect layout and feedback choices.
+        These seven 1440px Figma screens come from my retrospective redesign pass, connecting the earlier user flows and wireframes with the visual system. Filter by journey or select numbered pins on any screen to inspect key UI choices. All candidate names, interview counts, and score bars visible inside these mockups are illustrative sample data.
       </Paragraph>
 
       <div className="flex flex-col gap-4 border-y border-white/15 py-4">

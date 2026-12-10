@@ -11,7 +11,7 @@ const projectDetails = [
   { label: 'Platform Roles', value: 'Student, Teacher, Institution, Admin' },
   { label: 'My Role', value: 'UI Designer & Frontend Developer | User Flow Design' },
   { label: 'Frontend & UI Stack', value: 'Next.js 15, React, TypeScript, Tailwind CSS v4, shadcn/ui, Framer Motion, Recharts' },
-  { label: 'Backend Context', value: 'NextAuth v5, Neon PostgreSQL, @react-pdf/renderer, Nodemailer' },
+  { label: 'Team Backend Context', value: 'Collaborative engineering with NextAuth v5, Neon PostgreSQL, @react-pdf/renderer, and Nodemailer' },
 ];
 
 export const lmsChapterLinks = [
@@ -19,7 +19,7 @@ export const lmsChapterLinks = [
   { href: '#problem', num: '02', label: 'Problem & Context' },
   { href: '#requirements', num: '03', label: 'Requirements' },
   { href: '#roles-and-flows', num: '04', label: 'Roles & Journeys' },
-  { href: '#wireframes', num: '05', label: 'Wireframes' },
+  { href: '#wireframes', num: '05', label: 'Layout & IA' },
   { href: '#ui-design', num: '06', label: 'Design Decisions' },
   { href: '#frontend', num: '07', label: 'Frontend' },
   { href: '#walkthrough', num: '08', label: 'Walkthrough' },

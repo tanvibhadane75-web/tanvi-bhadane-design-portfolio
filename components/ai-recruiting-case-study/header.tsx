@@ -23,15 +23,15 @@ const projectDetails = [
 export const aiRecruitingChapterLinks = [
   { href: '#overview', num: '01', label: 'Overview' },
   { href: '#the-problem', num: '02', label: 'Problem & Context' },
-  { href: '#understanding-the-users', num: '03', label: 'Research' },
-  { href: '#mapping-the-experience', num: '04', label: 'Flows' },
+  { href: '#understanding-the-users', num: '03', label: 'Desk Research & Assumptions' },
+  { href: '#mapping-the-experience', num: '04', label: 'Mapping the Experience' },
   { href: '#wireframing', num: '05', label: 'Wireframing' },
-  { href: '#design-system', num: '06', label: 'Design System' },
+  { href: '#design-system', num: '06', label: 'Visual Design System' },
   { href: '#final-ui', num: '07', label: 'Final UI' },
-  { href: '#guided-journeys', num: '08', label: 'Journeys' },
-  { href: '#design-decisions', num: '09', label: 'Decisions' },
-  { href: '#responsible-ai', num: '10', label: 'Responsible AI' },
-  { href: '#my-contribution', num: '11', label: 'Contribution' },
+  { href: '#guided-journeys', num: '08', label: 'Guided Product Journeys' },
+  { href: '#design-decisions', num: '09', label: 'Key Design Decisions' },
+  { href: '#responsible-ai', num: '10', label: 'Responsible AI Design Considerations' },
+  { href: '#my-contribution', num: '11', label: 'My Contribution' },
   { href: '#reflection', num: '12', label: 'Reflection' },
 ];
 
@@ -49,7 +49,7 @@ const recruiterSummary = [
   {
     label: 'What I designed & implemented',
     value:
-      'Secondary research, system and user flows, paper sketches, wireframes, design system, 7 high-fidelity Figma screens, and Next.js / React / TypeScript frontend UI.',
+      'Desk research, system and user flows, paper sketches, wireframes, design system, 7 retrospective Figma screens, and Next.js / React / TypeScript frontend UI.',
   },
   {
     label: 'Key design challenge',
@@ -130,7 +130,7 @@ export function CaseStudyHeader() {
 
 export function OverviewSection() {
   return (
-    <CaseSection id="overview" number="01" title="Project Overview">
+    <CaseSection id="overview" number="01" title="Overview">
       <Lead>
         AI Recruiter Voice Agent started as a four-member college project in my fourth year, pairing a web workspace for recruiters with a voice interview room for candidates.
       </Lead>
@@ -159,7 +159,7 @@ export function OverviewSection() {
       <div className="case-note max-w-3xl bg-[#fffaf1] p-5 text-sm leading-relaxed text-[#4a4239] md:p-6">
         <p className="font-hand text-xl !text-[#8a5e4b]">academic build vs. retrospective portfolio redesign</p>
         <p className="mt-2">
-          During college, our four-member team built the working app with Next.js, Supabase, PostgreSQL, and VAPI AI. I handled secondary research, user flows, wireframes, UI design, and frontend implementation. For this portfolio, I later revisited the screens in a <strong>retrospective 1440px UI/UX redesign in Figma</strong> (Sections 06 and 07) to clean up layout hierarchy, visual consistency, and voice-state cues. Discovery relied on secondary research and product exploration rather than formal user interviews, usability testing, or measured metrics.
+          During college, our four-member team built the working app with Next.js, Supabase, PostgreSQL, and VAPI AI. I handled desk research, user flows, wireframes, UI design, and frontend implementation. For this portfolio, I later revisited the screens in a <strong>retrospective 1440px UI/UX redesign in Figma</strong> (Sections 06 and 07) to refine layout hierarchy, visual consistency, and voice-state cues. Discovery relied on desk research and product exploration rather than formal user interviews, usability testing, or measured metrics.
         </p>
       </div>
 

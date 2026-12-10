@@ -73,7 +73,7 @@ const recruiterExplorations: WireframeScreen[] = [
       caption: 'Paper exploration grouping job inputs, interview settings, and optional AI tone pills above primary actions.',
     },
     missingNote:
-      'Digital low-fidelity wireframe unavailable in the project archive. Only the original paper sketch was saved before creating Section 07 (Final UI).',
+      'Original paper sketch only was archived for this screen before the Section 07 (Final UI) Figma redesign.',
   },
   {
     number: '03',
@@ -149,7 +149,7 @@ const candidateExplorations: WireframeScreen[] = [
       caption: 'Low-fidelity digital wireframe showing mic checks and clear preparation steps before voice capture begins.',
     },
     missingNote:
-      'Original paper sketch unavailable in the project archive (a previously misplaced live-interview sketch belongs to 06, Candidate Voice Interview: Live).',
+      'Digital wireframe only archived here (earlier voice-interview draft sketches belong to screen 06).',
   },
   {
     number: '06',
@@ -206,7 +206,7 @@ const candidateExplorations: WireframeScreen[] = [
       caption: 'Digital wireframe closing the session with a role summary card, submission message, and Back to Home link.',
     },
     missingNote:
-      'Original paper sketch unavailable in the project archive. Only the digital wireframe was saved before creating Section 07 (Final UI).',
+      'Digital wireframe only was archived before creating Section 07 (Final UI).',
   },
 ];
 
@@ -342,7 +342,7 @@ export function SketchesAndWireframesSection() {
   return (
     <CaseSection id="wireframing" number="05" title="Wireframing">
       <Paragraph>
-        Once the system and user flows were clear, I sketched rough layouts on paper first to decide what information belonged on each screen. Then I built digital low-fidelity wireframes in Figma to check desktop spacing, layout hierarchy, and how Recruiter and Candidate screens stay separate.
+        The paper sketches and low-fidelity wireframes below come from the original academic design pass, where I tested screen density and confirmed how Recruiter and Candidate screens needed to separate before moving into the retrospective Figma UI redesign (Section 07).
       </Paragraph>
 
       <div className="flex min-w-0 flex-col gap-12">

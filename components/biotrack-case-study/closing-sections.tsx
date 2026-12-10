@@ -3,7 +3,7 @@ import { CaseSection, JournalNote, Paragraph } from './primitives';
 
 export function DesignDecisionsSection() {
   return (
-    <CaseSection id="design-decisions" number="10" title="A few decisions behind the interface">
+    <CaseSection id="design-decisions" number="10" title="Key interface decisions">
       <div className="grid gap-4 md:grid-cols-2">
         {designDecisions.map((item) => (
           <div key={item.num} className="flex flex-col gap-2 border border-white/15 bg-[#221d19] p-5">
@@ -20,14 +20,16 @@ export function DesignDecisionsSection() {
 export function ContributionSection() {
   return (
     <CaseSection id="my-contribution" number="12" title="My actual contribution">
-      <JournalNote label="original academic project (to be confirmed)">
-        <p className="font-medium">[Confirm and add my actual responsibilities in the original academic project.]</p>
+      <JournalNote label="project origin & retrospective ux/ui scope">
+        <p className="font-medium">
+          BioTrack began as an academic team project. My exact original implementation responsibilities are not documented in the material available to me. The user flows, wireframes, high-fidelity screens and design system shown here were created later as a retrospective UX/UI exploration in Google Stitch.
+        </p>
       </JournalNote>
 
       <div className="border border-white/15 bg-[#221d19] p-5 md:p-6">
-        <p className="font-hand text-lg text-[#D9B7A5]">retrospective ui design note</p>
+        <p className="font-hand text-lg text-[#D9B7A5]">what this case study represents</p>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#d5cec5] md:text-base">
-          The BioTrack wireframes, high-fidelity screens, design system and flowcharts presented on this page were created in Google Stitch as a retrospective UI design exercise. They are not presented as my complete original academic implementation, and the driver QR scanning mobile interface is a proposed concept rather than an implemented application.
+          Rather than claiming original backend or full-stack ownership of every dashboard, this case study presents a retrospective UX/UI exploration in Google Stitch examining how role-separated interfaces can clarify handoffs—with the driver QR scanning screen kept strictly as a proposed mobile concept and all metrics, hospital details, and names marked as illustrative sample data.
         </p>
       </div>
     </CaseSection>

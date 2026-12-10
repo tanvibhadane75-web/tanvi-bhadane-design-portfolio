@@ -13,7 +13,9 @@ type QuickFact = {
 type EditorialCopy = {
   metaRight: string;
   intro: string;
+  problemLabel: string;
   problemNote: string;
+  highlightLabel: string;
   highlight: string;
   quickFacts: QuickFact[];
   visualBackingClass: string;
@@ -24,10 +26,12 @@ const editorialMeta: Record<string, EditorialCopy> = {
     metaRight: 'Academic Team Project · Fourth Year',
     intro:
       'A voice-based AI interview platform where recruiters set up first-round interviews and candidates speak with an AI interviewer in a calm room.',
+    problemLabel: 'screening challenge:',
     problemNote:
-      'Initial screening involves writing role-specific questions, coordinating calls, and tracking replies. Meanwhile, automated voice interviews can feel confusing when turn-taking is unclear.',
+      'Writing role-specific questions and tracking candidate calls takes repetitive back-and-forth, while voice interviews feel awkward if speaking turns are hidden.',
+    highlightLabel: 'my focus:',
     highlight:
-      'Designed two connected desktop journeys: a structured recruiter workspace and a focused live voice interview screen (later refined as a Figma redesign).',
+      'I worked on desk research, separate recruiter and candidate user flows, paper sketches, wireframes, a retrospective 1440px Figma design system, and frontend UI.',
     quickFacts: [
       { label: 'Role', value: 'UI/UX Designer & Researcher | Product Development' },
       { label: 'Team & Timeline', value: '4 Members · Fourth Year, Sem 1' },
@@ -40,10 +44,12 @@ const editorialMeta: Record<string, EditorialCopy> = {
     metaRight: 'Multi-Role LMS · Grades 4 to 9',
     intro:
       'A learning management platform for Classes 4 to 9, pairing a bright student study workspace with separate portals for teachers, institutions, and administrators.',
+    problemLabel: 'why four roles:',
     problemNote:
-      'School learning platforms serve young students, teachers, school coordinators, and admins at the same time, so generic enterprise tables feel overwhelming to students while overly simple tools hide teacher and admin controls.',
+      'School platforms serve young learners alongside teachers, schools, and admins, so each workspace needed different navigation density and colour cues.',
+    highlightLabel: 'what I built & designed:',
     highlight:
-      'Worked on UI design, user flow structure, and frontend development across public onboarding and role-based portal screens.',
+      'I focused on UI hierarchy, role-based user flows, public onboarding layouts, and interactive Next.js frontend screens as part of a collaborative build.',
     quickFacts: [
       { label: 'Role', value: 'UI Designer & Frontend Developer | User Flow Design' },
       { label: 'Platform Roles', value: 'Student, Teacher, Institution & Admin' },
@@ -53,17 +59,19 @@ const editorialMeta: Record<string, EditorialCopy> = {
     visualBackingClass: 'bg-[#ebe7f5]',
   },
   'biomedical-waste-management': {
-    metaRight: 'Academic Project & Retrospective Stitch Redesign',
+    metaRight: 'Academic Project & Retrospective Stitch Exploration',
     intro:
-      'A UX/UI design case study exploring how QR container identification, collection records and role-based interfaces can make biomedical waste tracking easier to monitor.',
+      'A UX/UI case study exploring how QR container identification, collection records and role-based interfaces can make biomedical waste tracking easier to follow.',
+    problemLabel: 'workflow issue:',
     problemNote:
-      'Manual tracking and limited visibility across collection stages make it harder for staff and administrators to follow container status or spot delayed pickups.',
+      'Manual logs make container status harder to trace across hospital wards, pickup drivers and administrators when a scheduled collection is delayed.',
+    highlightLabel: 'retrospective scope:',
     highlight:
-      'Created retrospective system/user flows, wireframes, high-fidelity screens and a design system in Google Stitch (original academic role to be confirmed).',
+      'Revisited this earlier academic team concept later in Google Stitch by creating system and user flows, 8 wireframes, 8 high-fidelity UI screens, and a design system.',
     quickFacts: [
       { label: 'Category', value: 'UX/UI Design Case Study' },
-      { label: 'My Role', value: 'Retrospective UX/UI in Stitch (Academic role TBC)' },
-      { label: 'Users', value: 'Hospital Staff, Drivers (Proposed) & Admins' },
+      { label: 'Scope', value: 'Retrospective UX/UI Exploration (Google Stitch)' },
+      { label: 'Users', value: 'Hospital Staff, Drivers (Proposed Mobile) & Admins' },
       { label: 'Tools', value: 'Google Stitch (UI, Flows & Design System)' },
     ],
     visualBackingClass: 'bg-[#e4ece2]',
@@ -180,7 +188,9 @@ function EditorialProjectRow({ project, index }: { project: Project; index: numb
   const meta = editorialMeta[project.slug] ?? {
     metaRight: project.timeline ?? 'Project',
     intro: project.description,
+    problemLabel: 'context:',
     problemNote: project.caseStudy.problem ?? '',
+    highlightLabel: 'contribution:',
     highlight: project.contribution,
     quickFacts: [
       { label: 'Role', value: project.caseStudy.role ?? project.contribution },
@@ -222,13 +232,13 @@ function EditorialProjectRow({ project, index }: { project: Project; index: numb
 
           {meta.problemNote ? (
             <p className="mt-3 text-sm leading-relaxed">
-              <span className="theme-accent font-hand text-base">the gap: </span>
+              <span className="theme-accent font-hand text-base">{meta.problemLabel} </span>
               {meta.problemNote}
             </p>
           ) : null}
 
           <p className="theme-divider mt-3 border-l-2 pl-3.5 text-sm leading-relaxed">
-            <span className="theme-accent font-hand text-base">my part: </span>
+            <span className="theme-accent font-hand text-base">{meta.highlightLabel} </span>
             {meta.highlight}
           </p>
 

@@ -1,14 +1,14 @@
 import { BulletList, CaseSection, CaseSubsection, Lead, Paragraph } from './primitives';
 
 const individualContributions = [
-  'Secondary research and product exploration across first-round recruiter screening and candidate voice workflows.',
+  'Desk research and product exploration across first-round recruiter screening and candidate voice workflows.',
   'System entry flow, separate recruiter and candidate user flows, paper sketches, and low-fidelity digital wireframes.',
   'Visual design system (typography scale, status tokens, reusable UI components) and all 7 retrospective 1440px Figma screens.',
   'Frontend UI implementation in Next.js, React, and TypeScript, working alongside teammates to connect screens during development.',
 ];
 
 const teamDistinction = [
-  'My design & development contribution (UI/UX Designer & Researcher | Product Development): Figma (wireframes, design system, 1440px UI redesign), system and user flows, secondary research, and frontend UI implementation in Next.js, React, and TypeScript.',
+  'My design & development contribution (UI/UX Designer & Researcher | Product Development): Figma (wireframes, design system, 1440px UI redesign), system and user flows, desk research, and frontend UI implementation in Next.js, React, and TypeScript.',
   'Overall project technology (handled by teammates): Backend APIs, Supabase and PostgreSQL database setup, and integrating the VAPI AI voice-agent pipeline.',
   'Shared team collaboration: Aligning user flows, interview states, prompt/feedback structure, and frontend integration across the four-member team.',
 ];
@@ -24,7 +24,7 @@ export function RoleSection() {
   return (
     <CaseSection id="my-contribution" number="11" title="My Contribution">
       <Lead>
-        My role on this four-member college project was UI/UX Designer &amp; Researcher | Product Development. I worked on user experience, secondary research, the design system, and frontend UI, while my teammates built the backend and AI voice infrastructure.
+        My role on this four-member college project was UI/UX Designer &amp; Researcher | Product Development. I worked on user experience, desk research, the design system, and frontend UI, while my teammates built the backend and AI voice infrastructure.
       </Lead>
 
       <CaseSubsection title="What I personally handled">
@@ -50,7 +50,7 @@ export function LearningSection() {
       </CaseSubsection>
       <CaseSubsection title="What I would validate and improve next">
         <Paragraph>
-          Because discovery relied on secondary research and product exploration rather than moderated testing, the natural next step would be running usability sessions with real recruiters and candidates. Watching people go through the pre-call mic check, live turn-taking bar, and feedback summary would show where any confusion remains so the screens can be refined from real feedback.
+          Because discovery relied on desk research and product exploration rather than moderated testing, the natural next step would be running usability sessions with real recruiters and candidates. Watching people go through the pre-call mic check, live turn-taking bar, and feedback summary would show where any confusion remains so the screens can be refined from real feedback.
         </Paragraph>
       </CaseSubsection>
       <p className="font-serif-display text-2xl text-[#f5efe5]">Designing this taught me how much clarity depends on small layout choices.</p>
