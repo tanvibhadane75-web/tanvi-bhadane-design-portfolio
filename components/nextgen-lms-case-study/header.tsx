@@ -7,7 +7,7 @@ import { useCaseStudyLightbox } from '@/components/ai-recruiting-case-study/imag
 
 const projectDetails = [
   { label: 'Project Type', value: 'Collaborative Multi-Role Web Platform' },
-  { label: 'Target Learners', value: 'School Students (Classes 4–9)' },
+  { label: 'Target Learners', value: 'School Students (Classes 4-9)' },
   { label: 'Platform Roles', value: 'Student, Teacher, Institution, Admin' },
   { label: 'My Role', value: 'UI Designer & Frontend Developer | User Flow Design' },
   { label: 'Frontend & UI Stack', value: 'Next.js 15, React, TypeScript, Tailwind CSS v4, shadcn/ui, Framer Motion, Recharts' },
@@ -30,9 +30,9 @@ const sectionLinks = [
 const heroPreview = {
   src: '/projects/nextgen-school-lms/01-landing-hero.png',
   alt: 'Live public landing hero screenshot of NextGen School showing navigation, Grades 4-9 badge, and primary call-to-action buttons',
-  title: '01 — NextGen School Public Landing Page',
+  title: '01. NextGen School Public Landing Page',
   caption:
-    'Live screenshot captured from lms-school-rust.vercel.app at 1440px desktop width — public discovery entry leading into role-based login and registration.',
+    'Live screenshot captured from lms-school-rust.vercel.app at 1440px desktop width, showing public onboarding entry into role-based login and registration.',
 };
 
 export function LmsCaseStudyHeader() {
@@ -43,10 +43,10 @@ export function LmsCaseStudyHeader() {
       <div className="flex flex-col gap-5">
         <p className="font-hand text-xl text-[#D9B7A5]">case file 02 · ui design, user flows &amp; frontend</p>
         <h1 className="font-serif-display text-5xl leading-tight text-[#f5efe5] md:text-7xl">
-          NextGen School – LMS
+          NextGen School (LMS)
         </h1>
         <p className="max-w-2xl text-lg leading-relaxed text-[#d5cec5]">
-          A multi-role learning management platform for Classes 4–9 — connecting playful video-based study, interactive quizzes, and verifiable certificates for students with structured management portals for teachers, institutions, and administrators.
+          A multi-role learning management platform for Classes 4 to 9, pairing video-based lessons, interactive quizzes, and verifiable certificates for students with separate management portals for teachers, institutions, and administrators.
         </p>
         <div className="flex flex-wrap items-center gap-6">
           <a
@@ -94,7 +94,7 @@ export function LmsCaseStudyHeader() {
           </span>
         </button>
         <figcaption className="font-hand text-xl text-[#e6c7a8]">
-          Live landing screen (lms-school-rust.vercel.app) — introducing NextGen School for Grades 4–9 and routing users into role-specific authentication.
+          Live landing screen (lms-school-rust.vercel.app), introducing NextGen School for Grades 4 to 9 and routing users into role-specific login or registration.
         </figcaption>
       </figure>
 

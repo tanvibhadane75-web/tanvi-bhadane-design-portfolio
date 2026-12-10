@@ -37,7 +37,7 @@ export async function GET() {
 function resumeLines(items: { title: string; place: string; detail: string; link?: string }[]) {
   const lines: [string, string][] = [];
   for (const item of items) {
-    lines.push([[item.title, item.place].filter(Boolean).join(' — '), item.detail], ['', '']);
+    lines.push([[item.title, item.place].filter(Boolean).join(', '), item.detail], ['', '']);
     if (item.link) lines.push([item.link, ''], ['', '']);
   }
   return lines;

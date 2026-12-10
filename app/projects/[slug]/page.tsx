@@ -16,12 +16,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = findProject(slug);
-  if (!project) return { title: 'Project not found — Tanvi Bhadane' };
+  if (!project) return { title: 'Project not found | Tanvi Bhadane' };
 
   return {
-    title: `${project.title} — Tanvi Bhadane`,
+    title: `${project.title} | Tanvi Bhadane`,
     description: project.description,
-    openGraph: { title: `${project.title} — Tanvi Bhadane`, description: project.description, type: 'article' },
+    openGraph: { title: `${project.title} | Tanvi Bhadane`, description: project.description, type: 'article' },
   };
 }
 

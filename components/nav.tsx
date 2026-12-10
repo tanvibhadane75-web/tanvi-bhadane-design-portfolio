@@ -47,7 +47,7 @@ export function Nav() {
           className="site-nav-brand font-hand text-2xl leading-none transition-transform duration-300 hover:-rotate-2"
         >
           {profile.name}
-          <span className="sr-only"> — home</span>
+          <span className="sr-only"> home</span>
         </Link>
 
         <div className="flex items-center gap-2.5 md:hidden">

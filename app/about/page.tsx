@@ -13,9 +13,9 @@ import { ConnectFooter } from '@/components/connect-footer';
 import { RevealInit } from '@/hooks/use-reveal';
 
 export const metadata: Metadata = {
-  title: 'About — Tanvi Bhadane',
+  title: 'About | Tanvi Bhadane',
   description:
-    'The story, education, internships, toolkit, personal interests, and wish jar of Tanvi Bhadane.',
+    'My background, education, internships, tools, personal interests, and wish jar.',
 };
 
 export default function AboutPage() {

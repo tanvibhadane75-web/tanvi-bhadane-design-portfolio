@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { AiRecruitingCaseStudy } from '@/components/ai-recruiting-case-study';
 
-const title = 'AI Recruiter Voice Agent — Tanvi Bhadane';
+const title = 'AI Recruiter Voice Agent | Tanvi Bhadane';
 const description =
-  'Exploring a smarter way to approach initial candidate screening through AI-powered voice interviews.';
+  'A case study on designing initial candidate screening through voice-based AI interviews for recruiters and candidates.';
 
 export const metadata: Metadata = {
   title,

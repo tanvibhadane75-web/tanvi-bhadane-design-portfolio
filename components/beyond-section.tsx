@@ -159,7 +159,7 @@ export function BeyondSection() {
     <section id="beyond" className="scroll-mt-24 border-y border-white/15 px-5 py-20 md:px-8 md:py-24">
       <div className="mx-auto max-w-6xl">
         <header className="reveal">
-          <SectionLabel>chapter six — beyond the screen</SectionLabel>
+          <SectionLabel>chapter six: beyond the screen</SectionLabel>
           <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">{beyond.heading}</h2>
           <p className="mt-3 max-w-2xl leading-relaxed text-[#625c55]">{beyond.subtitle}</p>
         </header>
@@ -167,7 +167,7 @@ export function BeyondSection() {
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <article className="paper-card paper-edge reveal relative p-6 md:p-8">
             <span className="tape tape-pink -top-3 left-10 -rotate-2" aria-hidden="true" />
-            <InterestHeader icon={Music} label="01 — a little music" title="A Little Music" />
+            <InterestHeader icon={Music} label="01. a little music" title="A Little Music" />
             <p className="mt-4 leading-relaxed text-[#625c55]">I love singing, learning ukulele and finding little moments to enjoy music.</p>
             <p className="mt-4 font-hand text-xl text-[#8a5e4b]">Little joyful breaks. · A song for the in-between moments.</p>
             <div className="mt-7"><PhotoGrid indices={musicPhotoIndices} onOpen={openPhoto} layout="single" /></div>
@@ -175,13 +175,13 @@ export function BeyondSection() {
 
           <article className="paper-card paper-edge reveal relative bg-[#E9EFF6] p-6 md:p-8">
             <span className="paper-clip -right-2 -top-3" aria-hidden="true" />
-            <InterestHeader icon={BookOpen} label="02 — lost in stories" title="Lost in Stories" />
+            <InterestHeader icon={BookOpen} label="02. lost in stories" title="Lost in Stories" />
             <p className="mt-4 leading-relaxed text-[#4a443e]">Books, mythology and stories that make me curious about different worlds and perspectives.</p>
             <p className="mt-6 font-hand text-xl text-[#3d5a73]">{beyond.closing}</p>
           </article>
 
           <article className="paper-card paper-edge reveal relative bg-[#f2e4dc] p-6 md:col-span-2 md:p-9">
-            <InterestHeader icon={Sunrise} label="03 — chasing sunsets" title="Chasing Sunsets" />
+            <InterestHeader icon={Sunrise} label="03. chasing sunsets" title="Chasing Sunsets" />
             <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
               <p className="max-w-2xl leading-relaxed text-[#625c55]">I love pretty skies, sunrises, sunsets and capturing little moments through my camera.</p>
               <span className="font-hand text-lg text-[#8a5e4b]">sunrise · golden hour · last light</span>
@@ -194,7 +194,7 @@ export function BeyondSection() {
             <span className="tape -top-3 left-10 rotate-3" aria-hidden="true" />
             <div className="flex items-center gap-3">
               <span className="inline-block size-5 shrink-0 rounded-full bg-[#b5473a] shadow-inner" aria-hidden="true" />
-              <SectionLabel>04 — cricket mode</SectionLabel>
+              <SectionLabel>04. cricket mode</SectionLabel>
             </div>
             <h3 id="cricket-mode-title" className="mt-4 font-serif-display text-3xl text-[#34312f] md:text-4xl">Cricket Mode: On</h3>
             <p className="mt-4 leading-relaxed text-[#625c55]">Cricket is one of the things I genuinely enjoy watching. I watch cricket a lot, and I&apos;m a big fan of Rohit Sharma.</p>
@@ -204,8 +204,8 @@ export function BeyondSection() {
 
           <article className="paper-card paper-edge reveal relative bg-[#FFF3DF] p-6 md:col-span-2 md:p-9">
             <span className="tape tape-pink -top-3 right-10 rotate-2" aria-hidden="true" />
-            <InterestHeader icon={Palette} label="05 — a creative corner" title="A Creative Corner" />
-            <p className="mt-4 max-w-2xl leading-relaxed text-[#4a443e]">From making posters in college to playing around with Figma and Canva, I enjoy bringing ideas to life visually.</p>
+            <InterestHeader icon={Palette} label="05. a creative corner" title="A Creative Corner" />
+            <p className="mt-4 max-w-2xl leading-relaxed text-[#4a443e]">From making posters in college to playing around with Figma and Canva, I enjoy turning ideas into simple visuals.</p>
             <ul className="mt-6 flex flex-wrap gap-2" aria-label="Creative tools I enjoy">
               {['Posters', 'Figma', 'Canva'].map((tool) => (
                 <li key={tool} className="border border-[#34312f]/15 bg-[#fffaf1] px-3 py-1 font-hand text-lg text-[#34312f]">{tool}</li>

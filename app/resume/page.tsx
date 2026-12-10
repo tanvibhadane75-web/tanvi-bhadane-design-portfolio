@@ -6,7 +6,7 @@ import { RevealInit } from '@/hooks/use-reveal';
 import { profile } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Resume — Tanvi Bhadane',
+  title: 'Resume | Tanvi Bhadane',
   description:
     'Education, internships, achievements, extracurricular activities, and downloadable CV for Tanvi Bhadane.',
 };

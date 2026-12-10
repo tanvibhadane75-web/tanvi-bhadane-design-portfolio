@@ -6,9 +6,9 @@ import { BackToTop } from '@/components/sections';
 import { RevealInit } from '@/hooks/use-reveal';
 
 export const metadata: Metadata = {
-  title: 'Work — Tanvi Bhadane',
+  title: 'Work | Tanvi Bhadane',
   description:
-    'Selected projects across UI/UX design, product thinking, data analytics, and web development by Tanvi Bhadane.',
+    'Three projects I worked on across UI/UX design, product research, data, and web development.',
 };
 
 export default function WorkPage() {

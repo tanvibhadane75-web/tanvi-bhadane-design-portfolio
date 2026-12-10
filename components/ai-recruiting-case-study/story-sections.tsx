@@ -75,18 +75,18 @@ export function ProblemSection() {
   return (
     <CaseSection id="the-problem" number="02" title="Problem & Context">
       <Lead>
-        Early-stage hiring often bottlenecks at initial candidate screening — pulling recruiters into repetitive coordination while automated voice calls can feel opaque or unsettling for candidates.
+        Early-stage hiring often slows down at first-round screening. Recruiters spend hours on repetitive coordination, while automated voice calls can feel confusing for candidates.
       </Lead>
       <Paragraph>
         Through secondary research into first-round screening workflows, four recurring recruiter pain points stood out:
       </Paragraph>
       <BulletList items={screeningSteps} />
       <Paragraph>
-        On the candidate side, dropping applicants into an automated voice interface without hardware checks, clear turn indicators, or visible progress creates unnecessary hesitation before they even answer a question.
+        On the candidate side, dropping someone straight into an automated voice call without a microphone check, clear speaking cues, or visible progress creates unnecessary stress before they even answer a question.
       </Paragraph>
       <p className="max-w-3xl border-t border-white/15 pt-8 font-serif-display text-2xl leading-snug text-[#f5efe5]">
         <strong className="font-semibold text-[#E9D18E]">The design challenge: </strong>
-        How might we structure an AI Recruiter Voice Agent experience that streamlines interview creation and candidate review for recruiters while keeping the live voice interview calm and predictable for candidates?
+        How might we structure an AI Recruiter Voice Agent experience that streamlines interview setup and candidate review for recruiters while keeping the voice interview calm and easy to follow for candidates?
       </p>
     </CaseSection>
   );
@@ -96,7 +96,7 @@ export function ConceptSection() {
   return (
     <CaseSection id="understanding-the-users" number="03" title="Research & Understanding">
       <Lead>
-        Because formal user interviews and usability studies were outside project scope, I grounded design decisions by separating secondary research observations, product requirements, and design assumptions.
+        Because formal user interviews and usability studies were outside project scope, I grounded design choices by separating secondary research observations, product requirements, and design assumptions.
       </Lead>
 
       <div className="grid gap-4 md:grid-cols-3">
@@ -110,11 +110,11 @@ export function ConceptSection() {
 
       <CaseSubsection title="Translating findings into two distinct user goals">
         <Paragraph>
-          Connecting those observations directly to the product scope revealed that recruiters and candidates hold opposing needs around the same interview link — so each side deserved its own dedicated interface structure:
+          Looking at these observations made it clear that recruiters and candidates want very different things from the same interview link, so each side needed its own interface layout:
         </Paragraph>
         <div className="grid gap-6 md:grid-cols-2">
-          <ExperiencePanel tone="paper" title="Recruiters — needing oversight & speed" items={recruiterResponsibilities} />
-          <ExperiencePanel tone="night" title="Candidates — needing calm & clarity" items={candidateResponsibilities} />
+          <ExperiencePanel tone="paper" title="Recruiters: oversight and speed" items={recruiterResponsibilities} />
+          <ExperiencePanel tone="night" title="Candidates: calm and clarity" items={candidateResponsibilities} />
         </div>
       </CaseSubsection>
 

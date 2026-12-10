@@ -32,7 +32,7 @@ type Screen = {
 
 const recruiterScreens: Screen[] = [
   {
-    title: '01 — Recruiter Dashboard',
+    title: '01. Recruiter Dashboard',
     label: 'Recruiter Dashboard 1440px desktop UI',
     src: `${screenAssetBase}/01-recruiter-dashboard.png`,
     width: 1440,
@@ -40,11 +40,11 @@ const recruiterScreens: Screen[] = [
     formatTag: '1440px Desktop Screen',
     wireframeLink: 'From 01 sketch & wireframe → kept 240px nav, 4 KPIs, and table; added 7-day chart in redesign.',
     problemAddressed:
-      'Recruiters waste time switching screens just to check screening volume or spot pending candidates.',
+      'Recruiters waste time switching pages just to check screening volume or spot pending candidates.',
     designDecision:
-      'Grouped 4 KPI cards above a 7-day Weekly Interview Activity chart (illustrative sample data) and placed View Feedback / View Details / Send Reminder actions directly inside Recent Interviews rows.',
+      'Grouped 4 KPI cards above a 7-day Weekly Interview Activity chart (illustrative sample data) and placed View Feedback, View Details, and Send Reminder buttons directly inside Recent Interviews rows.',
     whatItEnables:
-      'Assess daily screening activity and act on candidate statuses from one landing screen.',
+      'Check daily screening activity and act on candidate statuses from one starting screen.',
     annotations: [
       {
         id: 1,
@@ -53,7 +53,7 @@ const recruiterScreens: Screen[] = [
         yPercent: 25,
         category: 'Navigation & Hierarchy',
         explanation:
-          'Persistent left rail separates core recruiter workflows (Dashboard, Create Interview, All Interviews, Profile) from the focused candidate screens.',
+          'Left sidebar anchors core recruiter views (Dashboard, Create Interview, All Interviews, Profile) separately from candidate screens.',
       },
       {
         id: 2,
@@ -62,7 +62,7 @@ const recruiterScreens: Screen[] = [
         yPercent: 41,
         category: 'Hierarchy',
         explanation:
-          'Top summary counters establish overall totals while the retrospective grouped bar chart surfaces completed vs. scheduled interviews across the week.',
+          'Top summary numbers show overall totals while the grouped bar chart compares completed and scheduled interviews across the week.',
       },
       {
         id: 3,
@@ -71,24 +71,24 @@ const recruiterScreens: Screen[] = [
         yPercent: 72,
         category: 'Interaction & Feedback',
         explanation:
-          'Semantic badges (Completed, Scheduled, Pending) sit beside tailored row actions so recruiters jump straight to feedback or reminders.',
+          'Color-coded badges (Completed, Scheduled, Pending) sit beside tailored row actions so recruiters jump straight to feedback or reminders.',
       },
     ],
   },
   {
-    title: '02 — Create Interview',
+    title: '02. Create Interview',
     label: 'Create Interview 1440px desktop UI',
     src: `${screenAssetBase}/02-create-interview.png`,
     width: 1440,
     height: 1046,
     formatTag: '1440px Desktop Screen',
-    wireframeLink: 'From 02 paper sketch → simplified question count, difficulty, and persona chips into Duration, Type, and live Sample Preview.',
+    wireframeLink: 'From 02 paper sketch → simplified question count, difficulty, and persona chips into Duration, Type, and Sample Preview.',
     problemAddressed:
-      'Long configuration forms slow setup down, yet recruiters want assurance that generated prompts fit the role.',
+      'Long configuration forms slow setup down, yet recruiters want to know generated prompts fit the role.',
     designDecision:
-      'Reduced setup inputs to Job Position, Job Description, Duration, and Interview Type pills above an inline AI-Generated Interview Questions preview card.',
+      'Trimmed inputs to Job Position, Job Description, Duration, and Interview Type pills above an inline AI-Generated Interview Questions preview card.',
     whatItEnables:
-      'Configure an interview quickly while checking prompt tone and relevance before generating.',
+      'Set up an interview quickly while checking prompt tone and relevance before generating.',
     annotations: [
       {
         id: 1,
@@ -97,7 +97,7 @@ const recruiterScreens: Screen[] = [
         yPercent: 49,
         category: 'Hierarchy',
         explanation:
-          'Segmented Technical, Behavioral, and Experience focus pills replace nested dropdowns so key parameters are scanned together.',
+          'Technical, Behavioral, and Experience pills keep choices visible together without nested dropdown menus.',
       },
       {
         id: 2,
@@ -106,7 +106,7 @@ const recruiterScreens: Screen[] = [
         yPercent: 73,
         category: 'Feedback',
         explanation:
-          'Category-tagged sample questions beneath the form confirm how inputs translate into voice prompts.',
+          'Category-tagged sample questions under the form confirm how role details translate into voice prompts.',
       },
       {
         id: 3,
@@ -115,24 +115,24 @@ const recruiterScreens: Screen[] = [
         yPercent: 93,
         category: 'Interaction',
         explanation:
-          'Pairs Cancel with #5C47C2 Generate Questions / Continue so the final commitment step is unmistakable.',
+          'Pairs Cancel with #5C47C2 Generate Questions / Continue so the final action stands out cleanly.',
       },
     ],
   },
   {
-    title: '03 — All Interviews',
+    title: '03. All Interviews',
     label: 'All Interviews 1440px desktop UI',
     src: `${screenAssetBase}/03-all-interviews.png`,
     width: 1440,
     height: 1024,
     formatTag: '1440px Desktop Screen',
-    wireframeLink: 'From 03 sketch & wireframe → retained dedicated directory and pagination; expanded Status filter with Type and Date filters.',
+    wireframeLink: 'From 03 sketch & wireframe → kept full table and pagination; added Type and Date filter dropdowns.',
     problemAddressed:
-      'Keeping every historical candidate record inside Dashboard creates clutter as applicant volume grows.',
+      'Showing every historical candidate record on Dashboard makes the home screen noisy as applicant volume grows.',
     designDecision:
-      'Separated the full paginated cohort table onto a dedicated view pairing keyword search with Status, Type, and Date dropdowns.',
+      'Moved the full paginated cohort table onto a separate directory page pairing search with Status, Type, and Date dropdowns.',
     whatItEnables:
-      'Keep the daily dashboard clean while filtering larger candidate pipelines in seconds.',
+      'Keep Dashboard clean while filtering larger candidate groups in seconds.',
     annotations: [
       {
         id: 1,
@@ -141,7 +141,7 @@ const recruiterScreens: Screen[] = [
         yPercent: 17,
         category: 'Navigation & Context',
         explanation:
-          'Consistent Total, Completed, Scheduled, and Pending totals keep recruiters oriented when switching from Dashboard.',
+          'Consistent Total, Completed, Scheduled, and Pending counters keep totals visible when switching from Dashboard.',
       },
       {
         id: 2,
@@ -150,7 +150,7 @@ const recruiterScreens: Screen[] = [
         yPercent: 30,
         category: 'Interaction',
         explanation:
-          'Search bar pairs with Status, Type, and Date dropdowns directly above column headers for quick cohort narrowing.',
+          'Search bar pairs with Status, Type, and Date filters right above column headers for quick narrowing.',
       },
       {
         id: 3,
@@ -159,24 +159,24 @@ const recruiterScreens: Screen[] = [
         yPercent: 81,
         category: 'Hierarchy',
         explanation:
-          'Uniform rows, status pills, and Previous / Next pagination support longer candidate lists cleanly.',
+          'Uniform rows, status pills, and Previous / Next pagination keep longer lists organized.',
       },
     ],
   },
   {
-    title: '04 — Interview Details & AI Feedback',
+    title: '04. Interview Details & AI Feedback',
     label: 'Interview Details & AI Feedback 1440px desktop UI',
     src: `${screenAssetBase}/04-interview-details-ai-feedback.png`,
     width: 1440,
     height: 1146,
     formatTag: '1440px Desktop Screen',
-    wireframeLink: 'From 04 sketch & wireframe → replaced placeholder lines and audio scrubber with Strengths/Improvement cards and Q&A highlights.',
+    wireframeLink: 'From 04 sketch & wireframe → replaced blank feedback lines and audio scrubber with Strengths/Improvement cards and Q&A highlights.',
     problemAddressed:
-      'Scrubbing raw interview audio or reading unstructured notes slows first-round candidate comparisons.',
+      'Listening end-to-end through raw audio or reading long text blocks slows first-round candidate comparisons.',
     designDecision:
-      'Structured evaluation top-down: candidate bar, 4 illustrative category score cards, side-by-side Strengths and Improvement cards, and timestamped Q&A highlights.',
+      'Ordered feedback top-down: candidate summary bar, 4 illustrative category score cards, side-by-side Strengths and Improvement cards, and timestamped Q&A highlights.',
     whatItEnables:
-      'Compare signals rapidly and scan key question responses without listening end-to-end first.',
+      'Compare signals faster and scan key answers without listening to the entire recording first.',
     annotations: [
       {
         id: 1,
@@ -185,7 +185,7 @@ const recruiterScreens: Screen[] = [
         yPercent: 33,
         category: 'Hierarchy & Feedback',
         explanation:
-          'Overall, Communication, Role Skills, and Problem-solving progress bars (labeled as sample data) give an instant baseline.',
+          'Overall, Communication, Role Skills, and Problem-solving bars (marked as sample data) give an immediate baseline.',
       },
       {
         id: 2,
@@ -194,7 +194,7 @@ const recruiterScreens: Screen[] = [
         yPercent: 59,
         category: 'Hierarchy',
         explanation:
-          'Green and amber bullet cards separate candidate strengths from improvement areas far more clearly than a single text block.',
+          'Green and amber bullet cards separate candidate strengths from improvement areas cleanly.',
       },
       {
         id: 3,
@@ -203,7 +203,7 @@ const recruiterScreens: Screen[] = [
         yPercent: 83,
         category: 'Navigation & Review',
         explanation:
-          'Individual prompts and response summaries carry timestamps (02:14, 11:40) for fast selective review.',
+          'Key prompts and response summaries carry timestamps (02:14, 11:40) for selective review.',
       },
     ],
   },
@@ -211,19 +211,19 @@ const recruiterScreens: Screen[] = [
 
 const candidateScreens: Screen[] = [
   {
-    title: '05 — Candidate Interview — Instructions',
+    title: '05. Candidate Interview: Instructions',
     label: 'Candidate Interview Instructions 1440px desktop UI',
     src: `${screenAssetBase}/05-candidate-interview-instructions.png`,
     width: 1440,
     height: 1024,
     formatTag: '1440px Desktop Screen',
-    wireframeLink: 'From 05 wireframe → excluded recruiter navigation and paired rules + mic-ready indicator beside standby AI card.',
+    wireframeLink: 'From 05 wireframe → excluded recruiter navigation and paired rules + mic-ready badge beside the standby AI card.',
     problemAddressed:
-      'Automated voice screens create anxiety when applicants cannot confirm microphone setup or what happens on launch.',
+      'Automated voice screens feel stressful when applicants cannot confirm mic setup or what happens right after clicking Start.',
     designDecision:
-      'Excluded recruiter navigation entirely and placed 4 short rules + a green mic-ready pill beside a standby AI Interviewer launch panel.',
+      'Left recruiter navigation out completely and placed 4 short rules plus a green mic-ready pill beside a standby AI Interviewer launch card.',
     whatItEnables:
-      'Verify audio readiness calmly and start the voice interview only when prepared.',
+      'Confirm audio readiness upfront and begin the interview only when ready.',
     annotations: [
       {
         id: 1,
@@ -232,7 +232,7 @@ const candidateScreens: Screen[] = [
         yPercent: 4,
         category: 'Navigation',
         explanation:
-          'Uses a single clean header showing Interview Progress: 0 of 5 with zero recruiter controls visible.',
+          'Uses one clean header showing Interview Progress: 0 of 5 with zero recruiter controls visible.',
       },
       {
         id: 2,
@@ -241,7 +241,7 @@ const candidateScreens: Screen[] = [
         yPercent: 58,
         category: 'Feedback',
         explanation:
-          'Replaces separate wireframe test buttons with clear preparation steps anchored by a green Microphone permission granted badge.',
+          'Replaces separate wireframe test buttons with clear preparation rules anchored by a green Microphone permission granted pill.',
       },
       {
         id: 3,
@@ -250,24 +250,24 @@ const candidateScreens: Screen[] = [
         yPercent: 66,
         category: 'Interaction',
         explanation:
-          'Previews AI Speaking: Standby, Your Turn: Waiting, and Mic On before clicking Start Interview.',
+          'Shows AI Speaking: Standby, Your Turn: Waiting, and Mic On before clicking Start Interview.',
       },
     ],
   },
   {
-    title: '06 — Candidate Voice Interview — Live',
+    title: '06. Candidate Voice Interview: Live',
     label: 'Candidate Voice Interview Live 1440px desktop UI',
     src: `${screenAssetBase}/06-candidate-voice-interview.png`,
     width: 1440,
     height: 1024,
     formatTag: '1440px Desktop Screen',
-    wireframeLink: 'From 06 sketches & wireframe → removed recruiter sidebar in sketch 06; added visible prompt text and turn dock in redesign.',
+    wireframeLink: 'From 06 sketches & wireframe → dropped recruiter sidebar in sketch 06; added visible prompt text and turn dock in redesign.',
     problemAddressed:
-      'Audio-only prompts leave candidates guessing which question is active or whether the system is speaking or listening.',
+      'Audio-only prompts leave candidates unsure which question is active or whether the AI is still speaking or waiting.',
     designDecision:
-      'Centered one written question card under the AI is speaking stage and added an explicit AI Speaking / Candidate Answering dock below.',
+      'Centered one written question card under the AI is speaking stage and added an explicit AI Speaking / Candidate Answering toggle dock below.',
     whatItEnables:
-      'Stay focused on one question at a time with clear visual turn-taking and microphone control.',
+      'Focus on one question at a time with clear visual turn-taking and microphone control.',
     annotations: [
       {
         id: 1,
@@ -276,7 +276,7 @@ const candidateScreens: Screen[] = [
         yPercent: 4,
         category: 'Feedback & Pacing',
         explanation:
-          'Shows Question 2 of 5 progress segments instead of an open countdown timer to keep pacing calmer.',
+          'Shows Question 2 of 5 progress segments instead of a ticking timer so pacing feels calmer.',
       },
       {
         id: 2,
@@ -285,7 +285,7 @@ const candidateScreens: Screen[] = [
         yPercent: 48,
         category: 'Hierarchy',
         explanation:
-          'Displays Sample Question 2 clearly inside the central card so candidates can reference the prompt while listening.',
+          'Displays Sample Question 2 clearly inside the center card so candidates can read along while listening.',
       },
       {
         id: 3,
@@ -299,19 +299,19 @@ const candidateScreens: Screen[] = [
     ],
   },
   {
-    title: '07 — Interview Completed',
+    title: '07. Interview Completed',
     label: 'Interview Completed 1440px desktop UI',
     src: `${screenAssetBase}/07-interview-completed.png`,
     width: 1440,
     height: 1024,
     formatTag: '1440px Desktop Screen',
-    wireframeLink: 'From 07 wireframe → kept centered summary layout; replaced generic Back to Home CTA with team review expectation notice.',
+    wireframeLink: 'From 07 wireframe → kept centered summary layout; replaced Back to Home button with a team review notice.',
     problemAddressed:
-      'Abruptly ending a voice call leaves candidates unsure whether answers submitted successfully or what comes next.',
+      'Abruptly ending a voice call leaves candidates wondering whether answers saved or what happens next.',
     designDecision:
-      'Anchored a centered completion card pairing 5 of 5 Completed header progress, role summary, and a plain-language next-steps notice.',
+      'Centered a clean confirmation card pairing 5 of 5 Completed progress, role summary, and a plain-language next-steps notice.',
     whatItEnables:
-      'Confirm session submission immediately with clear follow-up expectations.',
+      'Confirm session submission right away with clear follow-up expectations.',
     annotations: [
       {
         id: 1,
@@ -329,7 +329,7 @@ const candidateScreens: Screen[] = [
         yPercent: 52,
         category: 'Feedback',
         explanation:
-          'Green check badge, Candidate, Position, and Completed pill confirm submission clearly without extra navigation clutter.',
+          'Green checkmark, Candidate, Position, and Completed pill confirm submission cleanly with no extra clutter.',
       },
       {
         id: 3,
@@ -338,7 +338,7 @@ const candidateScreens: Screen[] = [
         yPercent: 71,
         category: 'Clarity',
         explanation:
-          'States clearly that the recruitment team will review responses and follow up on next steps.',
+          'States clearly that the recruitment team will review responses and reach out with next steps.',
       },
     ],
   },
@@ -399,7 +399,7 @@ function ScreenEntry({ screen, galleryIndex }: { screen: Screen; galleryIndex: n
             <span className="h-2.5 w-2.5 rounded-full bg-[#8a9a7b]" />
           </div>
           <span className="font-hand text-sm text-[#d5cec5]">
-            {screen.formatTag} · Select pins 1–{screen.annotations.length} to inspect callouts
+            {screen.formatTag} · Select pins 1 to {screen.annotations.length} to inspect callouts
           </span>
         </div>
 
@@ -504,7 +504,7 @@ export function HighFidelitySection() {
   return (
     <CaseSection id="final-ui" number="07" title="Final UI">
       <Paragraph>
-        These seven 1440px desktop screens bring together the mapped user flows, wireframe pivots, and visual system in my retrospective Figma redesign — separated cleanly into Recruiter Workspace screens (01–04) and Candidate Voice screens (05–07). Filter by journey or select pins 1–3 on any screen to inspect key hierarchy, navigation, interaction, and feedback choices.
+        These seven 1440px desktop screens bring together the user flows, wireframe updates, and visual system in my retrospective Figma redesign. They are split into Recruiter Workspace screens (01-04) and Candidate Voice screens (05-07). Filter by journey or select pins 1 to 3 on any screen to read the layout, navigation, and feedback choices.
       </Paragraph>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-y border-white/15 py-3.5">
@@ -512,8 +512,8 @@ export function HighFidelitySection() {
         <div role="group" aria-label="Filter final screens by user journey" className="flex flex-wrap gap-2">
           {[
             { id: 'all' as const, label: 'All 7 Screens' },
-            { id: 'recruiter' as const, label: 'Recruiter (01–04)' },
-            { id: 'candidate' as const, label: 'Candidate (05–07)' },
+            { id: 'recruiter' as const, label: 'Recruiter (01-04)' },
+            { id: 'candidate' as const, label: 'Candidate (05-07)' },
           ].map((tab) => {
             const isActive = journeyFilter === tab.id;
             return (
@@ -538,7 +538,7 @@ export function HighFidelitySection() {
       <div className="flex min-w-0 flex-col gap-14">
         {showRecruiter ? (
           <div className="flex min-w-0 flex-col gap-10">
-            <StickyNote>Recruiter Experience · 1440px Desktop (01–04)</StickyNote>
+            <StickyNote>Recruiter Experience · 1440px Desktop (01-04)</StickyNote>
             {recruiterScreens.map((screen, index) => (
               <ScreenEntry key={screen.title} screen={screen} galleryIndex={index} />
             ))}
@@ -547,7 +547,7 @@ export function HighFidelitySection() {
 
         {showCandidate ? (
           <div className="flex min-w-0 flex-col gap-10 bg-[#221d19] p-4 ring-1 ring-[#E9D18E]/25 sm:p-6 md:p-8">
-            <StickyNote>Candidate Experience · 1440px Desktop (05–07)</StickyNote>
+            <StickyNote>Candidate Experience · 1440px Desktop (05-07)</StickyNote>
             {candidateScreens.map((screen, index) => (
               <ScreenEntry key={screen.title} screen={screen} galleryIndex={recruiterScreens.length + index} />
             ))}
@@ -556,7 +556,7 @@ export function HighFidelitySection() {
       </div>
 
       <Paragraph>
-        Bringing both experiences together required close collaboration across design and engineering — separating what I owned directly from what our four-member team built together.
+        Building both experiences took close collaboration between design and engineering, with clear boundaries between what I owned and what our four-member team built together.
       </Paragraph>
     </CaseSection>
   );

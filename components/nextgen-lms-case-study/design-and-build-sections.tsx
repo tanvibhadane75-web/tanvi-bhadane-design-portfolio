@@ -8,7 +8,7 @@ const screenPlanningNotes = [
   },
   {
     surface: 'Student Study Flow (/courses · /[courseId] · /quizzes/[id])',
-    focus: 'Class-level grouping headers (Class 4–9), video player paired with module checklist, and distraction-reduced step-by-step MCQ quiz cards.',
+    focus: 'Class-level grouping headers (Class 4-9), video player paired with module checklist, and simple step-by-step MCQ quiz cards.',
   },
   {
     surface: 'Educator & Management Flows (/teacher · /institution · /admin)',
@@ -56,7 +56,7 @@ const designDecisions = [
       'In demos, shared school computers, or multi-account testing, immediately distinguishing Student (Violet/Pink), Teacher (Cyan/Blue), Institution (Amber/Orange), and Admin (Emerald/Teal) reduces role confusion across screens that share one layout shell.',
   },
   {
-    decision: 'Why courses are grouped by Class (Class 4–9) with search & filter controls',
+    decision: 'Why courses are grouped by Class (Class 4-9) with search & filter controls',
     rationale:
       'Younger learners respond better to explicit grade anchors ("Class 4", "Class 5" section headers) rather than filtering a flat catalogue by metadata tags alone.',
   },
@@ -85,7 +85,7 @@ export function LmsDesignAndBuildSections() {
     <>
       <CaseSection id="wireframes" number="05" title="Wireframes and Screen Planning">
         <Paragraph>
-          Screen planning focused on keeping shared structural patterns predictable across roles while letting each flow adapt its density to the task at hand — spacious and encouraging for public entry and student lessons, compact and scannable for approvals and analytics.
+          Screen planning focused on keeping shared layouts predictable across roles while adjusting page density to each task: spacious and encouraging for public entry and student lessons, compact and scannable for approvals and analytics.
         </Paragraph>
 
         <div className="grid gap-5 md:grid-cols-3">
@@ -103,11 +103,11 @@ export function LmsDesignAndBuildSections() {
           </Paragraph>
           <div className="grid gap-6 md:grid-cols-2">
             <ImagePlaceholder
-              label="Early user-flow sketch or low-fidelity Figma wireframe — Onboarding &amp; Student Workspace"
+              label="Early user-flow sketch or low-fidelity Figma wireframe: Onboarding &amp; Student Workspace"
               aspectClassName="aspect-[16/10]"
             />
             <ImagePlaceholder
-              label="Low-fidelity screen plan — Teacher Course Authoring &amp; Approval Queues"
+              label="Low-fidelity screen plan: Teacher Course Authoring &amp; Approval Queues"
               aspectClassName="aspect-[16/10]"
             />
           </div>
@@ -116,7 +116,7 @@ export function LmsDesignAndBuildSections() {
 
       <CaseSection id="ui-design" number="06" title="UI Design and Design Decisions">
         <Paragraph>
-          The visual language pairs rounded geometric readability (Nunito typography and generous `0.75rem` card radii) with an `oklch`-based light palette anchored in vibrant violet, bright cyan, warm amber, and emerald — giving school learners an inviting interface while coding each portal role clearly.
+          The visual style pairs rounded typography (Nunito and 0.75rem card radii) with an oklch light palette in violet, cyan, amber, and emerald, giving school learners an inviting interface while keeping each role easy to tell apart.
         </Paragraph>
 
         <CaseSubsection title="Verified colour tokens &amp; role palette system">

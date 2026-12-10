@@ -35,9 +35,9 @@ const sectionLinks = [
 const heroPreview = {
   src: '/images/ai-recruiting/high-fidelity/01-recruiter-dashboard.png',
   alt: '1440px desktop Recruiter Dashboard screen from the AI Recruiter Voice Agent retrospective Figma redesign',
-  title: '01 — Recruiter Dashboard (1440px Desktop Redesign)',
+  title: '01. Recruiter Dashboard (1440px Desktop Redesign)',
   caption:
-    'Retrospective 1440px desktop UI redesign of the Recruiter Dashboard — click to inspect full screen.',
+    'Retrospective 1440px desktop UI redesign of the Recruiter Dashboard. Click to inspect the full screen.',
 };
 
 export function CaseStudyHeader() {
@@ -51,7 +51,7 @@ export function CaseStudyHeader() {
           AI Recruiter Voice Agent
         </h1>
         <p className="max-w-2xl text-lg leading-relaxed text-[#d5cec5]">
-          Exploring a calmer, more structured way to run initial candidate screening through voice-based AI interviews — connecting a recruiter workspace with a focused candidate interview flow.
+          Exploring a clearer way to handle initial candidate screening through voice-based AI interviews, connecting a recruiter workspace with a focused candidate interview flow.
         </p>
         <div className="flex flex-wrap items-center gap-4">
           <a
@@ -90,7 +90,7 @@ export function CaseStudyHeader() {
           </span>
         </button>
         <figcaption className="font-hand text-xl text-[#e6c7a8]">
-          Recruiter Dashboard (1440px desktop) — retrospective Figma UI/UX redesign.
+          Recruiter Dashboard (1440px desktop), from my retrospective Figma UI/UX redesign.
         </figcaption>
       </figure>
 
@@ -112,7 +112,7 @@ export function CaseStudyHeader() {
 
       <CaseSection id="overview" number="01" title="Project Overview">
         <Lead>
-          AI Recruiter Voice Agent began as a four-member academic team project in Fourth Year, Semester 1 — pairing a recruiter web workspace with a voice-guided screening room for job candidates.
+          AI Recruiter Voice Agent started as a four-member college project in my fourth year, pairing a web workspace for recruiters with a voice interview room for candidates.
         </Lead>
         <dl className="grid gap-x-8 gap-y-5 border-y border-white/15 py-7 sm:grid-cols-2 lg:grid-cols-3">
           {projectDetails.map((item) => (
@@ -123,9 +123,9 @@ export function CaseStudyHeader() {
           ))}
         </dl>
         <div className="case-note max-w-3xl bg-[#fffaf1] p-5 text-sm leading-relaxed text-[#4a4239] md:p-6">
-          <p className="font-hand text-xl !text-[#8a5e4b]">academic build &amp; retrospective portfolio redesign</p>
+          <p className="font-hand text-xl !text-[#8a5e4b]">academic build vs. retrospective portfolio redesign</p>
           <p className="mt-2">
-            During college, our four-member team built the working application with Next.js, Supabase, PostgreSQL, and VAPI AI, where I handled secondary research, user flows, wireframes, UI design, and frontend implementation. For this portfolio, I revisited the interface through a <strong>retrospective 1440px UI/UX redesign in Figma</strong> (Sections 06–07) to refine hierarchy, visual consistency, and voice-state clarity. Discovery relied on secondary research and product exploration rather than formal user interviews, usability testing, or measured outcomes.
+            During college, our four-member team built the working app with Next.js, Supabase, PostgreSQL, and VAPI AI. I handled secondary research, user flows, wireframes, UI design, and frontend implementation. For this portfolio, I later revisited the screens in a <strong>retrospective 1440px UI/UX redesign in Figma</strong> (Sections 06 and 07) to clean up layout hierarchy, visual consistency, and voice-state cues. Discovery relied on secondary research and product exploration rather than formal user interviews, usability testing, or measured metrics.
           </p>
         </div>
         <Paragraph>

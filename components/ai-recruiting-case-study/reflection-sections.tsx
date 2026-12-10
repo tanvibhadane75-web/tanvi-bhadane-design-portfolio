@@ -3,28 +3,28 @@ import { BulletList, CaseSection, CaseSubsection, Lead, Paragraph } from './prim
 const individualContributions = [
   'Secondary research and product exploration across first-round recruiter screening and candidate voice workflows.',
   'System entry flow, separate recruiter and candidate user flows, paper sketches, and low-fidelity digital wireframes.',
-  'Visual design system (typography scale, semantic status tokens, reusable UI components) and all 7 retrospective 1440px Figma screens.',
-  'Frontend UI implementation in Next.js, React, and TypeScript, collaborating with teammates to connect screens cleanly during development.',
+  'Visual design system (typography scale, status tokens, reusable UI components) and all 7 retrospective 1440px Figma screens.',
+  'Frontend UI implementation in Next.js, React, and TypeScript, working alongside teammates to connect screens during development.',
 ];
 
 const teamDistinction = [
-  'My design & development contribution (UI/UX Designer & Researcher | Product Development): Figma (wireframes, design system, 1440px UI redesign), system and user flows, secondary research, and frontend interface implementation in Next.js, React, and TypeScript.',
+  'My design & development contribution (UI/UX Designer & Researcher | Product Development): Figma (wireframes, design system, 1440px UI redesign), system and user flows, secondary research, and frontend UI implementation in Next.js, React, and TypeScript.',
   'Overall project technology (handled by teammates): Backend APIs, Supabase and PostgreSQL database setup, and integrating the VAPI AI voice-agent pipeline.',
-  'Shared team collaboration: Aligning user flows, interview state transitions, prompt/feedback structure, and frontend integration across the four-member team.',
+  'Shared team collaboration: Aligning user flows, interview states, prompt/feedback structure, and frontend integration across the four-member team.',
 ];
 
 const learnings = [
-  'Separating dual-sided products at the flow stage prevents structural rework later — removing the recruiter sidebar from candidate views kept live voice sessions focused and uncluttered.',
-  'Low-fidelity sketches and wireframes surfaced crowded setup options (Create Interview) and generic feedback layouts (Interview Details) early before locking anything into high-fidelity UI.',
-  'Voice-driven screens require explicit visual state cues: pairing written prompt cards with AI Speaking / Candidate Answering toggles reduces ambiguity during audio turns.',
-  'Defining semantic status colors, contrast tokens, and consistent component patterns upfront keeps data-dense tables and calm candidate screens part of one cohesive product.',
+  'Separating dual-sided products at the flow stage avoids rework later. Removing the recruiter sidebar from candidate views kept live voice sessions focused and clean.',
+  'Low-fidelity sketches and wireframes helped me spot crowded setup fields (Create Interview) and generic feedback boxes (Interview Details) early before moving into high-fidelity UI.',
+  'Voice-driven screens need clear visual cues. Pairing written question cards with AI Speaking and Candidate Answering labels removes guesswork during audio turns.',
+  'Defining status colors, contrast tokens, and reusable components upfront helps data-heavy tables and simple candidate screens feel like one product.',
 ];
 
 export function RoleSection() {
   return (
     <CaseSection id="my-contribution" number="08" title="My Contribution">
       <Lead>
-        My role on this four-member academic project was UI/UX Designer &amp; Researcher | Product Development — owning the user experience, research, design system, and frontend UI while teammates built the backend and AI voice infrastructure.
+        My role on this four-member college project was UI/UX Designer &amp; Researcher | Product Development. I worked on user experience, secondary research, the design system, and frontend UI, while my teammates built the backend and AI voice infrastructure.
       </Lead>
 
       <CaseSubsection title="What I personally handled">
@@ -36,7 +36,7 @@ export function RoleSection() {
       </CaseSubsection>
 
       <Paragraph>
-        Stepping back from both the college build and the retrospective Figma redesign surfaced four practical lessons I would carry directly into future user testing.
+        Looking back at both the college build and the retrospective Figma redesign gave me four practical takeaways I would carry into user testing next.
       </Paragraph>
     </CaseSection>
   );
@@ -48,12 +48,12 @@ export function LearningSection() {
       <CaseSubsection title="What I learned">
         <BulletList items={learnings} />
       </CaseSubsection>
-      <CaseSubsection title="What I would validate &amp; improve next">
+      <CaseSubsection title="What I would validate and improve next">
         <Paragraph>
-          Because project discovery relied on secondary research and workflow exploration rather than moderated testing, the highest-value next step would be running usability sessions with real recruiters and candidates — testing whether the pre-call microphone check, live turn-taking dock, and structured feedback summaries support real interviews without confusion or hesitation, and iterating directly on their feedback.
+          Because discovery relied on secondary research and product exploration rather than moderated testing, the natural next step would be running usability sessions with real recruiters and candidates. Watching people go through the pre-call mic check, live turn-taking bar, and feedback summary would show where any confusion remains so the screens can be refined from real feedback.
         </Paragraph>
       </CaseSubsection>
-      <p className="font-serif-display text-2xl text-[#f5efe5]">Designing with purpose, one screen at a time.</p>
+      <p className="font-serif-display text-2xl text-[#f5efe5]">Designing this taught me how much clarity depends on small layout choices.</p>
     </CaseSection>
   );
 }

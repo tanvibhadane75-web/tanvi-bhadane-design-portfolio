@@ -23,11 +23,11 @@ const editorialMeta: Record<string, EditorialCopy> = {
   'ai-recruiting-agent': {
     metaRight: 'Academic Team Project · Fourth Year',
     intro:
-      'A voice-based AI interview platform exploring how recruiters can organise first-round screening while candidates move through a calm, predictable interview room.',
+      'A voice-based AI interview platform where recruiters set up first-round interviews and candidates speak with an AI interviewer in a calm room.',
     problemNote:
-      'Initial screening requires preparing role-specific questions, tracking responses, and coordinating calls—while candidates often face unclear voice turn-taking.',
+      'Initial screening involves writing role-specific questions, coordinating calls, and tracking replies. Meanwhile, automated voice interviews can feel confusing when turn-taking is unclear.',
     highlight:
-      'Designed two connected desktop journeys: a structured recruiter workspace and a guided live voice interview experience (refined as a retrospective Figma redesign).',
+      'Designed two connected desktop journeys: a structured recruiter workspace and a focused live voice interview screen (later refined as a Figma redesign).',
     quickFacts: [
       { label: 'Role', value: 'UI/UX Designer & Researcher | Product Development' },
       { label: 'Team & Timeline', value: '4 Members · Fourth Year, Sem 1' },
@@ -37,15 +37,15 @@ const editorialMeta: Record<string, EditorialCopy> = {
     visualBackingClass: 'bg-[#f3ece2]',
   },
   'nextgen-school-lms': {
-    metaRight: 'Multi-Role LMS · Grades 4–9',
+    metaRight: 'Multi-Role LMS · Grades 4 to 9',
     intro:
-      'A multi-role learning management platform designed for Classes 4–9, pairing a bright student study experience with dedicated workspaces for teachers, institutions, and administrators.',
+      'A learning management platform for Classes 4 to 9, pairing a bright student study workspace with separate portals for teachers, institutions, and administrators.',
     problemNote:
-      'K–9 learning platforms have to serve young learners, educators, school coordinators, and platform admins at the same time without cluttering everyday tasks behind generic screens.',
+      'School learning platforms serve young students, teachers, school coordinators, and admins at the same time, so generic enterprise tables feel overwhelming to students while overly simple tools hide teacher and admin controls.',
     highlight:
       'Worked on UI design, user flow structure, and frontend development across public onboarding and role-based portal screens.',
     quickFacts: [
-      { label: 'Role', value: 'UI Design, User Flows & Frontend Dev' },
+      { label: 'Role', value: 'UI Designer & Frontend Developer | User Flow Design' },
       { label: 'Platform Roles', value: 'Student, Teacher, Institution & Admin' },
       { label: 'Frontend Stack', value: 'Next.js 15, React, TypeScript, Tailwind, shadcn/ui' },
       { label: 'Live & Source', value: 'Deployed on Vercel · GitHub (LMS_School)' },
@@ -211,13 +211,13 @@ function EditorialProjectRow({ project, index }: { project: Project; index: numb
 
           {meta.problemNote ? (
             <p className="mt-3 text-sm leading-relaxed">
-              <span className="theme-accent font-hand text-base">the gap — </span>
+              <span className="theme-accent font-hand text-base">the gap: </span>
               {meta.problemNote}
             </p>
           ) : null}
 
           <p className="theme-divider mt-3 border-l-2 pl-3.5 text-sm leading-relaxed">
-            <span className="theme-accent font-hand text-base">my part — </span>
+            <span className="theme-accent font-hand text-base">my part: </span>
             {meta.highlight}
           </p>
 
@@ -235,7 +235,7 @@ function EditorialProjectRow({ project, index }: { project: Project; index: numb
               aria-expanded={expanded}
               className="theme-panel theme-divider inline-flex min-h-11 items-center border px-4 py-2.5 text-sm font-medium transition-colors hover:border-[#8a5e4b]"
             >
-              {expanded ? '– Hide details' : '+ Quick details'}
+              {expanded ? '- Hide details' : '+ Quick details'}
             </button>
 
             {project.link ? (

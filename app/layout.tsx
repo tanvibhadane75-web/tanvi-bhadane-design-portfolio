@@ -8,14 +8,14 @@ const serif = Playfair_Display({ subsets: ['latin'], variable: '--font-serif' })
 const hand = Caveat({ subsets: ['latin'], variable: '--font-hand' });
 
 export const metadata: Metadata = {
-  title: 'Tanvi Bhadane — A Little Journal of a Curious Mind',
+  title: 'Tanvi Bhadane | Design Journal & Portfolio',
   description:
-    'A scrapbook-style portfolio by Tanvi Bhadane — focused on UI/UX design, product design, and UX research, supported by technology and data.',
+    'A personal scrapbook-style portfolio by Tanvi Bhadane, focused on UI/UX design, product design, and UX research with a background in technology and data.',
   keywords: ['Tanvi Bhadane', 'UI/UX Design', 'Product Design', 'UX Research', 'portfolio', 'data analytics'],
   openGraph: {
-    title: 'Tanvi Bhadane — A Little Journal of a Curious Mind',
+    title: 'Tanvi Bhadane | Design Journal & Portfolio',
     description:
-      'Explore selected projects, case notes, creative interests and the person behind the work.',
+      'Selected projects, case notes, and personal interests from Tanvi Bhadane.',
     type: 'website',
   },
 };

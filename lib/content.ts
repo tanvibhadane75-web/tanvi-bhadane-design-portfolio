@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Tanvi Bhadane',
   firstName: 'Tanvi',
-  role: 'Engineering graduate — technology, data & design',
+  role: 'Engineering graduate focused on UI/UX design, data, and technology',
   email: 'tanvibhadane75@gmail.com',
   phone: '+91 9356933719',
   linkedin: 'https://www.linkedin.com/in/tanvi-bhadane-b22907293/',
@@ -14,7 +14,7 @@ export const hero = {
   intro: [
     "Hello, I'm Tanvi!",
     'An engineering graduate curious about people, products and design.',
-    'I like understanding why people do things the way they do, spotting little problems and figuring out how to make things work better. With a background in engineering, data analysis and web development, I\'m exploring UX/UI and product design — where curiosity meets problem-solving.',
+    'I like understanding why people do things the way they do, spotting small problems, and figuring out how to fix them. With a background in engineering, data analysis, and web development, I\'m exploring UX/UI and product design.',
   ],
   status:
     'Currently learning data analytics, exploring UI/UX and looking for opportunities to grow, create and learn.',
@@ -159,7 +159,7 @@ export const projects: Project[] = [
     coverImage: '/project-covers/ai-recruiting.png',
     caseStudy: {
       projectType: 'Academic Team Project',
-      duration: 'Fourth Year – Semester 1',
+      duration: 'Fourth Year, Semester 1',
       team: '4 Members',
       role: 'UI/UX Designer & Researcher | Product Development',
       problem: 'Recruiters spend time preparing first-round questions, arranging interviews and keeping track of candidate responses. The project explores how to make that first stage easier to organise.',
@@ -191,10 +191,10 @@ export const projects: Project[] = [
     slug: 'nextgen-school-lms',
     number: '02',
     category: 'UI Design & Frontend Development',
-    timeline: 'Web Platform · Grades 4–9',
-    title: 'NextGen School – Learning Management System (LMS)',
+    timeline: 'Web Platform · Grades 4-9',
+    title: 'NextGen School (LMS)',
     description:
-      'A multi-role K-9 learning management platform (Grades 4–9) with dedicated portals for Students, Teachers, Institutions, and Admins — covering video-led courses, quizzes, assignments, enrollment approvals, and PDF certificates.',
+      'A multi-role learning management platform for Classes 4 to 9 with separate portals for Students, Teachers, Institutions, and Admins, covering video courses, quizzes, assignments, enrollment approvals, and PDF certificates.',
     contribution:
       'UI Design, User Flow Design, and Frontend Development across public and role-based LMS screens.',
     tags: ['UI Design', 'User Flows', 'Next.js 15', 'TypeScript', 'Tailwind CSS', 'NextAuth'],
@@ -207,8 +207,8 @@ export const projects: Project[] = [
       projectType: 'Multi-Role Web Application',
       role: 'UI Designer & Frontend Developer | User Flow Design',
       problem:
-        'School learning platforms often struggle to balance playful engagement for younger learners (Grades 4–9) with structured course management, approvals, and progress visibility for teachers, institutions, and administrators.',
-      users: 'Four distinct roles: Students (Class 4–9), Teachers, Institutions, and Platform Admins.',
+        'School learning platforms need to keep lessons engaging for younger students (Grades 4 to 9) while giving teachers, schools, and admins clear tools to manage courses, approvals, and student progress.',
+      users: 'Four distinct roles: Students (Classes 4 to 9), Teachers, Institutions, and Platform Admins.',
       solution:
         'A role-aware web LMS built with Next.js App Router, Tailwind CSS, and NextAuth v5 that pairs an inviting public landing and OTP-verified onboarding flow with separate colour-coded workspaces per role.',
       workflow: [
@@ -276,7 +276,7 @@ export const archivedProjects: Project[] = [
     slug: 'campburger-food-ordering',
     number: '02',
     category: 'Mobile UI/UX Concept',
-    title: 'CampBurger – Food Ordering App',
+    title: 'CampBurger: Food Ordering App',
     description:
       'A mobile food-ordering concept focused on moving someone smoothly from browsing the menu to reviewing their cart and checking out.',
     contribution:
@@ -349,12 +349,12 @@ export const allProjects: Project[] = [...projects, ...archivedProjects];
 export const resume = {
   education: [
     {
-      title: 'B.Tech — Electronics & Telecommunication Engineering',
+      title: 'B.Tech in Electronics & Telecommunication Engineering',
       place: 'Vishwakarma Institute of Information Technology, Pune',
       detail: 'CGPA 8.03',
     },
     {
-      title: 'Diploma — Information Technology',
+      title: 'Diploma in Information Technology',
       place: 'Government Polytechnic, Nashik',
       detail: '',
     },
@@ -375,7 +375,7 @@ export const resume = {
 
 export const achievements = [
   {
-    title: '1st Prize — AGRITECH Conclave, VISHWACON 2024',
+    title: '1st Prize: AGRITECH Conclave, VISHWACON 2024',
     place: 'International Conference, VIT Pune',
     detail: 'Awarded for developing an IoT-based Smart Cow Management System using RFID and ESP8266 for real-time livestock monitoring.',
     link: 'https://drive.google.com/drive/folders/1tG0uOb93VRGdlj6I4SdWpd1Lzx9tUyIy',
@@ -386,14 +386,14 @@ export const achievements = [
 export const extracurricularActivities = [
   {
     title: 'Institute to Industry Connect (I2IC)',
-    place: 'Design Lead · Aug 2024 – Aug 2025',
+    place: 'Design Lead · Aug 2024 - Aug 2025',
     detail: '',
     link: 'https://drive.google.com/drive/folders/14wdhiFQqTvImUAysPUN7NcKWKJSci0D_',
     linkLabel: 'View certificate',
   },
   {
     title: 'National Service Scheme (NSS)',
-    place: 'Volunteer · Sep 2023 – Sep 2025',
+    place: 'Volunteer · Sep 2023 - Sep 2025',
     detail: '',
   },
   {
@@ -412,7 +412,7 @@ export const certifications = [
     platform: 'Coursera',
     issuedBy: 'Google',
     date: '2024',
-    note: 'understanding people, one screen at a time',
+    note: 'learning how people interact with screens',
     verifyLink: 'https://www.coursera.org/account/accomplishments/verify/OY504TN0FP3I?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course',
   },
 ];

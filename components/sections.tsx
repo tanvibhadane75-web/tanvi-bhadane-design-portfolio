@@ -115,7 +115,7 @@ function HeroStationery() {
 export function About() {
   const littleMoreCards = [
     { icon: Lightbulb, title: 'Always curious', text: 'I love asking questions, exploring ideas and figuring out why things work the way they do.', tone: 'note-yellow' },
-    { icon: Palette, title: 'A creative corner', text: 'From making posters in college to playing around with Figma and Canva, I enjoy bringing ideas to life visually.', tone: 'note-blue' },
+    { icon: Palette, title: 'A creative corner', text: 'From making posters in college to playing around with Figma and Canva, I enjoy turning ideas into simple visuals.', tone: 'note-blue' },
     { icon: Music, title: 'A little music', text: 'Singing, learning ukulele and finding little moments to enjoy music.', tone: 'note-pink' },
     { icon: Sunrise, title: 'Chasing sunsets', text: 'I love pretty skies, sunrises, sunsets and capturing little moments through my camera.', tone: 'note-lime' },
     { icon: BookOpen, title: 'Lost in stories', text: 'Books, mythology and stories that make me curious about different worlds and perspectives.', tone: 'note-terracotta' },
@@ -125,7 +125,7 @@ export function About() {
     <section id="about" className="grid-paper scroll-mt-24 px-5 py-24 md:px-8 md:py-32">
       <div className="mx-auto max-w-6xl">
         <header className="reveal is-visible relative">
-          <SectionLabel>chapter two — pages from my journal</SectionLabel>
+          <SectionLabel>chapter two: pages from my journal</SectionLabel>
           <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">A little more about me...</h2>
           <p className="mt-4 max-w-2xl leading-relaxed">
             The person behind the notes, the sketches and the things I make.
@@ -143,27 +143,27 @@ export function About() {
               <span className="tape tape-pink -top-3 left-10 -rotate-2" aria-hidden="true" />
               <span className="paper-clip -right-2 -top-3" aria-hidden="true" />
               <p className="font-hand text-lg text-[#8a5e4b]">a note about the path so far</p>
-              <h3 className="mt-2 font-serif-display text-2xl md:text-3xl">Design, technology and the joy of figuring things out.</h3>
+              <h3 className="mt-2 font-serif-display text-2xl md:text-3xl">Design, technology and figuring things out.</h3>
 
               <div className="mt-6 space-y-5">
                 <div>
                   <h4 className="font-serif-display text-lg text-[#34312f]">From engineering to curiosity</h4>
                   <p className="mt-1.5 text-sm leading-relaxed md:text-base">
-                    It started with building things. My engineering and IT studies gave me hands-on experience with code, while working on real features taught me that the hardest part is rarely the code — it is understanding what people are trying to do and why something feels confusing.
+                    It started with building things. My engineering and IT studies gave me hands-on experience with code, while working on real features taught me that the hardest part is rarely the code. It is understanding what people are trying to do and why something feels confusing.
                   </p>
                 </div>
 
                 <div>
                   <h4 className="font-serif-display text-lg text-[#34312f]">Discovering visual design</h4>
                   <p className="mt-1.5 text-sm leading-relaxed md:text-base">
-                    During college clubs and leading poster and visual work as Design Head at I2IC, I became curious about <em className="font-medium text-[#8a5e4b]">colours, layouts and visual storytelling</em> — how thoughtful design catches attention and communicates an idea clearly.
+                    During college clubs and leading poster and visual work as Design Head at I2IC, I became curious about <em className="font-medium text-[#8a5e4b]">colours, layouts and visual storytelling</em>: how thoughtful design catches attention and communicates an idea clearly.
                   </p>
                 </div>
 
                 <div>
                   <h4 className="font-serif-display text-lg text-[#34312f]">Data, people &amp; what&apos;s next</h4>
                   <p className="mt-1.5 text-sm leading-relaxed md:text-base">
-                    Analysing data and volunteering with NSS reinforced the same lesson: tools only work when they serve real people clearly. Now I&apos;m focused on <strong className="font-semibold text-[#34312f]">UI/UX design, product design, and UX research</strong> — combining <em className="font-medium text-[#8a5e4b]">curiosity about people</em> with my background in data and practical product building.
+                    Analysing data and volunteering with NSS reinforced the same lesson: tools only work when they serve real people clearly. Now I&apos;m focused on <strong className="font-semibold text-[#34312f]">UI/UX design, product design, and UX research</strong>, combining <em className="font-medium text-[#8a5e4b]">curiosity about people</em> with my background in data and practical product building.
                   </p>
                 </div>
               </div>
@@ -461,7 +461,7 @@ export function DreamWishJar() {
                   <button key={`${wish.id}-card`} type="button" onClick={(event) => { wishTriggerRef.current = event.currentTarget; setSelectedWish(wish); }} aria-label={`Read the wish for ${wish.destination}`} className={`sticky-note note-edge w-full p-5 text-left ${['note-pink', 'note-blue', 'note-orange', 'note-yellow'][index % 4]} ${index % 2 ? 'rotate-2' : '-rotate-1'} ${hasDevanagari ? 'wish-note-devanagari' : ''}`}>
                     <span className="block font-hand text-xl leading-tight" lang={containsDevanagari(wish.destination) ? 'hi' : undefined}>{wish.destination}</span>
                     <span className="mt-2 block text-sm text-neutral-700" lang={containsDevanagari(wish.message ?? '') ? 'hi' : undefined}>{wish.message ? `${wish.message.slice(0, 85)}${wish.message.length > 85 ? '…' : ''}` : 'A little dream, folded up and shared.'}</span>
-                    {wish.name ? <span className="mt-3 block font-hand text-base text-neutral-600" lang={containsDevanagari(wish.name) ? 'hi' : undefined}>— {wish.name}</span> : null}
+                    {wish.name ? <span className="mt-3 block font-hand text-base text-neutral-600" lang={containsDevanagari(wish.name) ? 'hi' : undefined}>from {wish.name}</span> : null}
                     <span className="mt-3 block text-xs uppercase tracking-widest text-neutral-500">open this note</span>
                   </button>
                 );
@@ -502,7 +502,7 @@ export function DreamWishJar() {
             <p className="font-hand text-lg text-[#8a8580]">a note from the jar</p>
             <h3 id="wish-dialog-title" lang={containsDevanagari(selectedWish.destination) ? 'hi' : undefined} className="mt-2 font-serif-display text-3xl text-neutral-900">{selectedWish.destination}</h3>
             {selectedWish.message ? <p lang={containsDevanagari(selectedWish.message) ? 'hi' : undefined} className="mt-5 whitespace-pre-wrap leading-relaxed text-neutral-700">{selectedWish.message}</p> : null}
-            <p lang={containsDevanagari(selectedWish.name) ? 'hi' : undefined} className="mt-6 font-hand text-xl text-neutral-600">{selectedWish.name ? `— ${selectedWish.name}` : 'A little anonymous wish.'}</p>
+            <p lang={containsDevanagari(selectedWish.name) ? 'hi' : undefined} className="mt-6 font-hand text-xl text-neutral-600">{selectedWish.name ? `From ${selectedWish.name}` : 'A little anonymous wish.'}</p>
             <button
               type="button"
               onClick={() => {
@@ -567,10 +567,10 @@ export function Skills() {
       <div className="mx-auto max-w-6xl">
         <div className="reveal flex flex-wrap items-end justify-between gap-4">
           <div>
-            <SectionLabel>chapter three — the toolkit</SectionLabel>
+            <SectionLabel>chapter three: the toolkit</SectionLabel>
             <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">Things in my creative toolbox.</h2>
           </div>
-          <p className="font-hand text-xl">no percentages, no bars — just honest lists</p>
+          <p className="font-hand text-xl">No percentages, no bars. Just honest lists.</p>
         </div>
 
         <div className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-2">
@@ -751,7 +751,7 @@ function CertificationsContent({ showHeader = false }: { showHeader?: boolean })
 
       {/* Closing note */}
       <p className="reveal mt-10 font-hand text-xl text-[#8a8580]">
-        Learning never stops — just the certificates do, sometimes. <span aria-hidden="true">✿</span>
+        Learning never stops, even when the certificates do. <span aria-hidden="true">✿</span>
       </p>
     </div>
   );
@@ -790,10 +790,10 @@ export function Projects() {
     <section id="projects" className="scroll-mt-24 border-t border-white/15 bg-[#fbf8f2] px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
         <div className="reveal max-w-2xl">
-          <SectionLabel>chapter one — selected work</SectionLabel>
+          <SectionLabel>chapter one: selected work</SectionLabel>
           <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">Selected Work</h2>
           <p className="mt-3 leading-relaxed text-neutral-600">
-            Four projects blending product thinking, UI/UX design, data, and web development — starting with my featured case study.
+            Three projects across UI/UX design, product research, data, and web development, starting with my featured case study.
           </p>
         </div>
 
@@ -844,7 +844,7 @@ function ProjectBody({ project, index }: { project: (typeof projects)[number]; i
       <h3 className="mt-3 font-serif-display text-2xl leading-snug text-neutral-900 md:text-3xl">{project.title}</h3>
       <p className="mt-3 text-sm leading-relaxed text-neutral-600 md:text-base">{project.description}</p>
       <p className="mt-3 border-l-2 border-[#e8dfd2]/40 pl-3.5 text-sm leading-relaxed text-neutral-500">
-        <span className="font-hand text-base text-[#D9B7A5]">my contribution — </span>
+        <span className="font-hand text-base text-[#D9B7A5]">my contribution: </span>
         {project.contribution}
       </p>
       <ul className="mt-4 flex flex-wrap gap-2" aria-label={`Tools used in ${project.title}`}>
@@ -953,7 +953,7 @@ export function ExperienceAndEducation() {
         <div>
           <div className="reveal flex flex-wrap items-end justify-between gap-6">
             <div>
-              <SectionLabel>chapter four — experience &amp; education</SectionLabel>
+              <SectionLabel>chapter four: experience &amp; education</SectionLabel>
               <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">Experience &amp; Education</h2>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -999,7 +999,7 @@ export function CertificationsAndLearning() {
         <div>
           <div className="reveal relative flex flex-wrap items-end justify-between gap-5">
             <div>
-              <SectionLabel>chapter five — certifications &amp; learning</SectionLabel>
+              <SectionLabel>chapter five: certifications &amp; learning</SectionLabel>
               <h2 className="mt-3 font-serif-display text-4xl md:text-5xl">Certifications &amp; Learning</h2>
               <p className="mt-3 font-hand text-xl text-[#8a8580]">Certifications, continuous study, and what I&apos;m exploring right now.</p>
             </div>
@@ -1027,7 +1027,7 @@ export function Resume() {
       <div className="mx-auto max-w-5xl">
         <div className="reveal flex flex-wrap items-end justify-between gap-6">
           <div>
-            <SectionLabel>chapter four — on paper</SectionLabel>
+            <SectionLabel>chapter four: on paper</SectionLabel>
             <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">My journey, so far</h2>
           </div>
           <div className="flex flex-wrap gap-3">

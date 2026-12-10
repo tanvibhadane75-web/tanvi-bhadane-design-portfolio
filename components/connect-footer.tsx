@@ -93,7 +93,7 @@ export function ConnectFooter() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 font-medium text-[#34312f] underline decoration-[#a9bbd0] underline-offset-4 transition-colors hover:text-[#3d5a73]"
                   >
-                    <span>LinkedIn — Tanvi Bhadane</span>
+                    <span>LinkedIn: Tanvi Bhadane</span>
                     <span aria-hidden="true">↗</span>
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
@@ -105,7 +105,7 @@ export function ConnectFooter() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 font-medium text-[#34312f] underline decoration-[#e9d18e] underline-offset-4 transition-colors hover:text-[#8a5e4b]"
                   >
-                    <span>GitHub — tanvibhadane75-web</span>
+                    <span>GitHub: tanvibhadane75-web</span>
                     <span aria-hidden="true">↗</span>
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>

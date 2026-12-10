@@ -224,7 +224,7 @@ export function VisualSystemSection() {
   return (
     <CaseSection id="design-system" number="06" title="Visual Design System">
       <Paragraph>
-        Moving from low-fidelity wireframes into high-fidelity UI highlighted a clear structural tension: recruiters needed scannable pipeline tables and status signals, while candidates needed a calm, non-intimidating voice interface. Rather than presenting static style sheets alone, the interactive system below documents the exact palette, Inter type hierarchy, 4px/8px spacing rhythm, component states, and `120ms ease-out` transitions behind the final screens.
+        Moving from wireframes into high-fidelity UI showed a clear contrast in what each user needed: recruiters needed clean tables and status labels, while candidates needed a calm voice screen. Below are the exact colors, Inter type sizes, 4px/8px spacing, component states, and 120ms ease-out transitions behind the final screens.
       </Paragraph>
 
       {/* 1. Documented Color Palette */}
@@ -298,7 +298,7 @@ export function VisualSystemSection() {
 
         <div className="border border-white/15 bg-[#221d19] p-4 sm:p-6">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
-            <span className="font-hand text-lg text-[#e6c7a8]">Inter · 36px → 12px documented scale</span>
+            <span className="font-hand text-lg text-[#e6c7a8]">Inter: 36px down to 12px documented scale</span>
             <div role="group" aria-label="Switch typography context" className="inline-flex border border-white/15 p-1">
               <button
                 type="button"
@@ -354,7 +354,7 @@ export function VisualSystemSection() {
       {/* 3. Spacing, Radius & Layout Shells */}
       <CaseSubsection title="3. Spacing Rhythm (4px / 8px) &amp; Dual Layout Shells">
         <Paragraph>
-          Consistent `4px`/`8px` increments (`4px`, `8px`, `16px`, `24px`, `32px`) govern padding, card gutters, and outer page margins alongside a `6px–16px` radius scale. Recruiter pages anchor inside a fixed `240px` sidebar shell, whereas Candidate screens drop sidebar chrome into a centered `max-w-5xl` container.
+          Consistent 4px and 8px increments (4px, 8px, 16px, 24px, 32px) control padding, card gaps, and outer page margins alongside a 6px to 16px corner-radius scale. Recruiter pages sit inside a fixed 240px sidebar shell, while Candidate screens drop the sidebar for a centered max-w-5xl container.
         </Paragraph>
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -428,7 +428,7 @@ export function VisualSystemSection() {
       {/* 4. Interactive Documented Components & 120ms Ease-Out Motion */}
       <CaseSubsection title="4. Documented UI Components &amp; 120ms Ease-Out States">
         <Paragraph>
-          Inspect the components documented on the source boards (`components.png`, `brand-assets.png`, `design-system.png`) — including button states, segmented interview-type pills, voice-turn cues, and the filterable interview table. All interactive controls use the documented `120ms ease-out` transition timing.
+          Try the components documented on the source boards (components.png, brand-assets.png, design-system.png), including button states, interview-type pills, voice-turn cues, and the filterable interview table. Interactive controls use a 120ms ease-out transition.
         </Paragraph>
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -498,7 +498,7 @@ export function VisualSystemSection() {
               </button>
             </div>
             <p className="text-xs text-[#d5cec5]">
-              Active spec: <span className="font-mono text-[#E9D18E]">{buttonState}</span> — crisp state feedback in `120ms ease-out` with `40px` (`h-10`) minimum control height.
+              Active state: <span className="font-mono text-[#E9D18E]">{buttonState}</span>, using a 120ms ease-out transition and a 40px minimum control height.
             </p>
           </div>
 
@@ -665,7 +665,7 @@ export function VisualSystemSection() {
       {/* Preserved Original Design System Boards */}
       <CaseSubsection title="Original Figma System Boards (Click to Inspect)">
         <Paragraph>
-          The complete Brand Assets, Component Kit, and System boards below remain preserved in full resolution — click any board to inspect tokens, Material Symbols stroke rules, and layout diagrams in the lightbox.
+          The full Brand Assets, Component Kit, and System boards are preserved below. Click any board to view tokens, icons, and layout details at full size.
         </Paragraph>
         <div className="grid gap-6 md:grid-cols-3">
           {visualSystemGallery.map((board, index) => (

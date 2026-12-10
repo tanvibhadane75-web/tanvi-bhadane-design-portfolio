@@ -8,7 +8,7 @@ type RoleKey = 'student' | 'teacher' | 'institution' | 'admin';
 const requirementCards = [
   {
     number: '01',
-    title: 'Class-grouped learning (Classes 4–9)',
+    title: 'Class-grouped learning (Classes 4-9)',
     detail:
       'Students choose their class during signup and browse courses grouped cleanly by grade level (Class 4 through Class 9) instead of scrolling through one flat catalog.',
   },
@@ -45,14 +45,14 @@ const roleDefinitions: Record<
   }
 > = {
   student: {
-    label: 'Student (Grades 4–9)',
+    label: 'Student (Grades 4-9)',
     accentClass: 'bg-[#d8cdf5] text-[#2c2146]',
     badgeText: 'Violet → Pink theme',
     summary:
       'Focused on clarity and encouragement: students browse courses by class, track lesson completion, take timed quizzes, submit assignments, and download verifiable certificates.',
     navItems: ['Dashboard', 'My Courses', 'Quizzes', 'Assignments', 'Certificates'],
     flowSteps: [
-      'Register with Name, Email, optional Institute & Class (4–9)',
+      'Register with Name, Email, optional Institute & Class (4-9)',
       'Verify account via 6-digit email OTP',
       'Browse & request course enrollment',
       'Watch YouTube/video modules & mark completion',
@@ -70,7 +70,7 @@ const roleDefinitions: Record<
     navItems: ['Dashboard', 'My Courses', 'Create Course', 'Quizzes', 'Assignments', 'Enrollments'],
     flowSteps: [
       'Register as Teacher → verify OTP → await Admin approval',
-      'Create new course with target Class (4–9)',
+      'Create new course with target Class (4-9)',
       'Add video modules, quizzes & assignment briefs',
       'Review & approve or reject student enrollment requests',
       'Grade assignment submissions & track quiz results',
@@ -115,7 +115,7 @@ const onboardingFlowSteps = [
   {
     step: '01',
     title: 'Landing & Discovery (/)',
-    detail: 'Grades 4–9 messaging, 4 feature cards, platform highlights, and role-specific links into Login or Registration.',
+    detail: 'Grades 4-9 messaging, 4 feature cards, platform highlights, and role-specific links into Login or Registration.',
   },
   {
     step: '02',
@@ -142,14 +142,14 @@ export function LmsDiscoverySections() {
     <>
       <CaseSection id="problem" number="02" title="Problem and Project Context">
         <Lead>
-          A school LMS cannot behave like a generic enterprise portal — nor can it sacrifice teacher and admin control just to look playful.
+          A school LMS cannot behave like a dense enterprise dashboard, nor can it sacrifice teacher and admin controls just to look playful.
         </Lead>
         <Paragraph>
-          NextGen School was built as a collaborative web application serving school learners in Grades 4–9 alongside teachers, partner institutions, and platform administrators. Most learning tools either lean too heavily into dense enterprise tables that overwhelm younger learners, or simplify the experience to the point where educators and schools lose visibility over enrollments and approvals.
+          NextGen School was built as a collaborative web application serving school learners in Grades 4 to 9 alongside teachers, partner institutions, and platform administrators. Most learning tools either lean too heavily into dense tables that overwhelm younger students, or simplify things to the point where educators and schools lose track of enrollments and approvals.
         </Paragraph>
         <BulletList
           items={[
-            'Young students need clear visual hierarchy, encouraging feedback, and structured Class 4–9 course organization.',
+            'Young students need clear visual hierarchy, encouraging feedback, and structured Class 4-9 course organization.',
             'Teachers need straightforward workflows to publish modules, approve course enrollments, create quizzes, and grade assignments.',
             'Institutions need cohort progress and certificate visibility without managing individual classroom mechanics.',
             'Administrators need strict account and course approval gates separated from student and teacher flows.',

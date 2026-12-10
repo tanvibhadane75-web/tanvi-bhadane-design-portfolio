@@ -98,7 +98,7 @@ const flowTabs: Array<{
     label: 'Overall System Flow',
     summary:
       'System Entry Point branching into the Recruiter setup and review workflow (blue) and the Candidate voice interview journey (lavender).',
-    ariaLabel: 'AI Recruiter Voice Agent UX Flowchart — Overall System Flow',
+    ariaLabel: 'AI Recruiter Voice Agent UX Flowchart: Overall System Flow',
   },
   {
     id: 'recruiter',
@@ -106,7 +106,7 @@ const flowTabs: Array<{
     label: 'Recruiter User Flow',
     summary:
       'Recruiter journey from Start through Recruiter Dashboard, Create Interview, All Interviews, Select Interview, and Interview Details & AI Feedback.',
-    ariaLabel: 'AI Recruiter Voice Agent — Recruiter User Flow',
+    ariaLabel: 'AI Recruiter Voice Agent: Recruiter User Flow',
   },
   {
     id: 'candidate',
@@ -114,7 +114,7 @@ const flowTabs: Array<{
     label: 'Candidate User Flow',
     summary:
       'Candidate journey from Start through Interview Instructions, Start Voice Interview, Interact with AI Interviewer, and Interview Completed.',
-    ariaLabel: 'AI Recruiter Voice Agent — Candidate User Flow',
+    ariaLabel: 'AI Recruiter Voice Agent: Candidate User Flow',
   },
 ];
 
@@ -301,7 +301,7 @@ function DesktopHorizontalDiagram({
         <FlowSvgDefs arrowBlueId={arrowBlueId} arrowLavenderId={arrowLavenderId} shadowId={shadowId} />
         <rect x={0} y={0} width={1440} height={576} fill="#ffffff" />
 
-        <DiagramHeader title="AI Recruiter Voice Agent" subtitle="UX Flowchart — Recruiter & Candidate Journeys" width={1440} />
+        <DiagramHeader title="AI Recruiter Voice Agent" subtitle="UX Flowchart: Recruiter & Candidate Journeys" width={1440} />
 
         {/* Branching Connectors from System Entry Point */}
         <path
@@ -411,8 +411,8 @@ function DesktopHorizontalDiagram({
         title={isRecruiter ? 'Recruiter User Flow' : 'Candidate User Flow'}
         subtitle={
           isRecruiter
-            ? 'AI Recruiter Voice Agent — Interview Setup & AI Feedback Review'
-            : 'AI Recruiter Voice Agent — Voice Screening Experience'
+            ? 'AI Recruiter Voice Agent: Interview Setup & AI Feedback Review'
+            : 'AI Recruiter Voice Agent: Voice Screening Experience'
         }
         width={viewWidth}
       />
@@ -497,7 +497,7 @@ function MobileVerticalDiagram({
 
         <DiagramHeader
           title="AI Recruiter Voice Agent"
-          subtitle="UX Flowchart — Recruiter & Candidate Journeys"
+          subtitle="UX Flowchart: Recruiter & Candidate Journeys"
           width={width}
           titleSize={18}
           subtitleSize={12}
@@ -759,7 +759,7 @@ export function SystemUserFlowsDiagram() {
             />
           </div>
           <figcaption className="border-t border-[#f1f5f9] bg-[#f8fafc] px-4 py-2.5 font-hand text-base !text-[#475569]">
-            {currentTab.num} — {currentTab.label} (interactive digital SVG)
+            {currentTab.num}. {currentTab.label} (interactive digital SVG)
           </figcaption>
         </figure>
       </div>
