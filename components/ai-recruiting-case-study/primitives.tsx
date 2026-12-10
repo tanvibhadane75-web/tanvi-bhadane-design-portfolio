@@ -5,7 +5,7 @@ export function CaseSection({ id, number, title, children }: { id: string; numbe
     <section aria-labelledby={id} className="mt-24 min-w-0 border-t border-dashed border-white/20 pt-12 md:mt-28 md:pt-14">
       <div className="flex flex-col gap-3">
         <p className="font-hand text-2xl text-[#E9D18E]">{number}</p>
-        <h2 id={id} className="font-serif-display text-4xl leading-tight text-[#f5efe5] md:text-5xl">
+        <h2 id={id} className="scroll-mt-24 font-serif-display text-4xl leading-tight text-[#f5efe5] md:text-5xl">
           {title}
         </h2>
       </div>

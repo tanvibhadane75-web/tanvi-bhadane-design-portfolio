@@ -2,18 +2,22 @@
 
 import Link from 'next/link';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { StickyChapterNav } from '@/components/case-study/sticky-chapter-nav';
 import { CaseStudyLightboxProvider } from '@/components/ai-recruiting-case-study/image-lightbox';
 import { projects } from '@/lib/content';
+import { sectionNavLinks } from './data';
 import {
   HeroAndOverviewSection,
   OriginalContextSection,
   OverallSystemFlowSection,
+  OverviewSection,
   ProblemSection,
   ProposedApproachSection,
   UserFlowsSection,
 } from './overview-sections';
 import { HighFidelityUiSection, LowFidelityWireframesSection } from './screens-sections';
 import { DesignSystemSection } from './design-system-section';
+import { ExceptionsAndAccessibilitySection } from './scenarios-and-a11y-section';
 import { ContributionSection, DesignDecisionsSection, ReflectionSection } from './closing-sections';
 
 export function BiotrackCaseStudy() {
@@ -23,7 +27,7 @@ export function BiotrackCaseStudy() {
 
   return (
     <CaseStudyLightboxProvider>
-      <main className="case-file grid-paper min-h-svh overflow-x-hidden px-5 py-10 md:px-8 md:py-16">
+      <main className="case-file grid-paper min-h-svh overflow-x-clip px-5 py-10 md:px-8 md:py-16">
         <article className="mx-auto w-full min-w-0 max-w-5xl">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link href="/#work" className="font-hand text-xl text-[#e6c7a8] transition-colors hover:text-[#E9D18E]">
@@ -33,6 +37,8 @@ export function BiotrackCaseStudy() {
           </div>
 
           <HeroAndOverviewSection />
+          <StickyChapterNav sections={sectionNavLinks} label="BioTrack case study chapters" />
+          <OverviewSection />
           <OriginalContextSection />
           <ProblemSection />
           <ProposedApproachSection />
@@ -42,6 +48,7 @@ export function BiotrackCaseStudy() {
           <HighFidelityUiSection />
           <DesignSystemSection />
           <DesignDecisionsSection />
+          <ExceptionsAndAccessibilitySection />
           <ContributionSection />
           <ReflectionSection />
 

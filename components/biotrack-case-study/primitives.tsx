@@ -19,7 +19,7 @@ export function CaseSection({
     <section aria-labelledby={id} className="mt-20 min-w-0 border-t border-dashed border-white/20 pt-10 md:mt-24 md:pt-12">
       <div className="flex flex-col gap-2.5">
         <p className="font-hand text-2xl text-[#E9D18E]">{number}</p>
-        <h2 id={id} className="font-serif-display text-3xl leading-tight text-[#f5efe5] md:text-5xl">
+        <h2 id={id} className="scroll-mt-24 font-serif-display text-3xl leading-tight text-[#f5efe5] md:text-5xl">
           {title}
         </h2>
       </div>

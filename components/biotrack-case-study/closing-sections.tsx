@@ -19,7 +19,7 @@ export function DesignDecisionsSection() {
 
 export function ContributionSection() {
   return (
-    <CaseSection id="my-contribution" number="11" title="My actual contribution">
+    <CaseSection id="my-contribution" number="12" title="My actual contribution">
       <JournalNote label="original academic project (to be confirmed)">
         <p className="font-medium">[Confirm and add my actual responsibilities in the original academic project.]</p>
       </JournalNote>
@@ -36,7 +36,7 @@ export function ContributionSection() {
 
 export function ReflectionSection() {
   return (
-    <CaseSection id="reflection" number="12" title="Reflection and future improvements">
+    <CaseSection id="reflection" number="13" title="Reflection and future improvements">
       <div className="flex max-w-3xl flex-col gap-4">
         <Paragraph>
           Working through the different roles made me think about how much information each person actually needs. The hospital staff experience centres on registration and tracking, the driver concept keeps scanning as the main action, and the administrator experience brings management and reporting together.

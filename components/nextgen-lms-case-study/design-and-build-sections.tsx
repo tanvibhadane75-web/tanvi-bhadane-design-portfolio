@@ -1,3 +1,7 @@
+'use client';
+
+import { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { CaseSection, CaseSubsection, Paragraph, BulletList } from '@/components/ai-recruiting-case-study/primitives';
 
 const screenPlanningNotes = [
@@ -50,36 +54,62 @@ const colorTokens = [
 
 const designDecisions = [
   {
-    decision: 'Why four role-specific gradient themes instead of one neutral palette',
+    id: 'student-hierarchy',
+    decision: 'Why student interfaces use a more encouraging visual hierarchy',
+    tag: 'Learner Focus',
     rationale:
-      'In demos, shared school computers, or multi-account testing, immediately distinguishing Student (Violet/Pink), Teacher (Cyan/Blue), Institution (Amber/Orange), and Admin (Emerald/Teal) reduces role confusion across screens that share one layout shell.',
+      'Grade 4 to 9 students need clear visual entry points rather than heavy table headers. Using violet accent buttons, card spacing, XP/progress cues, and step-by-step quiz cards makes the next learning action obvious right away.',
+    tradeoff:
+      'Assumes visual encouragement cues help younger students follow lessons without distracting from course quizzes and deadlines.',
   },
   {
-    decision: 'Why courses are grouped by Class (Class 4-9) with search & filter controls',
+    id: 'distinct-role-identity',
+    decision: 'Why roles have distinct navigation and visual identity',
+    tag: 'Role Separation',
     rationale:
-      'Younger learners respond better to explicit grade anchors ("Class 4", "Class 5" section headers) rather than filtering a flat catalogue by metadata tags alone.',
+      'Across Student (Violet/Pink), Teacher (Cyan/Blue), Institution (Amber/Orange), and Admin (Emerald/Teal), shared DashboardLayout structure keeps ergonomics familiar while tailored navItems and color themes stop role overlap during demos or shared computer sessions.',
+    tradeoff:
+      'Requires keeping role navigation tables synchronized when adding new App Router subpages.',
   },
   {
-    decision: 'Why public discovery stops at Login / Register instead of an open catalog',
+    id: 'class-grouping',
+    decision: 'Why courses are grouped by class (Class 4-9)',
+    tag: 'Information Architecture',
     rationale:
-      'Because enrollments and institute affiliations are role- and class-gated, "Start Learning Now" and "Browse Courses" route straight into authentication while keeping core value legible on the landing page.',
+      'Younger learners think in terms of their school grade ("Class 5", "Class 8") first. Grouping catalog results under grade sections alongside search controls prevents students from scanning irrelevant classes.',
+    tradeoff:
+      'Cross-grade enrichment topics still need a single assigned class tag unless multi-class tagging is introduced later.',
   },
   {
-    decision: 'Why Teacher & Institution signups surface an approval notice upfront',
+    id: 'approval-gate',
+    decision: 'Why teacher and institution accounts have an approval state',
+    tag: 'Trust & Access Control',
     rationale:
-      'Hiding Class/Institute inputs and immediately showing "Note: Teacher and Institution accounts require admin approval" prevents failed expectations before users reach /pending-approval.',
+      'Separating signup behavior and routing teachers and partner institutions to /pending-approval prevents unverified accounts from publishing courses to school students, while surfacing the notice upfront avoids surprise after registration.',
+    tradeoff:
+      'Adds an administrative wait step between email OTP verification and first educator dashboard entry.',
+  },
+  {
+    id: 'progress-feedback',
+    decision: 'How forms, feedback and navigation communicate progress',
+    tag: 'Interaction Feedback',
+    rationale:
+      'From the 3-step signup + 6-digit OTP verification flow down to YouTube module completion toggles, assignment status badges (Graded, Pending Review, Overdue, Pending), and active sidebar states, every transition shows explicit status text rather than color alone.',
+    tradeoff:
+      'Still needs real classroom testing to verify whether OTP recovery and approval messages remain clear for younger students and non-technical staff.',
   },
 ];
 
 const frontendArchitecture = [
-  'App Router architecture with role-protected routes under /dashboard/student, /dashboard/teacher, /dashboard/institution, and /dashboard/admin enforced by NextAuth v5 middleware.',
-  'Reusable DashboardLayout component driving role navigation items (roleNavItems), mobile drawer transitions, user session menu, and role-scoped NotificationBell polling.',
-  'Form validation and multi-step onboarding (register → 6-digit email OTP verification → success state) plus forgot-password OTP recovery across account types.',
-  'Interactive learning UIs: YouTube embed URL normalization & module completion state, step-by-step MCQ quiz progress, assignment status badges (Graded, Pending Review, Overdue, Pending), and confetti milestones.',
-  'Recharts area, line, and bar charts for institution performance trends and admin analytics alongside @react-pdf/renderer certificate downloads and public /verify-certificate/[certNumber] lookup.',
+  'Frontend screen routing structured around /dashboard/student, /dashboard/teacher, /dashboard/institution, and /dashboard/admin (access protection connects to NextAuth v5 session & middleware from collaborative team engineering).',
+  'Reusable DashboardLayout component driving role navigation items (roleNavItems), mobile drawer transitions, user session menus, and role-scoped NotificationBell polling UI.',
+  'Form validation and multi-step onboarding (register → 6-digit email OTP verification → success state) plus forgot-password OTP recovery views across account types.',
+  'Interactive learning UIs: YouTube embed URL normalization & module completion state, step-by-step MCQ quiz progress, assignment status badges (Graded, Pending Review, Overdue, Pending), and completion milestone feedback.',
+  'Recharts area, line, and bar chart integrations alongside PDF certificate view triggers and public /verify-certificate/[certNumber] lookup presentation.',
 ];
 
 export function LmsDesignAndBuildSections() {
+  const [openDecisionId, setOpenDecisionId] = useState<string>(designDecisions[0].id);
   return (
     <>
       <CaseSection id="wireframes" number="05" title="Wireframes and Screen Planning">
@@ -124,14 +154,52 @@ export function LmsDesignAndBuildSections() {
           </div>
         </CaseSubsection>
 
-        <CaseSubsection title="Key UI &amp; UX reasoning">
-          <div className="grid gap-5 md:grid-cols-2">
-            {designDecisions.map((item) => (
-              <div key={item.decision} className="border border-white/15 bg-[#221d19] p-6">
-                <h4 className="font-serif-display text-2xl text-[#f5efe5]">{item.decision}</h4>
-                <p className="mt-3 text-sm leading-relaxed text-[#d5cec5]">{item.rationale}</p>
-              </div>
-            ))}
+        <CaseSubsection title="Key UI &amp; UX design decisions (expand any decision)">
+          <div className="flex flex-col gap-3">
+            {designDecisions.map((item, index) => {
+              const isOpen = openDecisionId === item.id;
+              const panelId = `lms-decision-${item.id}`;
+              return (
+                <div key={item.id} className="border border-white/15 bg-[#221d19]">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpenDecisionId(isOpen ? '' : item.id)}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D18E]"
+                  >
+                    <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+                      <span className="font-hand text-lg text-[#D9B7A5]">0{index + 1}.</span>
+                      <span className="font-serif-display text-xl text-[#f5efe5]">{item.decision}</span>
+                      <span className="w-fit border border-white/15 bg-[#2a2420] px-2.5 py-0.5 text-[11px] font-medium text-[#e6c7a8]">
+                        {item.tag}
+                      </span>
+                    </div>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`size-5 shrink-0 text-[#E9D18E] transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen ? (
+                    <div
+                      id={panelId}
+                      className="case-note grid gap-4 border-t border-white/15 bg-[#fffaf1] p-5 text-sm leading-relaxed text-[#4a4239] md:grid-cols-2"
+                    >
+                      <div>
+                        <p className="font-hand text-base !text-[#8a5e4b]">Design rationale</p>
+                        <p className="mt-1 !text-[#4a4239]">{item.rationale}</p>
+                      </div>
+                      <div>
+                        <p className="font-hand text-base !text-[#8a5e4b]">Tradeoff &amp; assumption</p>
+                        <p className="mt-1 !text-[#625c55]">{item.tradeoff}</p>
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
           </div>
         </CaseSubsection>
       </CaseSection>

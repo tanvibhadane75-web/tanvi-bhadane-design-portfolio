@@ -1,12 +1,22 @@
 import Link from 'next/link';
 import { projects } from '@/lib/content';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { StickyChapterNav } from '@/components/case-study/sticky-chapter-nav';
 import { CaseStudyLightboxProvider } from './image-lightbox';
-import { CaseStudyHeader } from './header';
+import {
+  CaseStudyHeader,
+  OverviewSection,
+  aiRecruitingChapterLinks,
+} from './header';
 import { ProblemSection, ConceptSection } from './story-sections';
 import { MappingSection, SketchesAndWireframesSection } from './journey-sections';
 import { VisualSystemSection } from './visual-system-section';
 import { HighFidelitySection } from './screens-section';
+import {
+  GuidedJourneysSection,
+  DesignDecisionsSection,
+  ResponsibleAiSection,
+} from './guided-journeys-section';
 import { RoleSection, LearningSection } from './reflection-sections';
 
 export function AiRecruitingCaseStudy() {
@@ -14,7 +24,7 @@ export function AiRecruitingCaseStudy() {
 
   return (
     <CaseStudyLightboxProvider>
-      <main className="case-file grid-paper min-h-svh overflow-x-hidden px-5 py-10 md:px-8 md:py-16">
+      <main className="case-file grid-paper min-h-svh overflow-x-clip px-5 py-10 md:px-8 md:py-16">
         <article className="mx-auto w-full min-w-0 max-w-5xl">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link href="/#work" className="font-hand text-xl text-[#e6c7a8] transition-colors hover:text-[#E9D18E]">
@@ -25,12 +35,21 @@ export function AiRecruitingCaseStudy() {
 
           <CaseStudyHeader />
 
+          <StickyChapterNav
+            sections={aiRecruitingChapterLinks}
+            label="AI Recruiter case study chapters"
+          />
+
+          <OverviewSection />
           <ProblemSection />
           <ConceptSection />
           <MappingSection />
           <SketchesAndWireframesSection />
           <VisualSystemSection />
           <HighFidelitySection />
+          <GuidedJourneysSection />
+          <DesignDecisionsSection />
+          <ResponsibleAiSection />
           <RoleSection />
           <LearningSection />
 

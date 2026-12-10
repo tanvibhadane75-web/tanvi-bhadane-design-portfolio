@@ -1,13 +1,16 @@
 'use client';
 
+import { useState, type KeyboardEvent } from 'react';
+import { ArrowRight } from 'lucide-react';
 import type { LightboxImage } from '@/components/ai-recruiting-case-study/image-lightbox';
 import {
   overallSystemFlow,
   problemPoints,
   projectOverviewFacts,
   roleCards,
-  sectionNavLinks,
+  systemMapRoles,
   userFlows,
+  type BioTrackRole,
 } from './data';
 import { CaseSection, CaseSubsection, JournalNote, Paragraph, ZoomableFigure } from './primitives';
 
@@ -69,39 +72,27 @@ export function HeroAndOverviewSection() {
         galleryIndex={0}
         priority
       />
-
-      <nav aria-label="Case study sections" className="border-y border-white/15 py-4">
-        <ul className="flex flex-wrap gap-2">
-          {sectionNavLinks.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                className="inline-flex items-center gap-1.5 border border-white/15 bg-[#221d19] px-3 py-1.5 text-xs tracking-wide text-[#e6c7a8] transition-colors hover:border-[#E9D18E] hover:text-[#E9D18E]"
-              >
-                <span className="font-hand text-sm text-[#E9D18E]">{item.num}</span>
-                <span>{item.label}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <section id="overview" aria-labelledby="overview-heading" className="pt-2">
-        <p className="font-hand text-2xl text-[#E9D18E]">01</p>
-        <h2 id="overview-heading" className="mt-2 font-serif-display text-3xl leading-tight text-[#f5efe5] md:text-4xl">
-          Project Information
-        </h2>
-
-        <dl className="mt-6 grid gap-x-8 gap-y-5 border-y border-white/15 py-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projectOverviewFacts.map((item) => (
-            <div key={item.label}>
-              <dt className="font-hand text-lg text-[#D9B7A5]">{item.label}</dt>
-              <dd className="mt-1 text-sm leading-relaxed text-[#f5efe5]">{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
     </header>
+  );
+}
+
+export function OverviewSection() {
+  return (
+    <section id="overview" aria-labelledby="overview-heading" className="mt-4 pt-2">
+      <p className="font-hand text-2xl text-[#E9D18E]">01</p>
+      <h2 id="overview-heading" className="scroll-mt-24 mt-2 font-serif-display text-3xl leading-tight text-[#f5efe5] md:text-4xl">
+        Project Information
+      </h2>
+
+      <dl className="mt-6 grid gap-x-8 gap-y-5 border-y border-white/15 py-6 sm:grid-cols-2 lg:grid-cols-3">
+        {projectOverviewFacts.map((item) => (
+          <div key={item.label}>
+            <dt className="font-hand text-lg text-[#D9B7A5]">{item.label}</dt>
+            <dd className="mt-1 text-sm leading-relaxed text-[#f5efe5]">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }
 
@@ -207,10 +198,43 @@ export function ProposedApproachSection() {
 }
 
 export function OverallSystemFlowSection() {
+  const [selectedRole, setSelectedRole] = useState<BioTrackRole>('hospital-staff');
+  const activeStage =
+    systemMapRoles.find((item) => item.id === selectedRole) ?? systemMapRoles[0];
+
+  const handleStageKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const idx = systemMapRoles.findIndex((item) => item.id === selectedRole);
+    if (idx === -1) return;
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      setSelectedRole(systemMapRoles[(idx + 1) % systemMapRoles.length].id);
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      setSelectedRole(
+        systemMapRoles[(idx - 1 + systemMapRoles.length) % systemMapRoles.length].id,
+      );
+    }
+  };
+
+  const activeStageGallery: LightboxImage[] = [
+    {
+      src: activeStage.flowSrc,
+      alt: activeStage.flowAlt,
+      title: activeStage.flowTitle,
+      caption: activeStage.mainTask,
+    },
+    {
+      src: activeStage.screenPreviewSrc,
+      alt: activeStage.screenPreviewAlt,
+      title: `${activeStage.roleTitle} Preview`,
+      caption: activeStage.designReasoning,
+    },
+  ];
+
   return (
     <CaseSection id="system-flow" number="05" title="How the different roles connect">
       <Paragraph>
-        The system flow connects container registration, QR scanning, collection records and administrative monitoring.
+        The system flow connects container registration, QR scanning, collection records and administrative monitoring across three handoff stages.
       </Paragraph>
 
       <div className="max-w-4xl">
@@ -224,6 +248,136 @@ export function OverallSystemFlowSection() {
           galleryIndex={0}
         />
       </div>
+
+      <CaseSubsection title="Interactive handoff map: Hospital Staff to Collection Driver to Administrator">
+        <Paragraph>
+          Select any stage in the waste handoff sequence to inspect that role&apos;s responsibility, primary task, user flow diagram, representative high-fidelity screen, and design reasoning.
+        </Paragraph>
+
+        <div className="flex flex-col gap-5 border border-white/15 bg-[#221d19] p-4 sm:p-6">
+          <div
+            role="tablist"
+            aria-label="BioTrack handoff chain roles"
+            onKeyDown={handleStageKeyDown}
+            className="flex flex-col gap-2 md:flex-row md:items-center"
+          >
+            {systemMapRoles.map((stage, index) => {
+              const isSelected = stage.id === activeStage.id;
+              return (
+                <div key={stage.id} className="flex flex-1 items-center gap-2">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setSelectedRole(stage.id)}
+                    className={`flex min-h-[60px] w-full flex-col items-start justify-center border px-4 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D18E] ${
+                      isSelected
+                        ? 'border-[#E9D18E] bg-[#E9D18E] !text-[#2b2620]'
+                        : 'border-white/15 bg-[#2a2420] text-[#f5efe5] hover:border-[#E9D18E]/60'
+                    }`}
+                  >
+                    <span
+                      className={`font-hand text-sm ${
+                        isSelected ? '!text-[#6b4836]' : 'text-[#D9B7A5]'
+                      }`}
+                    >
+                      {stage.stepNumber} · {stage.handoffStage}
+                    </span>
+                    <span className="mt-0.5 font-serif-display text-lg font-medium">
+                      {stage.roleTitle}
+                    </span>
+                  </button>
+                  {index < systemMapRoles.length - 1 ? (
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="hidden size-5 shrink-0 text-[#E9D18E] md:block"
+                    />
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+
+          <div
+            role="tabpanel"
+            className="case-note grid gap-6 border border-[#e2d9ce] bg-[#fffaf1] p-5 text-[#4a4239] md:grid-cols-12 md:p-6"
+          >
+            <div className="flex flex-col gap-4 md:col-span-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2d9ce] pb-3">
+                <div>
+                  <p className="font-hand text-lg !text-[#8a5e4b]">{activeStage.stepNumber}</p>
+                  <h4 className="font-serif-display text-2xl !text-[#221d19]">
+                    {activeStage.roleTitle}
+                  </h4>
+                </div>
+                {activeStage.isProposedMobile ? (
+                  <span className="border border-[#8a5e4b]/40 bg-[#f6f1e8] px-2.5 py-0.5 font-hand text-sm !text-[#8a5e4b]">
+                    Proposed Mobile Concept
+                  </span>
+                ) : null}
+              </div>
+
+              <div>
+                <p className="font-hand text-base !text-[#8a5e4b]">User responsibility</p>
+                <p className="mt-1 text-sm leading-relaxed !text-[#4a4239]">
+                  {activeStage.responsibility}
+                </p>
+              </div>
+              <div>
+                <p className="font-hand text-base !text-[#8a5e4b]">Main task</p>
+                <p className="mt-1 text-sm font-medium leading-relaxed !text-[#221d19]">
+                  {activeStage.mainTask}
+                </p>
+              </div>
+              <div>
+                <p className="font-hand text-base !text-[#8a5e4b]">Corresponding screens</p>
+                <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                  {activeStage.screenTitles.map((title) => (
+                    <li
+                      key={title}
+                      className="border border-[#d8cbbd] bg-white px-2.5 py-1 text-xs font-medium !text-[#221d19]"
+                    >
+                      {title}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="border-t border-[#e2d9ce] pt-3">
+                <p className="font-hand text-base !text-[#8a5e4b]">Design reasoning</p>
+                <p className="mt-1 text-sm leading-relaxed !text-[#4a4239]">
+                  {activeStage.designReasoning}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-4 md:col-span-6">
+              <ZoomableFigure
+                badge={activeStage.flowTitle}
+                src={activeStage.flowSrc}
+                alt={activeStage.flowAlt}
+                width={activeStage.flowWidth}
+                height={activeStage.flowHeight}
+                galleryItems={activeStageGallery}
+                galleryIndex={0}
+              />
+              <ZoomableFigure
+                badge={
+                  activeStage.isProposedMobile
+                    ? 'Screen Preview · Proposed Mobile Concept'
+                    : 'Screen Preview · High-Fi Concept'
+                }
+                src={activeStage.screenPreviewSrc}
+                alt={activeStage.screenPreviewAlt}
+                width={activeStage.screenPreviewWidth}
+                height={activeStage.screenPreviewHeight}
+                galleryItems={activeStageGallery}
+                galleryIndex={1}
+                isMobileScreen={activeStage.isProposedMobile}
+              />
+            </div>
+          </div>
+        </div>
+      </CaseSubsection>
     </CaseSection>
   );
 }

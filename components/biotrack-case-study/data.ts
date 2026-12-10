@@ -23,6 +23,7 @@ export type ScreenPair = {
   keyAction: string;
   layoutStructure: string;
   designReasoning: string;
+  whatChanged: string;
   lowFi: {
     src: string;
     alt: string;
@@ -61,14 +62,15 @@ export const sectionNavLinks = [
   { href: '#context', num: '02', label: 'Context' },
   { href: '#problem', num: '03', label: 'Problem' },
   { href: '#users', num: '04', label: 'Users' },
-  { href: '#system-flow', num: '05', label: 'System Flow' },
+  { href: '#system-flow', num: '05', label: 'System Map' },
   { href: '#user-flows', num: '06', label: 'User Flows' },
   { href: '#wireframes', num: '07', label: 'Wireframes' },
   { href: '#high-fidelity-ui', num: '08', label: 'High-Fi UI' },
   { href: '#design-system', num: '09', label: 'Design System' },
   { href: '#design-decisions', num: '10', label: 'Decisions' },
-  { href: '#my-contribution', num: '11', label: 'Contribution' },
-  { href: '#reflection', num: '12', label: 'Reflection' },
+  { href: '#exceptions', num: '11', label: 'Exceptions' },
+  { href: '#my-contribution', num: '12', label: 'Contribution' },
+  { href: '#reflection', num: '13', label: 'Reflection' },
 ];
 
 export const projectOverviewFacts = [
@@ -203,6 +205,7 @@ export const screenPairs: ScreenPair[] = [
     keyAction: 'Click + Register Container or search by container ID or ward.',
     layoutStructure: '240px staff sidebar beside 4 metric cards, a dedicated Collection Alerts block, and a searchable container status table.',
     designReasoning: 'Placing delayed pickup alerts right below the summary counters ensures overdue containers stand out before staff scroll through the full container table. In high-fidelity, colour-coded status pills separate Scheduled, In Transit, Collected and Disposed states at a glance.',
+    whatChanged: 'Added clinical teal navigation active states, alert border emphasis for the 2 illustrative delayed pickups, and distinct tinted status badges so scheduled and collected states separate without scanning row text.',
     lowFi: {
       src: `${IMG_BASE}/hospital-staff-dashboard-low.png`,
       alt: 'Low-fidelity wireframe of Hospital Staff Dashboard with sidebar navigation, four summary metric cards, collection alerts, and recent registered containers table',
@@ -230,6 +233,7 @@ export const screenPairs: ScreenPair[] = [
     keyAction: 'Assign QR Code & Register (or Clear Form).',
     layoutStructure: '12-column content grid split into an 8-column Waste Container Details form and a 4-column QR Code Assignment panel.',
     designReasoning: 'Keeping the QR preview beside the form instead of on a separate step lets staff verify the generated container ID (BT-2026-0413) and waste category while filling out facility, ward, weight and pickup time.',
+    whatChanged: 'Styled the right-hand QR preview panel with clinical teal framing, monospaced container ID typography (Source Code Pro), and clear primary vs. secondary form button contrast.',
     lowFi: {
       src: `${IMG_BASE}/container-registration-low.png`,
       alt: 'Low-fidelity wireframe of Container Registration placing the waste container details form on the left and the QR code assignment preview on the right',
@@ -258,6 +262,7 @@ export const screenPairs: ScreenPair[] = [
     keyAction: 'Scan QR Code to log the pickup event automatically.',
     layoutStructure: '390px single-column mobile layout with a proposed-concept banner, camera QR viewfinder, 48px primary Scan button and auto-logged confirmation card.',
     designReasoning: 'Desktop sidebars and multi-column tables were dropped for this proposed concept so a driver can scan a label with one tap. Once scanned, the confirmation card shows Container ID, Waste Category, Hospital Name and Collection Time automatically.',
+    whatChanged: 'Added On Duty status badge, crisp camera viewfinder corner guides, high-contrast 48px primary Scan button, and an auto-logged confirmation card keeping the Proposed Mobile Concept banner prominent.',
     lowFi: {
       src: `${IMG_BASE}/driver-scanning-low.png`,
       alt: 'Low-fidelity proposed mobile wireframe of Driver QR Scanner showing Proposed Mobile Concept banner, QR viewfinder box, Scan QR Code button, and auto-logged scan confirmation card',
@@ -286,6 +291,7 @@ export const screenPairs: ScreenPair[] = [
     keyAction: 'Review Alerts or jump directly to Hospital Management, Driver Management or Reports & Analytics.',
     layoutStructure: '5-link admin sidebar, 4 KPI cards, a 7:5 split between Collection Activity Overview and Collection Schedule, an alert banner, and Recent Collection Activity.',
     designReasoning: 'Groups daily oversight into one screen so administrators can compare weekly activity against upcoming pickups and see delayed alerts without jumping between separate management tabs.',
+    whatChanged: 'Replaced placeholder bar rectangles with a clinical teal weekly activity chart, elevated the Delayed Collections alert bar with semantic red borders, and styled monospaced collection timestamps.',
     lowFi: {
       src: `${IMG_BASE}/admin-dashboard-low.png`,
       alt: 'Low-fidelity wireframe of Admin Dashboard with five-link sidebar, four summary cards, weekly activity bar placeholder, collection schedule list, delayed alert bar, and recent collection activity table',
@@ -313,6 +319,7 @@ export const screenPairs: ScreenPair[] = [
     keyAction: 'Add Hospital or search existing hospital records.',
     layoutStructure: '8-column Registered Hospitals table with search and status badges paired beside a 4-column Add Hospital form.',
     designReasoning: 'Using the same 8:4 split pattern as Container Registration lets administrators check existing hospital locations and coordinator contacts while adding a new facility.',
+    whatChanged: 'Introduced Active and Pending status pills inside the directory table, clearer spacing inside the Add Hospital panel, and consistent clinical primary button hierarchy.',
     lowFi: {
       src: `${IMG_BASE}/hospital-management-low.png`,
       alt: 'Low-fidelity wireframe of Hospital Management with Registered Hospitals table on the left and Add Hospital form on the right',
@@ -340,6 +347,7 @@ export const screenPairs: ScreenPair[] = [
     keyAction: 'Assign Driver after selecting driver, hospital, collection days and pickup time.',
     layoutStructure: '8-column Collection Drivers and Assignments table alongside a 4-column Assign Driver to Hospital form.',
     designReasoning: 'Keeping driver contact details, current hospital assignments and pickup windows visible right next to the assignment form helps prevent overlapping schedules when updating routes.',
+    whatChanged: 'Grouped pickup schedules and driver contacts into clean scannable columns while highlighting the Assign Driver CTA and active sidebar navigation item.',
     lowFi: {
       src: `${IMG_BASE}/driver-management-low.png`,
       alt: 'Low-fidelity wireframe of Driver Management with Collection Drivers and Assignments table next to Assign Driver to Hospital form',
@@ -368,6 +376,7 @@ export const screenPairs: ScreenPair[] = [
     keyAction: 'Filter by Hospital, Waste Category or Date range to inspect matching records.',
     layoutStructure: 'Top 3-column filter bar (Hospital, Waste Category, Date), 3 summary metric cards, 2 category/status breakdowns, and a Collection Records table.',
     designReasoning: 'Orders the screen from broad filters down to individual container records, while marking the page clearly as illustrative sample data so placeholder totals are never confused with live metrics.',
+    whatChanged: 'Replaced wireframe chart boxes with waste-volume category bars and status distribution visuals, added an explicit Illustrative Sample Data badge, and styled filter dropdowns.',
     lowFi: {
       src: `${IMG_BASE}/reports-analytics-low.png`,
       alt: 'Low-fidelity wireframe of Reports and Analytics with hospital, waste category, and date filters, three summary cards, two chart placeholders, and Collection Records table',
@@ -395,6 +404,7 @@ export const screenPairs: ScreenPair[] = [
     keyAction: 'Search by user or role, or click Edit to update an account role.',
     layoutStructure: 'Single full-width searchable User Roles and Permissions table showing user name, colour-coded role pill, permission summary and Edit button.',
     designReasoning: 'Listing each user alongside plain-language permissions (such as Register Containers or Scan Container QR Codes) makes it easy for an administrator to audit who has access to each role view.',
+    whatChanged: 'Added semantic role badges for Staff, Driver and Manager accounts paired with concise plain-language permission text and clean Edit button affordances.',
     lowFi: {
       src: `${IMG_BASE}/access-control-low.png`,
       alt: 'Low-fidelity wireframe of Access Control showing User Roles and Permissions table for Staff, Driver, and Manager accounts with Edit actions',
@@ -518,4 +528,194 @@ export const layoutTokens = [
   { token: 'gutter-md', value: '16px', note: 'Grid gutters, table cells and mobile page padding' },
   { token: 'gutter-lg', value: '24px', note: 'Desktop page margins, sidebar and card padding' },
   { token: 'gutter-xl', value: '32px', note: 'Major section spacing' },
+];
+
+export type SystemMapRole = {
+  id: BioTrackRole;
+  stepNumber: string;
+  roleTitle: string;
+  handoffStage: string;
+  responsibility: string;
+  mainTask: string;
+  flowTitle: string;
+  flowSrc: string;
+  flowAlt: string;
+  flowWidth: number;
+  flowHeight: number;
+  screenTitles: string[];
+  screenPreviewSrc: string;
+  screenPreviewAlt: string;
+  screenPreviewWidth: number;
+  screenPreviewHeight: number;
+  isProposedMobile?: boolean;
+  designReasoning: string;
+};
+
+export const systemMapRoles: SystemMapRole[] = [
+  {
+    id: 'hospital-staff',
+    stepNumber: 'Stage 01',
+    roleTitle: 'Hospital Staff',
+    handoffStage: 'Originates container record & assigns QR',
+    responsibility:
+      'Register biomedical waste containers at the hospital ward or laboratory, check generated QR identifiers, and watch scheduled pickup alerts.',
+    mainTask: 'Enter waste details, verify the side-by-side QR assignment, and monitor pickup status on the staff dashboard.',
+    flowTitle: 'Flowchart 02: Hospital Staff Flow',
+    flowSrc: `${IMG_BASE}/hospital-staff-flow.png`,
+    flowAlt: 'Flowchart 02 Hospital Staff Flow showing dashboard to container registration, QR assignment, review confirmation loop, and dashboard return',
+    flowWidth: 1080,
+    flowHeight: 619,
+    screenTitles: ['01. Hospital Staff Dashboard', '02. Container Registration'],
+    screenPreviewSrc: `${IMG_BASE}/container-registration-high.png`,
+    screenPreviewAlt: 'High-fidelity Container Registration screen showing Hospital Facility, Waste Category, and live QR Code Assignment card',
+    screenPreviewWidth: 1280,
+    screenPreviewHeight: 1024,
+    designReasoning:
+      'Staff enter information once alongside a live QR preview and an explicit review step ("Details Correct?"), preventing downstream collection mismatches before a driver arrives.',
+  },
+  {
+    id: 'driver',
+    stepNumber: 'Stage 02',
+    roleTitle: 'Collection Driver',
+    handoffStage: 'Proposed mobile concept for pickup logging',
+    responsibility:
+      'Scan assigned QR labels physically during hospital waste pickup so collection time and handoff events are captured without retyping form data.',
+    mainTask: 'Open the proposed mobile scanner, aim at the container QR code, and confirm the auto-logged record.',
+    flowTitle: 'Flowchart 03: Driver Scanning Flow (Proposed Mobile Concept)',
+    flowSrc: `${IMG_BASE}/driver-scanning-flow.png`,
+    flowAlt: 'Flowchart 03 Driver Scanning Flow mapping camera scan to automatic container lookup and collection event recording',
+    flowWidth: 1080,
+    flowHeight: 418,
+    screenTitles: ['03. Driver QR Scanning (Proposed Mobile Concept)'],
+    screenPreviewSrc: `${IMG_BASE}/driver-scanning-high.png`,
+    screenPreviewAlt: 'High-fidelity proposed mobile concept for Driver QR Scanner showing viewfinder frame and Scan Confirmed card',
+    screenPreviewWidth: 390,
+    screenPreviewHeight: 884,
+    isProposedMobile: true,
+    designReasoning:
+      'Drops desktop sidebars and table inputs completely in favour of a 390px single-action camera viewfinder and confirmation card because field drivers operate one-handed during physical handoffs.',
+  },
+  {
+    id: 'admin',
+    stepNumber: 'Stage 03',
+    roleTitle: 'Administrator',
+    handoffStage: 'Audits network status, delays & access rules',
+    responsibility:
+      'Coordinate hospital onboarding, driver route schedules, collection analytics, delayed alerts, and user role permissions across the entire network.',
+    mainTask: 'Review daily operational alerts and branch cleanly into Hospital Management, Driver Management, Reports, or Access Control.',
+    flowTitle: 'Flowchart 04: Administrator Flow',
+    flowSrc: `${IMG_BASE}/administrator-flow.png`,
+    flowAlt: 'Flowchart 04 Administrator Flow branching from Admin Dashboard into Hospital Management, Driver Management, Reports and Analytics, and Access Control',
+    flowWidth: 1080,
+    flowHeight: 679,
+    screenTitles: [
+      '04. Admin Dashboard',
+      '05. Hospital Management',
+      '06. Driver Management',
+      '07. Reports & Analytics',
+      '08. Access Control',
+    ],
+    screenPreviewSrc: `${IMG_BASE}/admin-dashboard-high.png`,
+    screenPreviewAlt: 'High-fidelity Admin Dashboard showing hospital, driver, and collection summaries, alert banner, and recent activity table',
+    screenPreviewWidth: 1280,
+    screenPreviewHeight: 1024,
+    designReasoning:
+      'Branches five focused admin views from one hub so facility directories, driver schedules, filtered reports, and role permissions stay scannable without competing on a single cluttered page.',
+  },
+];
+
+export type ExceptionScenario = {
+  id: string;
+  title: string;
+  roleAffected: string;
+  trigger: string;
+  proposedInterfaceResponse: string;
+  recoveryAction: string;
+  auditTrailNote: string;
+};
+
+export const exceptionScenarios: ExceptionScenario[] = [
+  {
+    id: 'qr-unscannable',
+    title: 'QR code cannot be scanned',
+    roleAffected: 'Collection Driver (Proposed Mobile Concept)',
+    trigger: 'Wet, torn, or poorly lit QR label prevents the mobile camera viewfinder from decoding the container ID.',
+    proposedInterfaceResponse:
+      'Reveal a fallback "Enter Container ID manually" control below the 48px Scan button (using the printed Source Code Pro ID such as BT-2026-0412) and tag the event as Manual Entry.',
+    recoveryAction: 'Driver logs the ID manually and taps "Flag Damaged Label" so hospital staff see a reprint reminder.',
+    auditTrailNote: 'Distinguishes manual fallback entries from verified QR camera scans in Administrator Reports.',
+  },
+  {
+    id: 'details-mismatch',
+    title: 'Container details do not match',
+    roleAffected: 'Collection Driver & Hospital Staff',
+    trigger: 'Physical container waste type or weight differs from the registered record returned after scanning the QR code.',
+    proposedInterfaceResponse:
+      'Highlight conflicting fields beside a clear "Report Mismatch Before Pickup" option on the scan confirmation card instead of auto-confirming silently.',
+    recoveryAction: 'Driver records an exception note (category or seal discrepancy) which surfaces as an amber warning on Hospital Staff and Admin views.',
+    auditTrailNote: 'Preserves both the originally registered hospital record and the field discrepancy note without overwriting history.',
+  },
+  {
+    id: 'collection-delayed',
+    title: 'Collection is delayed',
+    roleAffected: 'Hospital Staff & Administrator',
+    trigger: 'A container scheduled for pickup passes its collection window without a recorded driver scan.',
+    proposedInterfaceResponse:
+      'Elevate the container into the top Collection Alerts banner paired with a red Delayed badge, elapsed delay duration, and high-contrast border.',
+    recoveryAction: 'Hospital staff or administrators click into the record or open Driver Management to inspect schedule conflicts and reassign.',
+    auditTrailNote: 'Surfaces delays above long tables so time-sensitive pickups do not get buried under routine Completed rows.',
+  },
+  {
+    id: 'handoff-incomplete',
+    title: 'Driver cannot complete a handoff',
+    roleAffected: 'Collection Driver & Administrator',
+    trigger: 'Storage room is locked, staff signatory is unavailable, or container seal is compromised during arrival.',
+    proposedInterfaceResponse:
+      'Offer structured handoff status chips ("Access Blocked", "Damaged Seal", "Reschedule Required") rather than leaving the route hanging in Scheduled state.',
+    recoveryAction: 'Captures timestamp, driver name, and structured reason code so administrators see immediately why pickup stalled.',
+    auditTrailNote: 'Turns a silent missed stop into an actionable exception row across Admin Dashboard and Reports.',
+  },
+  {
+    id: 'missing-update',
+    title: 'Administrator investigates a missing update',
+    roleAffected: 'Administrator',
+    trigger: 'A container stays In Transit or Pending longer than expected with no disposal confirmation.',
+    proposedInterfaceResponse:
+      'Allow filtering Reports & Analytics by Hospital, Waste Category, and Date to isolate stale records alongside assigned Driver schedule details.',
+    recoveryAction: 'Administrator checks the last logged Source Code Pro timestamp, cross-references the assigned driver, and contacts the facility coordinator.',
+    auditTrailNote: 'Keeps Hospital Management contacts and Driver Management route windows one click away from Reports.',
+  },
+];
+
+export const accessibilityRationale = [
+  {
+    num: '01',
+    title: 'Status labels beyond colour alone',
+    detail:
+      'Every status badge (Scheduled, In Transit, Collected, Disposed, Delayed) pairs an explicit readable label with distinct background fill and dark foreground ink so meaning does not depend purely on hue.',
+  },
+  {
+    num: '02',
+    title: 'Clinical text contrast & monospace IDs',
+    detail:
+      'Light #F7FAF9 and #FFFFFF surfaces pair with dark #181C1C body ink for readability in bright clinical rooms, while Source Code Pro separates look-alike container IDs and timestamps cleanly.',
+  },
+  {
+    num: '03',
+    title: 'Error recovery loops & proposed fallbacks',
+    detail:
+      'Hospital Staff Flow builds in a "Details Correct?" confirmation loop before saving, while proposed exception explorations add manual ID fallback and mismatch notes if a physical QR scan fails.',
+  },
+  {
+    num: '04',
+    title: 'Form validation & visible QR confirmation',
+    detail:
+      'Container Registration places the generated QR preview directly beside input fields so staff catch ward, category, or pickup-time mistakes before committing the record.',
+  },
+  {
+    num: '05',
+    title: 'Priority visibility for delayed collections',
+    detail:
+      'Both Hospital Staff and Admin Dashboards place Collection Alerts directly above multi-row tables so overdue containers remain visible at initial glance.',
+  },
 ];

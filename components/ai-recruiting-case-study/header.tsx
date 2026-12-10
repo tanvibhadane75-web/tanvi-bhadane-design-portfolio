@@ -20,7 +20,7 @@ const projectDetails = [
   },
 ];
 
-const sectionLinks = [
+export const aiRecruitingChapterLinks = [
   { href: '#overview', num: '01', label: 'Overview' },
   { href: '#the-problem', num: '02', label: 'Problem & Context' },
   { href: '#understanding-the-users', num: '03', label: 'Research' },
@@ -28,8 +28,39 @@ const sectionLinks = [
   { href: '#wireframing', num: '05', label: 'Wireframing' },
   { href: '#design-system', num: '06', label: 'Design System' },
   { href: '#final-ui', num: '07', label: 'Final UI' },
-  { href: '#my-contribution', num: '08', label: 'Contribution' },
-  { href: '#reflection', num: '09', label: 'Reflection' },
+  { href: '#guided-journeys', num: '08', label: 'Journeys' },
+  { href: '#design-decisions', num: '09', label: 'Decisions' },
+  { href: '#responsible-ai', num: '10', label: 'Responsible AI' },
+  { href: '#my-contribution', num: '11', label: 'Contribution' },
+  { href: '#reflection', num: '12', label: 'Reflection' },
+];
+
+const recruiterSummary = [
+  {
+    label: 'Problem',
+    value:
+      'Early candidate screening requires repetitive manual calls, while automated voice tools feel unclear when applicants cannot track mic status or speaking turns.',
+  },
+  {
+    label: 'My role',
+    value:
+      'UI/UX Designer & Researcher | Product Development on a four-member college team, plus solo retrospective 1440px UI/UX redesign in Figma.',
+  },
+  {
+    label: 'What I designed & implemented',
+    value:
+      'Secondary research, system and user flows, paper sketches, wireframes, design system, 7 high-fidelity Figma screens, and Next.js / React / TypeScript frontend UI.',
+  },
+  {
+    label: 'Key design challenge',
+    value:
+      'Balancing a dense table-and-feedback workspace for recruiters with a distraction-free single-question voice room for candidates.',
+  },
+  {
+    label: 'Important learning',
+    value:
+      'Removing recruiter navigation from candidate views and pairing audio prompts with written turn indicators removes guesswork during voice screening.',
+  },
 ];
 
 const heroPreview = {
@@ -93,45 +124,48 @@ export function CaseStudyHeader() {
           Recruiter Dashboard (1440px desktop), from my retrospective Figma UI/UX redesign.
         </figcaption>
       </figure>
+    </header>
+  );
+}
 
-      <nav aria-label="Case study sections" className="border-y border-white/15 py-4">
-        <ul className="flex flex-wrap gap-2">
-          {sectionLinks.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                className="inline-flex items-center gap-1.5 border border-white/15 bg-[#221d19] px-3 py-1.5 text-xs tracking-wide text-[#e6c7a8] transition-colors hover:border-[#E9D18E] hover:text-[#E9D18E]"
-              >
-                <span className="font-hand text-sm text-[#E9D18E]">{item.num}</span>
-                <span>{item.label}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+export function OverviewSection() {
+  return (
+    <CaseSection id="overview" number="01" title="Project Overview">
+      <Lead>
+        AI Recruiter Voice Agent started as a four-member college project in my fourth year, pairing a web workspace for recruiters with a voice interview room for candidates.
+      </Lead>
 
-      <CaseSection id="overview" number="01" title="Project Overview">
-        <Lead>
-          AI Recruiter Voice Agent started as a four-member college project in my fourth year, pairing a web workspace for recruiters with a voice interview room for candidates.
-        </Lead>
-        <dl className="grid gap-x-8 gap-y-5 border-y border-white/15 py-7 sm:grid-cols-2 lg:grid-cols-3">
-          {projectDetails.map((item) => (
-            <div key={item.label}>
+      <div className="border border-white/15 bg-[#2a2420] p-5 md:p-6">
+        <p className="font-hand text-xl text-[#E9D18E]">Quick summary for hiring teams</p>
+        <dl className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {recruiterSummary.map((item) => (
+            <div key={item.label} className="border border-white/10 bg-[#221d19] p-4">
               <dt className="font-hand text-lg text-[#D9B7A5]">{item.label}</dt>
-              <dd className="mt-1 text-sm leading-relaxed text-[#f5efe5]">{item.value}</dd>
+              <dd className="mt-1 text-sm leading-relaxed text-[#d5cec5]">{item.value}</dd>
             </div>
           ))}
         </dl>
-        <div className="case-note max-w-3xl bg-[#fffaf1] p-5 text-sm leading-relaxed text-[#4a4239] md:p-6">
-          <p className="font-hand text-xl !text-[#8a5e4b]">academic build vs. retrospective portfolio redesign</p>
-          <p className="mt-2">
-            During college, our four-member team built the working app with Next.js, Supabase, PostgreSQL, and VAPI AI. I handled secondary research, user flows, wireframes, UI design, and frontend implementation. For this portfolio, I later revisited the screens in a <strong>retrospective 1440px UI/UX redesign in Figma</strong> (Sections 06 and 07) to clean up layout hierarchy, visual consistency, and voice-state cues. Discovery relied on secondary research and product exploration rather than formal user interviews, usability testing, or measured metrics.
-          </p>
-        </div>
-        <Paragraph>
-          To understand why the product needed two very different workspaces, we started by examining where initial candidate screening breaks down for both recruiters and applicants.
-        </Paragraph>
-      </CaseSection>
-    </header>
+      </div>
+
+      <dl className="grid gap-x-8 gap-y-5 border-y border-white/15 py-7 sm:grid-cols-2 lg:grid-cols-3">
+        {projectDetails.map((item) => (
+          <div key={item.label}>
+            <dt className="font-hand text-lg text-[#D9B7A5]">{item.label}</dt>
+            <dd className="mt-1 text-sm leading-relaxed text-[#f5efe5]">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="case-note max-w-3xl bg-[#fffaf1] p-5 text-sm leading-relaxed text-[#4a4239] md:p-6">
+        <p className="font-hand text-xl !text-[#8a5e4b]">academic build vs. retrospective portfolio redesign</p>
+        <p className="mt-2">
+          During college, our four-member team built the working app with Next.js, Supabase, PostgreSQL, and VAPI AI. I handled secondary research, user flows, wireframes, UI design, and frontend implementation. For this portfolio, I later revisited the screens in a <strong>retrospective 1440px UI/UX redesign in Figma</strong> (Sections 06 and 07) to clean up layout hierarchy, visual consistency, and voice-state cues. Discovery relied on secondary research and product exploration rather than formal user interviews, usability testing, or measured metrics.
+        </p>
+      </div>
+
+      <Paragraph>
+        To understand why the product needed two very different workspaces, we started by examining where initial candidate screening breaks down for both recruiters and applicants.
+      </Paragraph>
+    </CaseSection>
   );
 }

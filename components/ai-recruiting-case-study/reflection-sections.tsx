@@ -22,7 +22,7 @@ const learnings = [
 
 export function RoleSection() {
   return (
-    <CaseSection id="my-contribution" number="08" title="My Contribution">
+    <CaseSection id="my-contribution" number="11" title="My Contribution">
       <Lead>
         My role on this four-member college project was UI/UX Designer &amp; Researcher | Product Development. I worked on user experience, secondary research, the design system, and frontend UI, while my teammates built the backend and AI voice infrastructure.
       </Lead>
@@ -44,7 +44,7 @@ export function RoleSection() {
 
 export function LearningSection() {
   return (
-    <CaseSection id="reflection" number="09" title="Reflection">
+    <CaseSection id="reflection" number="12" title="Reflection">
       <CaseSubsection title="What I learned">
         <BulletList items={learnings} />
       </CaseSubsection>

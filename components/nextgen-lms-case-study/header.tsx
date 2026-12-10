@@ -14,13 +14,13 @@ const projectDetails = [
   { label: 'Backend Context', value: 'NextAuth v5, Neon PostgreSQL, @react-pdf/renderer, Nodemailer' },
 ];
 
-const sectionLinks = [
+export const lmsChapterLinks = [
   { href: '#overview', num: '01', label: 'Overview' },
   { href: '#problem', num: '02', label: 'Problem & Context' },
   { href: '#requirements', num: '03', label: 'Requirements' },
-  { href: '#roles-and-flows', num: '04', label: 'Roles & Flows' },
+  { href: '#roles-and-flows', num: '04', label: 'Roles & Journeys' },
   { href: '#wireframes', num: '05', label: 'Wireframes' },
-  { href: '#ui-design', num: '06', label: 'UI Design' },
+  { href: '#ui-design', num: '06', label: 'Design Decisions' },
   { href: '#frontend', num: '07', label: 'Frontend' },
   { href: '#walkthrough', num: '08', label: 'Walkthrough' },
   { href: '#contribution', num: '09', label: 'Contribution' },
@@ -97,40 +97,28 @@ export function LmsCaseStudyHeader() {
           Live landing screen (lms-school-rust.vercel.app), introducing NextGen School for Grades 4 to 9 and routing users into role-specific login or registration.
         </figcaption>
       </figure>
-
-      <nav aria-label="Case study sections" className="border-y border-white/15 py-4">
-        <ul className="flex flex-wrap gap-2">
-          {sectionLinks.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                className="inline-flex items-center gap-1.5 border border-white/15 bg-[#221d19] px-3 py-1.5 text-xs tracking-wide text-[#e6c7a8] transition-colors hover:border-[#E9D18E] hover:text-[#E9D18E]"
-              >
-                <span className="font-hand text-sm text-[#E9D18E]">{item.num}</span>
-                <span>{item.label}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <CaseSection id="overview" number="01" title="Project Overview">
-        <Lead>
-          Designing and building an educational platform where young learners feel encouraged while educators, institutions, and admins keep full operational clarity.
-        </Lead>
-        <Paragraph>
-          NextGen School is an implemented full-stack Next.js Learning Management System tailored for school students from Class 4 to Class 9. Rather than treating every user identically, the platform organizes public discovery, OTP-verified registration, and four authenticated dashboards around each role&apos;s exact responsibilities.
-        </Paragraph>
-
-        <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {projectDetails.map((item) => (
-            <div key={item.label} className="border border-white/15 bg-[#221d19] p-5">
-              <dt className="font-hand text-lg text-[#D9B7A5]">{item.label}</dt>
-              <dd className="mt-1 text-sm leading-relaxed text-[#f5efe5]">{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </CaseSection>
     </header>
+  );
+}
+
+export function LmsOverviewSection() {
+  return (
+    <CaseSection id="overview" number="01" title="Project Overview">
+      <Lead>
+        Designing and building an educational platform where young learners feel encouraged while educators, institutions, and admins keep full operational clarity.
+      </Lead>
+      <Paragraph>
+        NextGen School is an implemented full-stack Next.js Learning Management System tailored for school students from Class 4 to Class 9. Rather than treating every user identically, the platform organizes public discovery, OTP-verified registration, and four authenticated dashboards around each role&apos;s exact responsibilities.
+      </Paragraph>
+
+      <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {projectDetails.map((item) => (
+          <div key={item.label} className="border border-white/15 bg-[#221d19] p-5">
+            <dt className="font-hand text-lg text-[#D9B7A5]">{item.label}</dt>
+            <dd className="mt-1 text-sm leading-relaxed text-[#f5efe5]">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </CaseSection>
   );
 }

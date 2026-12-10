@@ -355,15 +355,29 @@ const galleryItems: LightboxImage[] = allScreens.map((screen) => ({
 
 type JourneyFilter = 'all' | 'recruiter' | 'candidate';
 
-function ScreenEntry({ screen, galleryIndex }: { screen: Screen; galleryIndex: number }) {
+function ScreenEntry({
+  screen,
+  galleryIndex,
+  isFocused,
+}: {
+  screen: Screen;
+  galleryIndex: number;
+  isFocused?: boolean;
+}) {
   const { openGallery } = useCaseStudyLightbox();
   const [activePinId, setActivePinId] = useState<number>(screen.annotations[0]?.id ?? 1);
 
   const activeCallout =
     screen.annotations.find((item) => item.id === activePinId) ?? screen.annotations[0];
+  const screenId = `ai-screen-${galleryIndex + 1}`;
 
   return (
-    <article className="flex min-w-0 flex-col gap-5 border border-white/15 bg-[#2a2420] p-4 sm:p-6">
+    <article
+      id={screenId}
+      className={`scroll-mt-24 flex min-w-0 flex-col gap-5 border bg-[#2a2420] p-4 sm:p-6 ${
+        isFocused ? 'border-[#E9D18E] ring-1 ring-[#E9D18E]/40' : 'border-white/15'
+      }`}
+    >
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-serif-display text-2xl text-[#f5efe5]">{screen.title}</h3>
@@ -454,7 +468,27 @@ function ScreenEntry({ screen, galleryIndex }: { screen: Screen; galleryIndex: n
 
       {/* Callout Selector Pills & Active Annotation Card */}
       <div className="flex flex-col gap-3">
-        <div role="tablist" aria-label={`${screen.title} interface annotations`} className="flex flex-wrap gap-2">
+        <div
+          role="tablist"
+          aria-label={`${screen.title} interface annotations`}
+          onKeyDown={(event) => {
+            const currentIdx = screen.annotations.findIndex((item) => item.id === activeCallout?.id);
+            if (currentIdx === -1) return;
+            if (event.key === 'ArrowRight') {
+              event.preventDefault();
+              const next = screen.annotations[(currentIdx + 1) % screen.annotations.length];
+              if (next) setActivePinId(next.id);
+            } else if (event.key === 'ArrowLeft') {
+              event.preventDefault();
+              const prev =
+                screen.annotations[
+                  (currentIdx - 1 + screen.annotations.length) % screen.annotations.length
+                ];
+              if (prev) setActivePinId(prev.id);
+            }
+          }}
+          className="flex flex-wrap gap-2"
+        >
           {screen.annotations.map((item) => {
             const isSelected = item.id === activeCallout?.id;
             return (
@@ -464,7 +498,7 @@ function ScreenEntry({ screen, galleryIndex }: { screen: Screen; galleryIndex: n
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActivePinId(item.id)}
-                className={`inline-flex items-center gap-2 border px-3 py-1.5 text-xs font-medium transition duration-[120ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9D18E] motion-reduce:transition-none ${
+                className={`inline-flex min-h-[38px] items-center gap-2 border px-3 py-1.5 text-xs font-medium transition duration-[120ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9D18E] motion-reduce:transition-none ${
                   isSelected
                     ? 'border-[#E9D18E] bg-[#E9D18E] !text-[#2b2620]'
                     : 'border-white/15 bg-[#221d19] text-[#d5cec5] hover:border-[#E9D18E] hover:text-[#E9D18E]'
@@ -497,39 +531,76 @@ function ScreenEntry({ screen, galleryIndex }: { screen: Screen; galleryIndex: n
 
 export function HighFidelitySection() {
   const [journeyFilter, setJourneyFilter] = useState<JourneyFilter>('all');
+  const [focusedScreenTitle, setFocusedScreenTitle] = useState<string>(allScreens[0].title);
 
   const showRecruiter = journeyFilter === 'all' || journeyFilter === 'recruiter';
   const showCandidate = journeyFilter === 'all' || journeyFilter === 'candidate';
+  const visibleScreens =
+    journeyFilter === 'recruiter'
+      ? recruiterScreens
+      : journeyFilter === 'candidate'
+        ? candidateScreens
+        : allScreens;
 
   return (
     <CaseSection id="final-ui" number="07" title="Final UI">
       <Paragraph>
-        These seven 1440px desktop screens bring together the user flows, wireframe updates, and visual system in my retrospective Figma redesign. They are split into Recruiter Workspace screens (01-04) and Candidate Voice screens (05-07). Filter by journey or select pins 1 to 3 on any screen to read the layout, navigation, and feedback choices.
+        These seven 1440px desktop screens bring together the user flows, wireframe updates, and visual system in my retrospective Figma redesign. They are split into Recruiter Workspace screens (01-04) and Candidate Voice screens (05-07). Filter by journey, jump directly to a screen below, or select pins 1 to 3 on any screen to inspect layout and feedback choices.
       </Paragraph>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-y border-white/15 py-3.5">
-        <span className="font-hand text-lg text-[#e6c7a8]">Explore 1440px Desktop Walkthrough</span>
-        <div role="group" aria-label="Filter final screens by user journey" className="flex flex-wrap gap-2">
-          {[
-            { id: 'all' as const, label: 'All 7 Screens' },
-            { id: 'recruiter' as const, label: 'Recruiter (01-04)' },
-            { id: 'candidate' as const, label: 'Candidate (05-07)' },
-          ].map((tab) => {
-            const isActive = journeyFilter === tab.id;
+      <div className="flex flex-col gap-4 border-y border-white/15 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="font-hand text-lg text-[#e6c7a8]">Explore 1440px Desktop Walkthrough</span>
+          <div role="group" aria-label="Filter final screens by user journey" className="flex flex-wrap gap-2">
+            {[
+              { id: 'all' as const, label: 'All 7 Screens' },
+              { id: 'recruiter' as const, label: 'Recruiter (01-04)' },
+              { id: 'candidate' as const, label: 'Candidate (05-07)' },
+            ].map((tab) => {
+              const isActive = journeyFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    setJourneyFilter(tab.id);
+                    const nextFirst =
+                      tab.id === 'candidate' ? candidateScreens[0].title : recruiterScreens[0].title;
+                    setFocusedScreenTitle(nextFirst);
+                  }}
+                  aria-pressed={isActive}
+                  className={`min-h-[38px] border px-3 py-1.5 text-xs font-medium transition duration-[120ms] ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D18E] motion-reduce:transition-none ${
+                    isActive
+                      ? 'border-[#E9D18E] bg-[#E9D18E] !text-[#2b2620]'
+                      : 'border-white/15 bg-[#221d19] text-[#d5cec5] hover:border-[#E9D18E] hover:text-[#E9D18E]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div aria-label="Jump to screen in gallery" className="flex flex-wrap items-center gap-2">
+          <span className="font-hand text-sm text-[#D9B7A5]">Jump to screen:</span>
+          {visibleScreens.map((screen) => {
+            const globalIndex = allScreens.findIndex((item) => item.title === screen.title);
+            const isSelected = focusedScreenTitle === screen.title;
             return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setJourneyFilter(tab.id)}
-                aria-pressed={isActive}
-                className={`border px-3 py-1.5 text-xs font-medium transition duration-[120ms] ease-out motion-reduce:transition-none ${
-                  isActive
-                    ? 'border-[#E9D18E] bg-[#E9D18E] !text-[#2b2620]'
-                    : 'border-white/15 bg-[#221d19] text-[#d5cec5] hover:border-[#E9D18E] hover:text-[#E9D18E]'
+              <a
+                key={screen.title}
+                href={`#ai-screen-${globalIndex + 1}`}
+                onClick={() => setFocusedScreenTitle(screen.title)}
+                aria-current={isSelected ? 'true' : undefined}
+                className={`inline-flex min-h-[36px] items-center border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D18E] ${
+                  isSelected
+                    ? 'border-[#E9D18E] bg-[#E9D18E]/15 text-[#E9D18E]'
+                    : 'border-white/10 bg-[#221d19] text-[#d5cec5] hover:border-[#E9D18E]/50 hover:text-[#f5efe5]'
                 }`}
               >
-                {tab.label}
-              </button>
+                {screen.title}
+              </a>
             );
           })}
         </div>
@@ -540,7 +611,12 @@ export function HighFidelitySection() {
           <div className="flex min-w-0 flex-col gap-10">
             <StickyNote>Recruiter Experience · 1440px Desktop (01-04)</StickyNote>
             {recruiterScreens.map((screen, index) => (
-              <ScreenEntry key={screen.title} screen={screen} galleryIndex={index} />
+              <ScreenEntry
+                key={screen.title}
+                screen={screen}
+                galleryIndex={index}
+                isFocused={focusedScreenTitle === screen.title}
+              />
             ))}
           </div>
         ) : null}
@@ -549,7 +625,12 @@ export function HighFidelitySection() {
           <div className="flex min-w-0 flex-col gap-10 bg-[#221d19] p-4 ring-1 ring-[#E9D18E]/25 sm:p-6 md:p-8">
             <StickyNote>Candidate Experience · 1440px Desktop (05-07)</StickyNote>
             {candidateScreens.map((screen, index) => (
-              <ScreenEntry key={screen.title} screen={screen} galleryIndex={recruiterScreens.length + index} />
+              <ScreenEntry
+                key={screen.title}
+                screen={screen}
+                galleryIndex={recruiterScreens.length + index}
+                isFocused={focusedScreenTitle === screen.title}
+              />
             ))}
           </div>
         ) : null}

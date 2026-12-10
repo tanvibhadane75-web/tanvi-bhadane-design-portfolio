@@ -219,11 +219,15 @@ export function HighFidelityUiSection() {
                   <dt className="font-hand text-base !text-[#8a5e4b]">Main information</dt>
                   <dd className="mt-1">{pair.mainInformation}</dd>
                 </div>
-                <div className="sm:col-span-2">
+                <div className="sm:col-span-2 lg:col-span-2">
                   <dt className="font-hand text-base !text-[#8a5e4b]">Layout &amp; design reasoning</dt>
                   <dd className="mt-1">
                     <span className="font-medium text-[#181C1C]">{pair.layoutStructure}</span> {pair.designReasoning}
                   </dd>
+                </div>
+                <div className="border-t border-[#e2d9ce] pt-3 sm:col-span-2 lg:col-span-3">
+                  <dt className="font-hand text-base !text-[#8a5e4b]">What changed from Low-Fi to High-Fi &amp; why</dt>
+                  <dd className="mt-1 font-medium text-[#181C1C]">{pair.whatChanged}</dd>
                 </div>
               </dl>
 

@@ -3,8 +3,9 @@
 import Link from 'next/link';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { projects } from '@/lib/content';
+import { StickyChapterNav } from '@/components/case-study/sticky-chapter-nav';
 import { CaseStudyLightboxProvider } from '@/components/ai-recruiting-case-study/image-lightbox';
-import { LmsCaseStudyHeader } from './header';
+import { LmsCaseStudyHeader, LmsOverviewSection, lmsChapterLinks } from './header';
 import { LmsDiscoverySections } from './discovery-sections';
 import { LmsDesignAndBuildSections } from './design-and-build-sections';
 import { LmsWalkthroughAndReflectionSections } from './walkthrough-and-reflection-sections';
@@ -16,7 +17,7 @@ export function NextgenLmsCaseStudy() {
 
   return (
     <CaseStudyLightboxProvider>
-      <main className="case-file grid-paper min-h-svh overflow-x-hidden px-5 py-10 md:px-8 md:py-16">
+      <main className="case-file grid-paper min-h-svh overflow-x-clip px-5 py-10 md:px-8 md:py-16">
         <article className="mx-auto w-full min-w-0 max-w-5xl">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link href="/#work" className="font-hand text-xl text-[#e6c7a8] transition-colors hover:text-[#E9D18E]">
@@ -26,6 +27,8 @@ export function NextgenLmsCaseStudy() {
           </div>
 
           <LmsCaseStudyHeader />
+          <StickyChapterNav sections={lmsChapterLinks} label="NextGen School LMS chapters" />
+          <LmsOverviewSection />
           <LmsDiscoverySections />
           <LmsDesignAndBuildSections />
           <LmsWalkthroughAndReflectionSections />
