@@ -243,7 +243,7 @@ export const projects: Project[] = [
     description:
       'A UX/UI design case study for BioTrack, exploring QR-based biomedical waste tracking across hospital staff, collection drivers (proposed mobile concept) and administrators.',
     contribution:
-      'Retrospective UX/UI redesign in Google Stitch (flows, wireframes, high-fidelity screens and design system); original academic role to be confirmed.',
+      'Created retrospective system/user flows, wireframes, high-fidelity screens and a design system in Google Stitch; original academic role to be confirmed.',
     futureScope:
       'Testing the role flows and proposed driver QR scanning concept with people involved in biomedical waste collection.',
     tags: ['Google Stitch', 'UX/UI Design', 'User Flows', 'Wireframing', 'Design System'],

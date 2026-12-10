@@ -53,13 +53,13 @@ const editorialMeta: Record<string, EditorialCopy> = {
     visualBackingClass: 'bg-[#ebe7f5]',
   },
   'biomedical-waste-management': {
-    metaRight: 'Academic Project · Retrospective UX/UI',
+    metaRight: 'Academic Project & Retrospective Stitch Redesign',
     intro:
       'A UX/UI design case study exploring how QR container identification, collection records and role-based interfaces can make biomedical waste tracking easier to monitor.',
     problemNote:
       'Manual tracking and limited visibility across collection stages make it harder for staff and administrators to follow container status or spot delayed pickups.',
     highlight:
-      'Created retrospective system flows, wireframes, high-fidelity screens and a clinical design system in Google Stitch (original academic role to be confirmed).',
+      'Created retrospective system/user flows, wireframes, high-fidelity screens and a design system in Google Stitch (original academic role to be confirmed).',
     quickFacts: [
       { label: 'Category', value: 'UX/UI Design Case Study' },
       { label: 'My Role', value: 'Retrospective UX/UI in Stitch (Academic role TBC)' },
