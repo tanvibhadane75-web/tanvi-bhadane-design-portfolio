@@ -7,11 +7,17 @@ import { useCaseStudyLightbox } from './image-lightbox';
 
 const projectDetails = [
   { label: 'Project Type', value: 'Academic Team Project' },
-  { label: 'Team', value: '4 Members' },
-  { label: 'Timeline', value: 'Fourth Year — Semester 1' },
+  { label: 'Team & Timeline', value: '4 Members · Fourth Year, Semester 1' },
   { label: 'My Role', value: 'UI/UX Designer & Researcher | Product Development' },
-  { label: 'Tools', value: 'Figma, Next.js, React, TypeScript, Supabase, PostgreSQL, VAPI AI' },
-  { label: 'Deliverables', value: 'Flows, Wireframes, Design System, 1440px UI Redesign & Frontend' },
+  { label: 'Deliverables', value: 'User Flows, Wireframes, Design System, 1440px UI Redesign & Frontend' },
+  {
+    label: 'My Design & Dev Stack',
+    value: 'Figma, Next.js, React, TypeScript (UI/UX design, design system & frontend UI)',
+  },
+  {
+    label: 'Overall Project Technology',
+    value: 'Supabase, PostgreSQL, VAPI AI (team backend, database & voice AI infrastructure)',
+  },
 ];
 
 const sectionLinks = [
@@ -40,7 +46,7 @@ export function CaseStudyHeader() {
   return (
     <header className="mt-10 flex min-w-0 flex-col gap-12">
       <div className="flex flex-col gap-5">
-        <p className="font-hand text-xl !text-[#D9B7A5]">case file 01 · ui/ux design &amp; frontend</p>
+        <p className="font-hand text-xl text-[#D9B7A5]">case file 01 · ui/ux designer &amp; researcher · product development</p>
         <h1 className="font-serif-display text-5xl leading-tight text-[#f5efe5] md:text-7xl">
           AI Recruiter Voice Agent
         </h1>

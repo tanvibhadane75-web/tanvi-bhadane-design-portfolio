@@ -29,10 +29,10 @@ const editorialMeta: Record<string, EditorialCopy> = {
     highlight:
       'Designed two connected desktop journeys: a structured recruiter workspace and a guided live voice interview experience (refined as a retrospective Figma redesign).',
     quickFacts: [
-      { label: 'Role', value: 'UI/UX Design, Secondary Research & Frontend' },
+      { label: 'Role', value: 'UI/UX Designer & Researcher | Product Development' },
       { label: 'Team & Timeline', value: '4 Members · Fourth Year, Sem 1' },
-      { label: 'Tools', value: 'Figma, Next.js, Supabase, VAPI AI' },
-      { label: 'Deliverables', value: 'Flows, Sketches, Wireframes, 7 Desktop UI Screens' },
+      { label: 'My Stack', value: 'Figma, Next.js, React, TypeScript' },
+      { label: 'Team Infra', value: 'Supabase, PostgreSQL, VAPI AI' },
     ],
     visualBackingClass: 'bg-[#f3ece2]',
   },

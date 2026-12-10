@@ -23,11 +23,10 @@ type Screen = {
   width: number;
   height: number;
   formatTag: string;
-  summary: string;
-  evolutionNote: string;
-  problemNeed: string;
-  approachWhy: string;
-  userOutcome: string;
+  wireframeLink: string;
+  problemAddressed: string;
+  designDecision: string;
+  whatItEnables: string;
   annotations: CalloutAnnotation[];
 };
 
@@ -39,43 +38,40 @@ const recruiterScreens: Screen[] = [
     width: 1440,
     height: 1062,
     formatTag: '1440px Desktop Screen',
-    summary:
-      'Gives recruiters a single daily starting point connecting pipeline KPIs, weekly activity, and immediate row-level interview actions.',
-    evolutionNote:
-      'Connected from Stage 2 (01 — Recruiter Dashboard sketch & wireframe): carried over the 240px sidebar, 4 summary KPIs, and Recent Interviews table, while introducing the 7-day activity chart in the retrospective Figma redesign.',
-    problemNeed:
-      'Initial screening slows down when recruiters must open separate pages just to see interview volume or spot candidates awaiting follow-up.',
-    approachWhy:
-      'Grouped the 4 KPI counters above a 7-day Weekly Interview Activity bar chart (using illustrative sample data) and placed contextual actions directly inside each recent table row.',
-    userOutcome:
-      'Enables recruiters to gauge screening activity at a glance and open feedback or send reminders without extra navigation hops.',
+    wireframeLink: 'From 01 sketch & wireframe → kept 240px nav, 4 KPIs, and table; added 7-day chart in redesign.',
+    problemAddressed:
+      'Recruiters waste time switching screens just to check screening volume or spot pending candidates.',
+    designDecision:
+      'Grouped 4 KPI cards above a 7-day Weekly Interview Activity chart (illustrative sample data) and placed View Feedback / View Details / Send Reminder actions directly inside Recent Interviews rows.',
+    whatItEnables:
+      'Assess daily screening activity and act on candidate statuses from one landing screen.',
     annotations: [
       {
         id: 1,
-        label: 'Focused 240px Workspace Sidebar',
+        label: '240px Recruiter Sidebar Navigation',
         xPercent: 8,
         yPercent: 25,
         category: 'Navigation & Hierarchy',
         explanation:
-          'Fixed left rail anchors core recruiter workflows (Dashboard, Create Interview, All Interviews, Profile) separately from the distraction-free candidate experience.',
+          'Persistent left rail separates core recruiter workflows (Dashboard, Create Interview, All Interviews, Profile) from the focused candidate screens.',
       },
       {
         id: 2,
-        label: '4 KPI Cards & 7-Day Activity Chart',
+        label: 'KPI Cards & 7-Day Activity Chart',
         xPercent: 45,
         yPercent: 41,
-        category: 'At-a-Glance Orientation',
+        category: 'Hierarchy',
         explanation:
-          'Pairs the wireframe KPI summary strip with a Weekly Interview Activity bar chart added in the retrospective redesign (illustrative sample data) to highlight weekly volume.',
+          'Top summary counters establish overall totals while the retrospective grouped bar chart surfaces completed vs. scheduled interviews across the week.',
       },
       {
         id: 3,
-        label: 'Semantic Statuses & Direct Actions',
+        label: 'Row Status Pills & Next Actions',
         xPercent: 86,
         yPercent: 72,
-        category: 'Feedback & Action Pattern',
+        category: 'Interaction & Feedback',
         explanation:
-          'Color-coded pills (Completed, Scheduled, Pending) sit beside tailored next actions (View Feedback, View Details, Send Reminder) so recruiters act in one click.',
+          'Semantic badges (Completed, Scheduled, Pending) sit beside tailored row actions so recruiters jump straight to feedback or reminders.',
       },
     ],
   },
@@ -86,43 +82,40 @@ const recruiterScreens: Screen[] = [
     width: 1440,
     height: 1046,
     formatTag: '1440px Desktop Screen',
-    summary:
-      'Guides recruiters through defining role criteria while previewing sample AI-generated interview questions on the same screen.',
-    evolutionNote:
-      'Connected from Stage 2 (02 — Create Interview paper sketch): intentionally simplified question count, difficulty, language, and AI persona chips into Duration, Interview Type pills, and a live Sample Preview card.',
-    problemNeed:
-      'Overly dense configuration forms add setup friction, yet recruiters still want reassurance that prompts fit the role before launching.',
-    approachWhy:
-      'Separated essential setup fields (Job Position, Job Description, Duration, Technical/Behavioral/Experience pills) cleanly above an AI-Generated Interview Questions preview card.',
-    userOutcome:
-      'Cuts setup steps while allowing recruiters to verify prompt direction before generating the interview.',
+    wireframeLink: 'From 02 paper sketch → simplified question count, difficulty, and persona chips into Duration, Type, and live Sample Preview.',
+    problemAddressed:
+      'Long configuration forms slow setup down, yet recruiters want assurance that generated prompts fit the role.',
+    designDecision:
+      'Reduced setup inputs to Job Position, Job Description, Duration, and Interview Type pills above an inline AI-Generated Interview Questions preview card.',
+    whatItEnables:
+      'Configure an interview quickly while checking prompt tone and relevance before generating.',
     annotations: [
       {
         id: 1,
-        label: 'Simplified Role & Focus Setup',
+        label: 'Focused Inputs & Type Selector',
         xPercent: 56,
         yPercent: 49,
-        category: 'Progressive Simplification',
+        category: 'Hierarchy',
         explanation:
-          'Condensed earlier sketch parameters into focused inputs and segmented Interview Type pills (Technical, Behavioral, Experience) matching the design system.',
+          'Segmented Technical, Behavioral, and Experience focus pills replace nested dropdowns so key parameters are scanned together.',
       },
       {
         id: 2,
         label: 'Inline Question Sample Preview',
         xPercent: 52,
         yPercent: 73,
-        category: 'Trust & Feedback',
+        category: 'Feedback',
         explanation:
-          'Displays category-tagged sample prompts directly beneath the form so recruiters can preview how the AI frames questions before creating the session.',
+          'Category-tagged sample questions beneath the form confirm how inputs translate into voice prompts.',
       },
       {
         id: 3,
-        label: 'High-Contrast Primary CTA',
+        label: 'High-Contrast Primary Trigger',
         xPercent: 76,
         yPercent: 93,
-        category: 'Interaction Clarity',
+        category: 'Interaction',
         explanation:
-          'Pairs neutral Cancel with #5C47C2 Generate Questions / Continue (6.1:1 contrast) so the final creation trigger stands out clearly.',
+          'Pairs Cancel with #5C47C2 Generate Questions / Continue so the final commitment step is unmistakable.',
       },
     ],
   },
@@ -133,43 +126,40 @@ const recruiterScreens: Screen[] = [
     width: 1440,
     height: 1024,
     formatTag: '1440px Desktop Screen',
-    summary:
-      'Separates full pipeline search, multi-criteria filtering, and cohort pagination from the daily dashboard overview.',
-    evolutionNote:
-      'Connected from Stage 2 (03 — All Interviews sketch & wireframe): carried over dedicated table pagination while adding top summary counters and Type / Date filter controls.',
-    problemNeed:
-      'Listing every candidate record inside the home overview makes the workspace noisy as soon as multiple openings run concurrently.',
-    approachWhy:
-      'Kept 4 summary counters across the top for orientation, then dedicated the main canvas to search + Status/Type/Date filters and Previous/Next pagination.',
-    userOutcome:
-      'Keeps the daily dashboard focused while letting recruiters narrow larger cohorts by candidate, interview type, or follow-up status.',
+    wireframeLink: 'From 03 sketch & wireframe → retained dedicated directory and pagination; expanded Status filter with Type and Date filters.',
+    problemAddressed:
+      'Keeping every historical candidate record inside Dashboard creates clutter as applicant volume grows.',
+    designDecision:
+      'Separated the full paginated cohort table onto a dedicated view pairing keyword search with Status, Type, and Date dropdowns.',
+    whatItEnables:
+      'Keep the daily dashboard clean while filtering larger candidate pipelines in seconds.',
     annotations: [
       {
         id: 1,
-        label: 'Pipeline Counter Strip',
+        label: 'Orientation Metric Strip',
         xPercent: 46,
         yPercent: 17,
-        category: 'Information Architecture',
+        category: 'Navigation & Context',
         explanation:
-          'Maintains consistent top metrics (Total, Completed, Scheduled, Pending) so switching from Dashboard keeps pipeline context visible.',
+          'Consistent Total, Completed, Scheduled, and Pending totals keep recruiters oriented when switching from Dashboard.',
       },
       {
         id: 2,
-        label: 'Search & Multi-Criteria Filters',
+        label: 'Multi-Criteria Search & Filters',
         xPercent: 74,
         yPercent: 30,
-        category: 'Scanning & Discovery',
+        category: 'Interaction',
         explanation:
-          'Expands the wireframe Search / All Status controls with Interview Type and Date filters above column headers.',
+          'Search bar pairs with Status, Type, and Date dropdowns directly above column headers for quick cohort narrowing.',
       },
       {
         id: 3,
-        label: 'Cohort Table & Pagination',
+        label: 'Paginated Cohort Table',
         xPercent: 89,
         yPercent: 81,
-        category: 'Scalable List Pattern',
+        category: 'Hierarchy',
         explanation:
-          'Clean tabular rows with standardized badges and Previous / Next controls keep longer lists organized without crowding Dashboard.',
+          'Uniform rows, status pills, and Previous / Next pagination support longer candidate lists cleanly.',
       },
     ],
   },
@@ -180,43 +170,40 @@ const recruiterScreens: Screen[] = [
     width: 1440,
     height: 1146,
     formatTag: '1440px Desktop Screen',
-    summary:
-      'Organizes post-interview evaluation from top-level score signals down to strengths, improvement notes, and timestamped Q&A highlights.',
-    evolutionNote:
-      'Connected from Stage 2 (04 — Interview Details sketch & wireframe): evolved placeholder lines and an audio scrubber bar into structured Strengths/Improvement cards and timestamped Q&A highlights.',
-    problemNeed:
-      'Listening end-to-end through raw interview audio and dense text blocks slows down first-round screening decisions.',
-    approachWhy:
-      'Structured evaluation top-down: candidate context strip, 4 category scores (explicitly marked as illustrative sample data), side-by-side Strengths and Improvement notes, and timestamped Q&A highlights.',
-    userOutcome:
-      'Allows recruiters to compare candidate signals quickly and jump straight to relevant response moments.',
+    wireframeLink: 'From 04 sketch & wireframe → replaced placeholder lines and audio scrubber with Strengths/Improvement cards and Q&A highlights.',
+    problemAddressed:
+      'Scrubbing raw interview audio or reading unstructured notes slows first-round candidate comparisons.',
+    designDecision:
+      'Structured evaluation top-down: candidate bar, 4 illustrative category score cards, side-by-side Strengths and Improvement cards, and timestamped Q&A highlights.',
+    whatItEnables:
+      'Compare signals rapidly and scan key question responses without listening end-to-end first.',
     annotations: [
       {
         id: 1,
-        label: 'Illustrative Score Breakdown',
+        label: 'Illustrative Category Scores',
         xPercent: 44,
         yPercent: 33,
-        category: 'Hierarchy & Transparency',
+        category: 'Hierarchy & Feedback',
         explanation:
-          'Preserves the wireframe 4-metric breakdown (Overall, Communication, Role Skills, Problem-solving) clearly labeled as illustrative sample data.',
+          'Overall, Communication, Role Skills, and Problem-solving progress bars (labeled as sample data) give an instant baseline.',
       },
       {
         id: 2,
-        label: 'Strengths & Areas for Improvement',
+        label: 'Strengths & Improvement Synthesis',
         xPercent: 58,
         yPercent: 59,
-        category: 'Scannable Synthesis',
+        category: 'Hierarchy',
         explanation:
-          'Replaces blank wireframe lines with structured green/amber bullet cards so positive signals and follow-up gaps stand apart visually.',
+          'Green and amber bullet cards separate candidate strengths from improvement areas far more clearly than a single text block.',
       },
       {
         id: 3,
         label: 'Timestamped Q&A Highlights',
         xPercent: 55,
         yPercent: 83,
-        category: 'Review Efficiency',
+        category: 'Navigation & Review',
         explanation:
-          'Summarizes key prompts and candidate responses with timestamps (02:14, 11:40) instead of forcing linear audio playback first.',
+          'Individual prompts and response summaries carry timestamps (02:14, 11:40) for fast selective review.',
       },
     ],
   },
@@ -230,43 +217,40 @@ const candidateScreens: Screen[] = [
     width: 1440,
     height: 1024,
     formatTag: '1440px Desktop Screen',
-    summary:
-      'Prepares candidates calmly and confirms microphone permission before the live AI voice interview begins.',
-    evolutionNote:
-      'Connected from Stage 2 (05 — Candidate Instructions wireframe): kept recruiter navigation out completely and unified separate Test Mic / Test Audio buttons into an active readiness badge beside the standby AI card.',
-    problemNeed:
-      'Candidates entering an automated voice screen often worry about microphone setup or what happens immediately after clicking start.',
-    approachWhy:
-      'Paired 4 brief rules and a green Microphone permission granted indicator on the left with a standby AI Interviewer panel (AI Speaking: Standby, Your Turn: Waiting, Start Interview) on the right.',
-    userOutcome:
-      'Removes hardware guesswork upfront and leaves the candidate fully in control of starting the interview.',
+    wireframeLink: 'From 05 wireframe → excluded recruiter navigation and paired rules + mic-ready indicator beside standby AI card.',
+    problemAddressed:
+      'Automated voice screens create anxiety when applicants cannot confirm microphone setup or what happens on launch.',
+    designDecision:
+      'Excluded recruiter navigation entirely and placed 4 short rules + a green mic-ready pill beside a standby AI Interviewer launch panel.',
+    whatItEnables:
+      'Verify audio readiness calmly and start the voice interview only when prepared.',
     annotations: [
       {
         id: 1,
-        label: 'Linear Progress Header (No Recruiter Nav)',
+        label: 'Candidate-Only Progress Header',
         xPercent: 78,
         yPercent: 4,
-        category: 'Separation of Journeys',
+        category: 'Navigation',
         explanation:
-          'Drops the recruiter sidebar completely in favor of a calm header showing Interview Progress: 0 of 5.',
+          'Uses a single clean header showing Interview Progress: 0 of 5 with zero recruiter controls visible.',
       },
       {
         id: 2,
-        label: 'Before You Start + Mic Ready Pill',
+        label: '4 Brief Rules & Mic Ready Pill',
         xPercent: 26,
         yPercent: 58,
-        category: 'Pre-Flight Reassurance',
+        category: 'Feedback',
         explanation:
-          'Turns the wireframe checklist and dual hardware test buttons into 4 readable rules anchored by an explicit green Ready status indicator.',
+          'Replaces separate wireframe test buttons with clear preparation steps anchored by a green Microphone permission granted badge.',
       },
       {
         id: 3,
-        label: 'Standby AI Stage & Explicit Launch',
+        label: 'Standby AI Stage & Start CTA',
         xPercent: 72,
         yPercent: 66,
-        category: 'Predictable Audio Entry',
+        category: 'Interaction',
         explanation:
-          'Shows AI Speaking: Standby and Mic On before activation so the Start Interview CTA feels calm and predictable.',
+          'Previews AI Speaking: Standby, Your Turn: Waiting, and Mic On before clicking Start Interview.',
       },
     ],
   },
@@ -277,43 +261,40 @@ const candidateScreens: Screen[] = [
     width: 1440,
     height: 1024,
     formatTag: '1440px Desktop Screen',
-    summary:
-      'Provides a focused live stage anchored on the active question and unmistakable AI-speaking vs. candidate-answering states.',
-    evolutionNote:
-      'Connected from Stage 2 (06 — earlier sidebar draft → revised candidate-only sketch → wireframe): added discrete Question 2 of 5 progress, written prompt visibility, and an explicit turn-taking dock.',
-    problemNeed:
-      'Audio-only interviews can disorient applicants if they forget the question mid-answer or cannot tell whether the AI is speaking or listening.',
-    approachWhy:
-      'Kept the stage centered around the four-bar audio-wave AI Interviewer badge, visible prompt card (Sample Question 2), and an explicit bottom turn indicator (AI Speaking | Candidate Answering).',
-    userOutcome:
-      'Keeps attention anchored on one prompt at a time with unambiguous visual turn-taking and microphone controls.',
+    wireframeLink: 'From 06 sketches & wireframe → removed recruiter sidebar in sketch 06; added visible prompt text and turn dock in redesign.',
+    problemAddressed:
+      'Audio-only prompts leave candidates guessing which question is active or whether the system is speaking or listening.',
+    designDecision:
+      'Centered one written question card under the AI is speaking stage and added an explicit AI Speaking / Candidate Answering dock below.',
+    whatItEnables:
+      'Stay focused on one question at a time with clear visual turn-taking and microphone control.',
     annotations: [
       {
         id: 1,
-        label: 'Step Progress vs. Countdown Pressure',
+        label: 'Step Progress vs. Open Timer',
         xPercent: 76,
         yPercent: 4,
-        category: 'Pacing & Calmness',
+        category: 'Feedback & Pacing',
         explanation:
-          'Replaced the open wireframe timer badge with Question 2 of 5 progress bars so candidates see progression without clock stress.',
+          'Shows Question 2 of 5 progress segments instead of an open countdown timer to keep pacing calmer.',
       },
       {
         id: 2,
-        label: 'Paired Audio & Written Question Card',
+        label: 'Written Prompt Paired With Audio',
         xPercent: 50,
         yPercent: 48,
-        category: 'Accessibility & Clarity',
+        category: 'Hierarchy',
         explanation:
-          'Displays Sample Question 2 in readable text alongside the AI is speaking badge rather than relying on audio alone.',
+          'Displays Sample Question 2 clearly inside the central card so candidates can reference the prompt while listening.',
       },
       {
         id: 3,
-        label: 'Explicit Turn-Taking & Safety Dock',
+        label: 'Explicit Turn & Mic Control Dock',
         xPercent: 64,
         yPercent: 76,
-        category: 'Voice Interaction State',
+        category: 'Interaction & Feedback',
         explanation:
-          'Separates AI Speaking from Candidate Answering beside Microphone Standby, Mute Microphone, and End Interview actions.',
+          'Separates AI Speaking from Candidate Answering beside Microphone Standby, Mute Microphone, and End Interview.',
       },
     ],
   },
@@ -324,43 +305,40 @@ const candidateScreens: Screen[] = [
     width: 1440,
     height: 1024,
     formatTag: '1440px Desktop Screen',
-    summary:
-      'Confirms voice interview submission clearly and sets straightforward next-step expectations.',
-    evolutionNote:
-      'Connected from Stage 2 (07 — Interview Completed wireframe): preserved the centered confirmation hierarchy while replacing the Back to Home button with a clear team review expectation banner.',
-    problemNeed:
-      'Ending a live voice session without explicit closure leaves candidates wondering whether answers saved or what happens next.',
-    approachWhy:
-      'Paired 5 of 5 Completed header steps with a centered green confirmation badge, Candidate/Position/Status box, and a soft lavender review notice.',
-    userOutcome:
-      'Provides immediate certainty that responses were submitted cleanly and explains how follow-up works.',
+    wireframeLink: 'From 07 wireframe → kept centered summary layout; replaced generic Back to Home CTA with team review expectation notice.',
+    problemAddressed:
+      'Abruptly ending a voice call leaves candidates unsure whether answers submitted successfully or what comes next.',
+    designDecision:
+      'Anchored a centered completion card pairing 5 of 5 Completed header progress, role summary, and a plain-language next-steps notice.',
+    whatItEnables:
+      'Confirm session submission immediately with clear follow-up expectations.',
     annotations: [
       {
         id: 1,
-        label: 'Completed 5 of 5 Header Closure',
+        label: '5 of 5 Completed Progress Bar',
         xPercent: 76,
         yPercent: 4,
-        category: 'Journey Continuity',
+        category: 'Navigation & Closure',
         explanation:
-          'Closes the same 5-step progress indicator introduced in Instructions (0 of 5) and Live Voice (2 of 5).',
+          'Closes the same 5-step header bar shared across Instructions (0 of 5) and Live Voice (2 of 5).',
       },
       {
         id: 2,
-        label: 'Single Centered Confirmation Card',
+        label: 'Centered Submission Summary',
         xPercent: 50,
         yPercent: 52,
-        category: 'Calm Feedback',
+        category: 'Feedback',
         explanation:
-          'Retains the wireframe summary card showing Candidate, Position, and semantic Completed pill with zero distracting clutter.',
+          'Green check badge, Candidate, Position, and Completed pill confirm submission clearly without extra navigation clutter.',
       },
       {
         id: 3,
-        label: 'Plain-Language Next-Step Notice',
+        label: 'Next-Steps Expectation Banner',
         xPercent: 50,
         yPercent: 71,
-        category: 'Candidate Expectations',
+        category: 'Clarity',
         explanation:
-          'Replaces a generic navigation button with clear confirmation that the recruitment team will review responses and follow up.',
+          'States clearly that the recruitment team will review responses and follow up on next steps.',
       },
     ],
   },
@@ -372,7 +350,7 @@ const galleryItems: LightboxImage[] = allScreens.map((screen) => ({
   src: screen.src,
   alt: screen.label,
   title: screen.title,
-  caption: screen.summary,
+  caption: `${screen.problemAddressed} ${screen.designDecision}`,
 }));
 
 type JourneyFilter = 'all' | 'recruiter' | 'candidate';
@@ -380,23 +358,37 @@ type JourneyFilter = 'all' | 'recruiter' | 'candidate';
 function ScreenEntry({ screen, galleryIndex }: { screen: Screen; galleryIndex: number }) {
   const { openGallery } = useCaseStudyLightbox();
   const [activePinId, setActivePinId] = useState<number>(screen.annotations[0]?.id ?? 1);
-  const [showRationale, setShowRationale] = useState<boolean>(false);
 
   const activeCallout =
     screen.annotations.find((item) => item.id === activePinId) ?? screen.annotations[0];
 
   return (
     <article className="flex min-w-0 flex-col gap-5 border border-white/15 bg-[#2a2420] p-4 sm:p-6">
-      <div className="flex flex-col gap-2.5">
+      <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-serif-display text-2xl text-[#f5efe5]">{screen.title}</h3>
           <span className="border border-[#E9D18E]/40 bg-[#221d19] px-2.5 py-0.5 font-hand text-sm text-[#E9D18E]">
             {screen.formatTag}
           </span>
         </div>
-        <Paragraph>{screen.summary}</Paragraph>
-        <p className="text-xs leading-relaxed text-[#e6c7a8]">{screen.evolutionNote}</p>
+        <p className="text-xs leading-relaxed text-[#e6c7a8]">{screen.wireframeLink}</p>
       </div>
+
+      {/* Problem -> Design Decision -> What It Enables */}
+      <dl className="case-note grid gap-3 bg-[#fffaf1] p-4 text-xs leading-relaxed text-[#4a4239] md:grid-cols-3 md:gap-5">
+        <div>
+          <dt className="font-hand text-base !text-[#8a5e4b]">Problem addressed</dt>
+          <dd className="mt-1">{screen.problemAddressed}</dd>
+        </div>
+        <div>
+          <dt className="font-hand text-base !text-[#8a5e4b]">Design decision</dt>
+          <dd className="mt-1">{screen.designDecision}</dd>
+        </div>
+        <div>
+          <dt className="font-hand text-base !text-[#8a5e4b]">What it enables</dt>
+          <dd className="mt-1">{screen.whatItEnables}</dd>
+        </div>
+      </dl>
 
       {/* Interactive Annotated 1440px Desktop Frame */}
       <figure className="w-full min-w-0 max-w-full overflow-hidden border border-white/15 bg-[#2a2420] shadow-[0_18px_30px_-24px_rgba(0,0,0,.7)]">
@@ -496,33 +488,6 @@ function ScreenEntry({ screen, galleryIndex }: { screen: Screen; galleryIndex: n
               </span>
             </div>
             <p className="mt-1.5">{activeCallout.explanation}</p>
-
-            <div className="mt-3 border-t border-[#e2d9ce] pt-3">
-              <button
-                type="button"
-                onClick={() => setShowRationale((prev) => !prev)}
-                aria-expanded={showRationale}
-                className="font-hand text-base !text-[#8a5e4b] underline underline-offset-4 hover:!text-[#6c4333]"
-              >
-                {showRationale ? 'Hide screen decision summary ↑' : 'Read screen problem → approach → outcome ↓'}
-              </button>
-              {showRationale ? (
-                <dl className="mt-2.5 flex flex-col gap-1.5 text-xs text-[#4a4239]">
-                  <div>
-                    <dt className="inline font-semibold text-[#34312f]">Problem addressed: </dt>
-                    <dd className="inline">{screen.problemNeed}</dd>
-                  </div>
-                  <div>
-                    <dt className="inline font-semibold text-[#34312f]">Chosen approach: </dt>
-                    <dd className="inline">{screen.approachWhy}</dd>
-                  </div>
-                  <div>
-                    <dt className="inline font-semibold text-[#34312f]">What it enables: </dt>
-                    <dd className="inline">{screen.userOutcome}</dd>
-                  </div>
-                </dl>
-              ) : null}
-            </div>
           </div>
         ) : null}
       </div>
@@ -539,7 +504,7 @@ export function HighFidelitySection() {
   return (
     <CaseSection id="final-ui" number="07" title="Final UI">
       <Paragraph>
-        These seven 1440px desktop screens bring together the mapped user flows, wireframe pivots, and visual system in my retrospective Figma redesign — organized cleanly into Recruiter Workspace screens (01–04) and Candidate Voice screens (05–07). Click any numbered pin on a screenshot or filter by journey to inspect decisions in detail.
+        These seven 1440px desktop screens bring together the mapped user flows, wireframe pivots, and visual system in my retrospective Figma redesign — separated cleanly into Recruiter Workspace screens (01–04) and Candidate Voice screens (05–07). Filter by journey or select pins 1–3 on any screen to inspect key hierarchy, navigation, interaction, and feedback choices.
       </Paragraph>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-y border-white/15 py-3.5">

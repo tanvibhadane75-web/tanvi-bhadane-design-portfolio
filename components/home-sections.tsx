@@ -109,7 +109,7 @@ export function HomeAboutPreview() {
             Curiosity, technology and making things clearer for people.
           </h2>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed md:text-base">
-            It started with building things in my IT diploma and engineering degree, then designing posters as Design Head at I2IC and noticing during internships that the trickiest part of any product is understanding how people actually experience it.
+            It started with building things in my IT diploma and engineering degree, then designing posters as Design Head at I2IC and noticing during internships that the trickiest part of any product is understanding how people actually experience it. That led me toward <strong className="font-semibold text-[#34312f]">UI/UX Design, Product Design, and UX Research</strong> — supported by my background in data and technology.
           </p>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed md:text-base">
             When I&apos;m not sketching layouts or exploring data, you&apos;ll find me with a ukulele, capturing sunsets, reading mythology, or cheering on Rohit Sharma during a cricket match.

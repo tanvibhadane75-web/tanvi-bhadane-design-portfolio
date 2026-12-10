@@ -8,9 +8,9 @@ const individualContributions = [
 ];
 
 const teamDistinction = [
-  'My ownership (UI/UX Designer & Researcher | Product Development): Secondary research, user flows, wireframes, design system, Figma UI design, and frontend interface implementation.',
-  'Wider 4-member team ownership: Backend engineering, Supabase / PostgreSQL database architecture, and integrating the VAPI AI voice-agent pipeline.',
-  'Shared product development: Cross-team collaboration on interview state transitions, prompt/feedback structure, and connecting UI flows with backend endpoints.',
+  'My design & development contribution (UI/UX Designer & Researcher | Product Development): Figma (wireframes, design system, 1440px UI redesign), system and user flows, secondary research, and frontend interface implementation in Next.js, React, and TypeScript.',
+  'Overall project technology (handled by teammates): Backend APIs, Supabase and PostgreSQL database setup, and integrating the VAPI AI voice-agent pipeline.',
+  'Shared team collaboration: Aligning user flows, interview state transitions, prompt/feedback structure, and frontend integration across the four-member team.',
 ];
 
 const learnings = [

@@ -163,7 +163,7 @@ export function About() {
                 <div>
                   <h4 className="font-serif-display text-lg text-[#34312f]">Data, people &amp; what&apos;s next</h4>
                   <p className="mt-1.5 text-sm leading-relaxed md:text-base">
-                    Analysing data and volunteering with NSS reinforced the same lesson: tools only work when they serve real people clearly. Now I&apos;m exploring UX/UI and product design — combining <em className="font-medium text-[#8a5e4b]">curiosity about people</em> with <em className="font-medium text-[#8a5e4b]">practical product building</em>.
+                    Analysing data and volunteering with NSS reinforced the same lesson: tools only work when they serve real people clearly. Now I&apos;m focused on <strong className="font-semibold text-[#34312f]">UI/UX design, product design, and UX research</strong> — combining <em className="font-medium text-[#8a5e4b]">curiosity about people</em> with my background in data and practical product building.
                   </p>
                 </div>
               </div>

@@ -10,8 +10,8 @@ const hand = Caveat({ subsets: ['latin'], variable: '--font-hand' });
 export const metadata: Metadata = {
   title: 'Tanvi Bhadane — A Little Journal of a Curious Mind',
   description:
-    'A scrapbook-style portfolio by Tanvi Bhadane — exploring UX/UI, product design, data analytics, and building thoughtful digital experiences.',
-  keywords: ['Tanvi Bhadane', 'portfolio', 'data analytics', 'UI/UX', 'web development', 'design'],
+    'A scrapbook-style portfolio by Tanvi Bhadane — focused on UI/UX design, product design, and UX research, supported by technology and data.',
+  keywords: ['Tanvi Bhadane', 'UI/UX Design', 'Product Design', 'UX Research', 'portfolio', 'data analytics'],
   openGraph: {
     title: 'Tanvi Bhadane — A Little Journal of a Curious Mind',
     description:

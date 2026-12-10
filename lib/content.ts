@@ -144,13 +144,13 @@ export const projects: Project[] = [
   {
     slug: 'ai-recruiting-agent',
     number: '01',
-    category: 'UI/UX Design & Frontend',
+    category: 'UI/UX Design & Research',
     timeline: 'Fourth Year · Sem 1',
     title: 'AI Recruiter Voice Agent',
     description:
       'A dual-sided platform exploring how recruiters can set up structured first-round interviews while candidates speak with a voice-based AI interviewer.',
     contribution:
-      'Secondary research, system and user flows, sketches, wireframes, Figma design system and high-fidelity screens (retrospective redesign), plus frontend development.',
+      'Secondary research, system and user flows, sketches, wireframes, Figma design system and high-fidelity screens (retrospective redesign), plus frontend UI implementation.',
     tags: ['Figma', 'Next.js', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'VAPI AI'],
     link: 'https://github.com/tanvibhadane75-web/ai_recuriting_agent',
     linkLabel: 'View project repository',
@@ -161,7 +161,7 @@ export const projects: Project[] = [
       projectType: 'Academic Team Project',
       duration: 'Fourth Year – Semester 1',
       team: '4 Members',
-      role: 'UI/UX Design, Secondary Research & Frontend Development',
+      role: 'UI/UX Designer & Researcher | Product Development',
       problem: 'Recruiters spend time preparing first-round questions, arranging interviews and keeping track of candidate responses. The project explores how to make that first stage easier to organise.',
       users: 'Recruiters who set up and review interviews, and candidates who complete a voice-based interview.',
       existingProcess: 'Preparing questions, scheduling conversations and reviewing responses can leave recruiters managing several small tasks for each candidate.',

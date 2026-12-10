@@ -73,7 +73,7 @@ const recruiterExplorations: WireframeScreen[] = [
       caption: 'Paper exploration grouping job inputs, interview parameters, and optional AI tone pills cleanly above primary actions.',
     },
     missingNote:
-      'No low-fidelity digital wireframe was archived for Create Interview; the completed interface moves straight from this paper exploration into Section 07 — Final UI.',
+      'Digital low-fidelity wireframe unavailable in the project archive; only the original paper sketch was preserved ahead of Section 07 — Final UI.',
   },
   {
     number: '03',
@@ -149,7 +149,7 @@ const candidateExplorations: WireframeScreen[] = [
       caption: 'Low-fidelity digital wireframe establishing pre-flight hardware checks and calm step-by-step guidance before voice capture starts.',
     },
     missingNote:
-      'No separate paper sketch was archived for the Instructions screen (a previously misplaced live-interview sketch has been moved to 06 — Candidate Voice Interview – Live).',
+      'Original paper sketch unavailable in the project archive (a previously misplaced live-interview sketch belongs to 06 — Candidate Voice Interview – Live).',
   },
   {
     number: '06',
@@ -206,7 +206,7 @@ const candidateExplorations: WireframeScreen[] = [
       caption: 'Digital wireframe establishing clear session closure with a role summary, submission confirmation, and Back to Home exit.',
     },
     missingNote:
-      'No paper sketch was archived for Interview Completed; this digital wireframe transitions directly into the final confirmation view in Section 07 — Final UI.',
+      'Original paper sketch unavailable in the project archive; only the digital wireframe was preserved ahead of Section 07 — Final UI.',
   },
 ];
 
@@ -285,14 +285,14 @@ function ScreenExplorationCard({ screen }: { screen: WireframeScreen }) {
             {screen.number} · {screen.journey} Journey
           </span>
           {hasPair ? (
-            <span className="inline-flex items-center gap-1.5 border border-[#E9D18E]/40 bg-[#1a1613] px-2.5 py-0.5 font-hand text-sm text-[#E9D18E]">
+            <span className="inline-flex items-center gap-1.5 border border-[#E9D18E]/40 bg-[#2a2420] px-2.5 py-0.5 font-hand text-sm text-[#E9D18E]">
               Early Sketch
               <ArrowRight className="size-3.5" aria-hidden="true" />
               Digital Wireframe
             </span>
           ) : (
-            <span className="inline-flex items-center border border-white/15 bg-[#1a1613] px-2.5 py-0.5 font-hand text-sm text-[#e6c7a8]">
-              {screen.sketch ? 'Early Sketch Only' : 'Digital Wireframe Only'}
+            <span className="inline-flex items-center border border-white/15 bg-[#2a2420] px-2.5 py-0.5 font-hand text-sm text-[#e6c7a8]">
+              {screen.sketch ? 'Early Sketch Only · Wireframe Unavailable' : 'Digital Wireframe Only · Sketch Unavailable'}
             </span>
           )}
         </div>
