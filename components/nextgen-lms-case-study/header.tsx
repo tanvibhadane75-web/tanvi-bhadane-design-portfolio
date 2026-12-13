@@ -9,14 +9,14 @@ const projectDetails = [
   { label: 'Project type', value: 'Academic Team Project (Collaborative Build)' },
   { label: 'Project category', value: 'Learning Management System' },
   { label: 'Target users', value: 'Students (Classes 4–9), Teachers, Institutions & Admins' },
-  { label: 'My role', value: 'UI Designer & Frontend Developer | User Flow Design' },
+  { label: 'My role', value: 'UI Designer | User Flow Design' },
   {
-    label: 'UI & frontend tools',
-    value: 'Next.js 15, React, TypeScript, Tailwind CSS v4, shadcn/ui, Framer Motion, Recharts',
+    label: 'Design focus',
+    value: 'User flows, role-based interface layouts, colour accents, typography & reusable UI elements',
   },
   {
-    label: 'Team backend context',
-    value: 'NextAuth v5, Neon PostgreSQL, @react-pdf/renderer, Nodemailer',
+    label: 'Team collaboration',
+    value: 'UI & user flow design alongside team engineers who handled implementation',
   },
 ];
 
@@ -45,7 +45,7 @@ export function LmsCaseStudyHeader() {
     <header className="mt-10 flex min-w-0 flex-col gap-10">
       <div className="flex flex-col gap-5">
         <p className="font-hand text-xl text-[#D9B7A5]">
-          case file 02 · ui designer &amp; frontend developer · user flow design
+          case file 02 · ui designer · user flow design
         </p>
         <h1 className="font-serif-display text-5xl leading-tight text-[#f5efe5] md:text-7xl">
           NextGen School LMS
@@ -118,9 +118,9 @@ export function LmsOverviewSection() {
       </Lead>
 
       <Paragraph>
-        I worked on this as part of a collaborative team project. My focus was on mapping the user
-        flows across roles, designing the UI, and building the frontend screens, while backend data,
-        database queries, and authentication infrastructure were shared team engineering work.
+        I worked on this as part of an academic team project. My contribution was strictly focused
+        on UI design and user flow planning across all four roles, while frontend, backend,
+        database, and authentication implementation were handled by the development team.
       </Paragraph>
 
       <dl className="grid gap-x-8 gap-y-5 border-y border-white/15 py-6 sm:grid-cols-2 lg:grid-cols-3">

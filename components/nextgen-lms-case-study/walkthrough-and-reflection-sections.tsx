@@ -84,12 +84,12 @@ const authDashboards = [
 ];
 
 const myContributions = [
-  'User flow design for Student, Teacher, Institution, and Admin roles',
-  'UI structure and visual design across onboarding and portal views',
-  'Role-based interface planning (grouping courses by class and separating admin approvals)',
-  'Frontend screen development in Next.js 15, React, TypeScript, and Tailwind CSS',
-  'Reusable interface components (shared sidebar layout, navigation menus, and cards)',
-  'Interactive onboarding and learning interface contributions (registration tabs, quizzes, and lesson checklists)',
+  'Understanding the requirements of Students, Teachers, Institutions, and Admins',
+  'Planning user flows and journeys across onboarding, learning, and approval tasks',
+  'Designing clear interface layouts for each role workspace',
+  'Choosing colour combinations and role-based gradient accents to keep workspaces distinct',
+  'Selecting typography and designing cards, buttons, tabs, and navigation elements',
+  'Maintaining a consistent visual style across the platform',
 ];
 
 const myReflections = [
@@ -98,12 +98,12 @@ const myReflections = [
     text: 'Young students need clear, encouraging screens that highlight one action at a time, while teachers and admins need tidy queues for approvals and grading. Keeping those interfaces separate stopped any single page from feeling crowded.',
   },
   {
-    title: 'Connecting UI design with frontend code',
-    text: 'Building the frontend screens in Next.js helped me spot missing states early, like pending teacher approvals and email OTP messages, rather than only designing happy paths.',
+    title: 'Keeping consistency across four roles',
+    text: 'Planning user flows alongside shared UI elements like cards, buttons, and navigation helped all four role portals feel connected while giving each user a distinct visual identity.',
   },
   {
     title: 'What I would improve next',
-    text: 'Formal user interviews and usability tests were not done for this project. Testing the live flows with Classes 4–9 students and school teachers would show whether registration and quiz screens feel natural in real classrooms.',
+    text: 'Formal user interviews and usability tests were not conducted for this project. Testing the flows with Classes 4–9 students and school teachers would show whether registration and quiz screens feel natural in real classrooms.',
   },
 ];
 
@@ -181,7 +181,7 @@ export function LmsWalkthroughAndReflectionSections() {
         <CaseSubsection title="Authenticated Dashboards (Behind Login)">
           <Paragraph>
             Because the role dashboards require login sessions, they do not have public captures
-            yet. Here is what each logged-in workspace handles inside the shared codebase:
+            yet. Here is what each logged-in workspace handles inside the platform:
           </Paragraph>
           <div className="grid gap-4 md:grid-cols-2">
             {authDashboards.map((item) => (
@@ -203,13 +203,21 @@ export function LmsWalkthroughAndReflectionSections() {
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="flex flex-col gap-5 lg:col-span-6">
             <h3 className="font-serif-display text-2xl text-[#f5efe5]">My Contribution</h3>
+            <p className="text-sm leading-relaxed text-[#e3dcd3]">
+              My main contribution to this project was UI design and user flow planning. I worked on
+              understanding the requirements of different users, such as students, teachers,
+              institutions and administrators. Based on their needs, I planned their user journeys
+              and designed the interface layouts. I also worked on the visual design, including
+              colour combinations, typography, cards and navigation, to make the platform easy to
+              understand and use.
+            </p>
             <BulletList items={myContributions} />
             <div className="border border-white/15 bg-[#221d19] p-5 text-sm leading-relaxed text-[#d5cec5]">
               <p className="font-hand text-lg text-[#E9D18E]">Collaborative team scope</p>
               <p className="mt-1">
-                NextGen School was a team build. My focus stayed on UI design, user flows, reusable
-                components, and frontend screens, while database setup, backend APIs, email OTP
-                services, and server-side authentication were collaborative engineering work.
+                This was an academic team project. My personal contribution stayed focused on UI
+                design and user flow planning, while frontend engineering, backend APIs, database
+                setup, and authentication were handled by the development side of the team.
               </p>
             </div>
           </div>

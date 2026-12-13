@@ -271,7 +271,7 @@ export function LmsDiscoverySections() {
         <Paragraph>
           I mapped how each of the four roles signs in and reaches their main tasks. Separate
           low-fidelity wireframe files were not archived for this project, so the layouts were
-          planned directly using shared page shells and component groups in the app.
+          planned directly around the platform&apos;s main screen areas and reusable UI groups.
         </Paragraph>
 
         <CaseSubsection title="Role Journeys">
