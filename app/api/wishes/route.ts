@@ -25,15 +25,18 @@ function cleanEnv(value: string | undefined): string {
   return (value || '').trim().replace(/^["']|["']$/g, '').trim();
 }
 
-function classifySupabaseError(error: { code?: string; message?: string } | null): string {
+type SupabaseErrorLike = { code?: string; message?: string; details?: string } | null;
+
+function classifySupabaseError(error: SupabaseErrorLike): string {
   const code = error?.code || '';
-  const msg = (error?.message || '').toLowerCase();
-  if (code === '42P01' || code === 'PGRST205' || msg.includes('could not find the table')) return 'table_missing';
-  if (code === '42501' || msg.includes('row-level security') || msg.includes('permission denied')) return 'rls_denied';
-  if (msg.includes('invalid api key') || msg.includes('jwt') || code === 'PGRST301') return 'invalid_api_key';
-  if (msg.includes('fetch failed') || msg.includes('enotfound') || msg.includes('econnrefused') || msg.includes('timed out')) {
-    return 'supabase_unreachable_or_paused';
-  }
+  const raw = `${error?.message || ''} ${error?.details || ''}`.toLowerCase();
+  if (code === '42P01' || code === 'PGRST205' || raw.includes('could not find the table')) return 'table_missing';
+  if (code === '42501' || raw.includes('row-level security') || raw.includes('permission denied')) return 'rls_denied';
+  if (raw.includes('invalid api key') || raw.includes('jwt') || code === 'PGRST301') return 'invalid_api_key';
+  if (raw.includes('enotfound')) return 'supabase_dns_not_found_or_paused';
+  if (raw.includes('econnrefused')) return 'supabase_connection_refused';
+  if (raw.includes('timed out') || raw.includes('etimedout')) return 'supabase_timed_out';
+  if (raw.includes('fetch failed')) return 'supabase_unreachable_or_paused';
   return code || 'unknown_db_error';
 }
 

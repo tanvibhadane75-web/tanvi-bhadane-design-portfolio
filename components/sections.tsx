@@ -263,9 +263,8 @@ export function DreamWishJar() {
   const wishes = wishData?.wishes ?? [];
   const jarWishes = wishes;
   const visibleWishes = showAllWishes ? wishes : wishes.slice(0, 6);
-  const displayStatus =
-    status ||
-    (wishError ? 'The someday notes could not be loaded just yet, though you can still try adding yours.' : '');
+  const effectiveStatusKind: 'success' | 'error' | '' =
+    statusKind || (wishError && !status ? 'error' : '');
   const submittingRef = useRef(false);
   const destinationInputRef = useRef<HTMLInputElement | null>(null);
   const wishTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -529,17 +528,20 @@ export function DreamWishJar() {
               </button>
 
               <p
-                role={statusKind === 'error' ? 'alert' : 'status'}
+                role={effectiveStatusKind === 'error' ? 'alert' : 'status'}
                 aria-live="polite"
                 className={`min-h-5 text-sm font-medium leading-relaxed ${
-                  statusKind === 'error'
+                  effectiveStatusKind === 'error'
                     ? '!text-[#9e3f30]'
-                    : statusKind === 'success'
+                    : effectiveStatusKind === 'success'
                       ? '!text-[#3e5e40]'
                       : '!text-[#6b6258]'
                 }`}
               >
-                {displayStatus}
+                {status ||
+                  (wishError
+                    ? 'The someday notes could not be loaded right now, so saving may also be unavailable.'
+                    : '')}
               </p>
             </div>
           </form>
@@ -560,6 +562,10 @@ export function DreamWishJar() {
 
           {isLoading && wishes.length === 0 ? (
             <p className="mt-6 font-hand text-xl text-[#8a7a5c]">Gathering the little notes from the jar...</p>
+          ) : wishError && wishes.length === 0 ? (
+            <p role="alert" className="mt-6 font-hand text-xl text-[#9e3f30]">
+              The someday notes couldn&apos;t be loaded right now because the jar couldn&apos;t reach its database. Please try again in a little while.
+            </p>
           ) : wishes.length > 0 ? (
             <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {visibleWishes.map((wish, index) => {
