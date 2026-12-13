@@ -21,20 +21,44 @@ type WishRow = {
   created_at: string;
 };
 
+function cleanEnv(value: string | undefined): string {
+  return (value || '').trim().replace(/^["']|["']$/g, '').trim();
+}
+
+function classifySupabaseError(error: { code?: string; message?: string } | null): string {
+  const code = error?.code || '';
+  const msg = (error?.message || '').toLowerCase();
+  if (code === '42P01' || code === 'PGRST205' || msg.includes('could not find the table')) return 'table_missing';
+  if (code === '42501' || msg.includes('row-level security') || msg.includes('permission denied')) return 'rls_denied';
+  if (msg.includes('invalid api key') || msg.includes('jwt') || code === 'PGRST301') return 'invalid_api_key';
+  if (msg.includes('fetch failed') || msg.includes('enotfound') || msg.includes('econnrefused') || msg.includes('timed out')) {
+    return 'supabase_unreachable_or_paused';
+  }
+  return code || 'unknown_db_error';
+}
+
 function getSupabaseClients(): SupabaseClient[] {
-  const supabaseUrl = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
-  if (!supabaseUrl) return [];
+  const urls = [cleanEnv(process.env.SUPABASE_URL), cleanEnv(process.env.NEXT_PUBLIC_SUPABASE_URL)].filter(
+    (url, index, list) => url.startsWith('http') && list.indexOf(url) === index,
+  );
 
   const keys = [
-    (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim(),
-    (process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '').trim(),
+    cleanEnv(process.env.SUPABASE_SERVICE_ROLE_KEY),
+    cleanEnv(process.env.SUPABASE_ANON_KEY),
+    cleanEnv(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY),
   ].filter((key, index, list) => key.length > 0 && list.indexOf(key) === index);
 
-  return keys.map((key) =>
-    createClient(supabaseUrl, key, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    }),
-  );
+  const clients: SupabaseClient[] = [];
+  for (const url of urls) {
+    for (const key of keys) {
+      clients.push(
+        createClient(url, key, {
+          auth: { persistSession: false, autoRefreshToken: false },
+        }),
+      );
+    }
+  }
+  return clients;
 }
 
 const unavailable = () =>
@@ -83,7 +107,11 @@ export async function GET() {
   }
 
   return NextResponse.json(
-    { error: 'The someday notes could not be loaded right now.', code: lastError?.code ?? null },
+    {
+      error: 'The someday notes could not be loaded right now.',
+      code: lastError?.code || null,
+      reason: classifySupabaseError(lastError),
+    },
     { status: 500, headers: { 'Cache-Control': 'no-store' } },
   );
 }
@@ -177,7 +205,8 @@ export async function POST(request: Request) {
   return NextResponse.json(
     {
       error: 'Your wish could not be tucked into the jar right now. Please try again in a moment.',
-      code: lastError?.code ?? null,
+      code: lastError?.code || null,
+      reason: classifySupabaseError(lastError),
     },
     { status: 500 },
   );
