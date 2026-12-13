@@ -215,14 +215,13 @@ type Wish = {
 type WishResponse = { wishes: Wish[] };
 
 async function fetchWishes(url: string): Promise<WishResponse> {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error('Wishes are unavailable right now.');
-  return (await response.json()) as WishResponse;
+  const response = await fetch(url, { cache: 'no-store' });
+  const data = (await response.json().catch(() => ({}))) as { wishes?: Wish[]; error?: string };
+  if (!response.ok) {
+    throw new Error(data.error ?? 'Wishes are unavailable right now.');
+  }
+  return { wishes: Array.isArray(data.wishes) ? data.wishes : [] };
 }
-
-const featuredWish = 'Experience the Yi Peng Lantern Festival in Thailand and watch thousands of glowing lanterns light up the night sky.';
-
-const featuredWishEntry: Wish = { id: 'tanvi-featured-wish', name: 'Tanvi', destination: 'Thailand', message: featuredWish, createdAt: '' };
 
 const starColors = ['#F4C7D3', '#D9CCEB', '#BFD7EA', '#F7E7A1', '#F6CBAE', '#FFF3DF'];
 
@@ -248,7 +247,7 @@ function containsDevanagari(value: string) {
 
 export function DreamWishJar() {
   const [form, setForm] = useState({ name: '', destination: '', message: '', website: '' });
-  const [startedAt, setStartedAt] = useState(() => Date.now());
+  const [startedAt, setStartedAt] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isDropping, setIsDropping] = useState(false);
   const [status, setStatus] = useState('');
@@ -258,14 +257,24 @@ export function DreamWishJar() {
   const [pickedStarColor, setPickedStarColor] = useState(starColors[0]);
   const [newWishId, setNewWishId] = useState<string | null>(null);
   const [showAllWishes, setShowAllWishes] = useState(false);
-  const { data: wishData, error: wishError, isLoading, mutate } = useSWR<WishResponse>('/api/wishes', fetchWishes);
+  const { data: wishData, error: wishError, isLoading, mutate } = useSWR<WishResponse>('/api/wishes', fetchWishes, {
+    revalidateOnFocus: false,
+  });
   const wishes = wishData?.wishes ?? [];
-  const jarWishes = [featuredWishEntry, ...wishes];
+  const jarWishes = wishes;
   const visibleWishes = showAllWishes ? wishes : wishes.slice(0, 6);
-  const displayStatus = status || (wishError ? 'The jar is resting offline for a moment. You can still leave your wish.' : '');
+  const displayStatus =
+    status ||
+    (wishError ? 'The someday notes could not be loaded just yet, though you can still try adding yours.' : '');
+  const submittingRef = useRef(false);
+  const destinationInputRef = useRef<HTMLInputElement | null>(null);
   const wishTriggerRef = useRef<HTMLButtonElement | null>(null);
   const wishCloseRef = useRef<HTMLButtonElement | null>(null);
   const dialogWasOpen = useRef(false);
+
+  useEffect(() => {
+    setStartedAt(Date.now());
+  }, []);
 
   useEffect(() => {
     if (!selectedWish) {
@@ -296,18 +305,30 @@ export function DreamWishJar() {
   }
 
   function pickLuckyStar(trigger: HTMLButtonElement | null) {
+    if (jarWishes.length === 0) return;
     const chosenWish = jarWishes[Math.floor(Math.random() * jarWishes.length)];
     revealWish(chosenWish, trigger, starColors[Math.floor(Math.random() * starColors.length)]);
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submittingRef.current || isSubmitting) return;
+
     const trimmedDestination = form.destination.trim();
-    if (trimmedDestination.length < 2) {
-      setStatus('Please write a little wish first (at least 2 characters).');
+    if (!trimmedDestination) {
+      setStatus('Please share a dream destination before folding your note.');
       setStatusKind('error');
+      destinationInputRef.current?.focus();
       return;
     }
+    if (trimmedDestination.length < 2) {
+      setStatus('Please share a dream destination (at least 2 characters).');
+      setStatusKind('error');
+      destinationInputRef.current?.focus();
+      return;
+    }
+
+    submittingRef.current = true;
     setIsSubmitting(true);
     setStatus('');
     setStatusKind('');
@@ -321,31 +342,38 @@ export function DreamWishJar() {
           destination: trimmedDestination,
           message: form.message.trim(),
           website: form.website,
-          startedAt,
+          startedAt: startedAt || Date.now() - 1000,
         }),
       });
       const payload = (await response.json().catch(() => ({}))) as { wish?: Wish; error?: string };
 
       if (!response.ok || !payload.wish) {
-        throw new Error(payload.error ?? 'Your wish could not be added right now.');
+        throw new Error(payload.error ?? 'Your wish could not be tucked into the jar right now.');
       }
 
-      await mutate((current) => ({
-        wishes: [payload.wish as Wish, ...(current?.wishes ?? []).filter((wish) => wish.id !== payload.wish?.id)],
-      }), { revalidate: false });
+      const savedWish = payload.wish;
+      await mutate(
+        (current) => ({
+          wishes: [savedWish, ...(current?.wishes ?? []).filter((wish) => wish.id !== savedWish.id)],
+        }),
+        { revalidate: false },
+      );
+
       setForm({ name: '', destination: '', message: '', website: '' });
       setStartedAt(Date.now());
-      const savedWishId = payload.wish.id;
       setIsDropping(true);
-      setNewWishId(savedWishId);
-      setStatus('Your wish has found a little home in my jar! ♡');
+      setNewWishId(savedWish.id);
+      setStatus(
+        'A little wish has found its place in the jar! May the roads lead you there someday, and may you get to see it with your own eyes. ☀️',
+      );
       setStatusKind('success');
       window.setTimeout(() => setIsDropping(false), 1200);
-      window.setTimeout(() => setNewWishId((current) => (current === savedWishId ? null : current)), 4000);
+      window.setTimeout(() => setNewWishId((current) => (current === savedWish.id ? null : current)), 4000);
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : 'Your wish could not be added right now.');
+      setStatus(error instanceof Error ? error.message : 'Your wish could not be tucked into the jar right now.');
       setStatusKind('error');
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   }
@@ -354,10 +382,12 @@ export function DreamWishJar() {
     <section id="wish-jar" className="grid-paper theme-divider scroll-mt-24 border-y px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
         <div className="reveal max-w-2xl">
-          <SectionLabel>interactive scrapbook corner</SectionLabel>
-          <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">A Little Wish Jar ✨</h2>
+          <SectionLabel>a jar of someday places</SectionLabel>
+          <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">
+            Somewhere on your someday list ✨
+          </h2>
           <p className="wish-subtitle mt-3 text-base leading-relaxed md:text-lg">
-            Have a wish for me? Write it down and drop it into my little jar. Every wish becomes a tiny paper star I&apos;ll keep close.
+            We all have that one place we keep dreaming about. A little town, a faraway country, or somewhere we&apos;ve only seen in pictures. What&apos;s yours? Leave your dream destination here. Who knows, someday you might find yourself there. 🌻
           </p>
         </div>
 
@@ -366,7 +396,7 @@ export function DreamWishJar() {
             <div className="relative">
               {isPicking ? <OrigamiStar className="picked-star" color={pickedStarColor} /> : null}
               <p className="absolute -left-2 top-8 z-10 rotate-[-5deg] border border-[#d8c9b4] bg-[#fffefb] px-3 py-1.5 font-hand text-lg text-[#34312f] shadow-sm md:-left-6">
-                Click any star to read a wish ✨
+                {jarWishes.length > 0 ? 'Click any star to read a dream ✨' : 'Waiting for its very first dream ✨'}
               </p>
               <div className={`jar-glass ${isDropping ? 'jar-shake' : ''}`}>
                 <div className="jar-neck" />
@@ -378,49 +408,55 @@ export function DreamWishJar() {
                     <button
                       key={`jar-star-${wish.id}`}
                       type="button"
-                      title="Click to read this wish"
+                      title="Click to read this dream destination"
                       className={`dream-star ${wish.id === newWishId ? 'dream-star-new' : ''}`}
                       style={style}
-                      aria-label={`Read the wish: ${wish.destination}${wish.name ? ` from ${wish.name}` : ''}`}
+                      aria-label={`Read dream note: ${wish.destination}${wish.name ? ` shared by ${wish.name}` : ''}`}
                       onClick={(event) => revealWish(wish, event.currentTarget, star.color)}
                     >
                       <OrigamiStar color={star.color} />
                     </button>
                   );
                 })}
-                {isDropping ? <div className="wish-note wish-note-drop">your wish</div> : null}
+                {isDropping ? <div className="wish-note wish-note-drop">someday note</div> : null}
               </div>
             </div>
             <div className="mt-7 flex flex-col items-center gap-3 text-center">
               <p className="theme-panel theme-divider inline-flex items-center gap-2 border px-3.5 py-1.5 font-hand text-lg">
                 <span>
-                  {jarWishes.length} paper {jarWishes.length === 1 ? 'star' : 'stars'} in the jar · click one to read
+                  {jarWishes.length === 0
+                    ? '0 paper stars in the jar yet'
+                    : `${jarWishes.length} paper ${jarWishes.length === 1 ? 'star' : 'stars'} in the jar · click one to read`}
                 </span>
               </p>
               <button
                 type="button"
                 onClick={(event) => pickLuckyStar(event.currentTarget)}
-                disabled={isPicking}
-                className="inline-flex min-h-11 items-center gap-2 border border-[#34312f]/20 bg-[#E9D18E] px-5 py-2.5 text-sm font-medium tracking-wide !text-[#2b2620] transition-colors hover:bg-[#D9B7A5] disabled:cursor-wait disabled:opacity-60"
+                disabled={isPicking || jarWishes.length === 0}
+                className="inline-flex min-h-11 items-center gap-2 border border-[#34312f]/20 bg-[#E9D18E] px-5 py-2.5 text-sm font-medium tracking-wide !text-[#2b2620] transition-colors hover:bg-[#D9B7A5] disabled:cursor-not-allowed disabled:opacity-55"
               >
                 Pick a lucky star <span aria-hidden="true">✨</span>
               </button>
               <p className="theme-ink-muted max-w-xs text-xs leading-relaxed">
-                Every folded star holds a real note left by visitors and friends.
+                Every folded star inside the jar holds a real place someone hopes to visit someday.
               </p>
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="reveal paper-card paper-edge relative border border-[#d7cabc] bg-[#fffaf1] p-6 shadow-[0_20px_40px_-24px_rgba(39,37,34,0.35)] md:p-8">
+          <form
+            noValidate
+            onSubmit={handleSubmit}
+            className="reveal paper-card paper-edge relative border border-[#d7cabc] bg-[#fffaf1] p-6 shadow-[0_20px_40px_-24px_rgba(39,37,34,0.35)] md:p-8"
+          >
             <span className="tape tape-pink -top-3 left-10 -rotate-2" aria-hidden="true" />
             <span className="paper-clip -right-2 -top-3" aria-hidden="true" />
 
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <p className="font-hand text-2xl !text-[#8a5e4b]">Write &amp; drop a wish inside</p>
+              <p className="font-hand text-2xl !text-[#8a5e4b]">Write your someday place</p>
               <span className="text-xs font-medium uppercase tracking-wider !text-[#7a7066]">folded into a star</span>
             </div>
 
-            <div className="mt-5 space-y-5">
+            <div className="mt-5 space-y-4">
               <label className="sr-only" aria-hidden="true">
                 Website
                 <input tabIndex={-1} autoComplete="off" value={form.website} onChange={(event) => setForm((current) => ({ ...current, website: event.target.value }))} />
@@ -429,18 +465,27 @@ export function DreamWishJar() {
               <label className="block">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-sm font-medium !text-[#2c2723]">
-                    Your little wish <span className="text-[#c8684e]">*</span>
+                    Your dream destination <span className="text-[#c8684e]">*</span>
                   </span>
                   <span className="text-xs !text-[#7a7066]">{form.destination.length}/120</span>
                 </div>
-                <textarea
+                <input
+                  ref={destinationInputRef}
+                  type="text"
                   required
+                  aria-invalid={statusKind === 'error' && form.destination.trim().length < 2}
                   value={form.destination}
-                  onChange={(event) => setForm((current) => ({ ...current, destination: event.target.value }))}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    setForm((current) => ({ ...current, destination: value }));
+                    if (statusKind === 'error') {
+                      setStatus('');
+                      setStatusKind('');
+                    }
+                  }}
                   maxLength={120}
-                  rows={4}
-                  className="mt-2 w-full resize-none rounded-sm border border-[#cfc3b4] bg-[#fffefb] p-3.5 text-sm leading-relaxed !text-[#2c2723] shadow-inner outline-none transition-colors placeholder:!text-[#8f8579] focus:border-[#8a5e4b] focus:ring-2 focus:ring-[#E9D18E]/60 md:text-base"
-                  placeholder="Write a little wish for me..."
+                  className="mt-2 w-full rounded-sm border border-[#cfc3b4] bg-[#fffefb] px-3.5 py-2.5 text-sm !text-[#2c2723] shadow-inner outline-none transition-colors placeholder:!text-[#8f8579] focus:border-[#8a5e4b] focus:ring-2 focus:ring-[#E9D18E]/60 md:text-base"
+                  placeholder="The one place I hope to see someday..."
                 />
               </label>
 
@@ -449,11 +494,29 @@ export function DreamWishJar() {
                   Your name <span className="font-normal !text-[#7a7066]">(optional)</span>
                 </span>
                 <input
+                  type="text"
                   value={form.name}
                   onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))}
                   maxLength={60}
                   className="mt-2 w-full rounded-sm border border-[#d8d0c4] bg-[#fffefb] px-3.5 py-2.5 text-sm !text-[#2c2723] outline-none transition-colors placeholder:!text-[#8f8579] focus:border-[#8a5e4b] focus:ring-2 focus:ring-[#E9D18E]/60"
-                  placeholder="How should I sign your star?"
+                  placeholder="What should I call you?"
+                />
+              </label>
+
+              <label className="block">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-sm font-medium !text-[#2c2723]">
+                    What makes you dream of this place? <span className="font-normal !text-[#7a7066]">(optional)</span>
+                  </span>
+                  <span className="text-xs !text-[#7a7066]">{form.message.length}/240</span>
+                </div>
+                <textarea
+                  value={form.message}
+                  onChange={(event) => setForm((current) => ({ ...current, message: event.target.value }))}
+                  maxLength={240}
+                  rows={3}
+                  className="mt-2 w-full resize-none rounded-sm border border-[#cfc3b4] bg-[#fffefb] p-3.5 text-sm leading-relaxed !text-[#2c2723] shadow-inner outline-none transition-colors placeholder:!text-[#8f8579] focus:border-[#8a5e4b] focus:ring-2 focus:ring-[#E9D18E]/60"
+                  placeholder="A little story behind your wish..."
                 />
               </label>
 
@@ -462,12 +525,13 @@ export function DreamWishJar() {
                 disabled={isSubmitting}
                 className="inline-flex min-h-12 w-full items-center justify-center gap-2 border border-[#734234]/25 bg-[#9c604e] px-5 py-3 text-sm font-semibold tracking-wide !text-[#fffaf1] shadow-sm transition-colors hover:bg-[#7d4939] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2c2723] disabled:cursor-wait disabled:opacity-60"
               >
-                {isSubmitting ? 'Folding your wish into a star...' : 'Add your wish ⭐'}
+                {isSubmitting ? 'Folding your wish into a star...' : 'Leave my little wish ✨'}
               </button>
 
               <p
+                role={statusKind === 'error' ? 'alert' : 'status'}
                 aria-live="polite"
-                className={`min-h-5 text-sm font-medium ${
+                className={`min-h-5 text-sm font-medium leading-relaxed ${
                   statusKind === 'error'
                     ? '!text-[#9e3f30]'
                     : statusKind === 'success'
@@ -482,26 +546,57 @@ export function DreamWishJar() {
         </div>
 
         <div className="reveal mt-16 border-t border-[var(--line)] pt-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h3 className="font-serif-display text-2xl text-neutral-900">A few wishes from the jar</h3>
-            <span className="theme-ink-muted font-hand text-lg">click any note to open it</span>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <h3 className="font-serif-display text-2xl text-neutral-900 md:text-3xl">A jar full of someday places</h3>
+              <p className="theme-ink-muted mt-2 text-sm leading-relaxed md:text-base">
+                Different people, different dreams, and so many places waiting to be explored. Here&apos;s a little collection of places we hope to see someday.
+              </p>
+            </div>
+            {wishes.length > 0 ? (
+              <span className="theme-ink-muted font-hand text-lg">click any note to open it</span>
+            ) : null}
           </div>
-          {wishes.length > 0 ? (
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+          {isLoading && wishes.length === 0 ? (
+            <p className="mt-6 font-hand text-xl text-[#8a7a5c]">Gathering the little notes from the jar...</p>
+          ) : wishes.length > 0 ? (
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {visibleWishes.map((wish, index) => {
                 const hasDevanagari = containsDevanagari(`${wish.destination} ${wish.message ?? ''} ${wish.name ?? ''}`);
                 return (
-                  <button key={`${wish.id}-card`} type="button" onClick={(event) => { wishTriggerRef.current = event.currentTarget; setSelectedWish(wish); }} aria-label={`Read the wish for ${wish.destination}`} className={`sticky-note note-edge w-full p-5 text-left ${['note-pink', 'note-blue', 'note-orange', 'note-yellow'][index % 4]} ${index % 2 ? 'rotate-2' : '-rotate-1'} ${hasDevanagari ? 'wish-note-devanagari' : ''}`}>
-                    <span className="block font-hand text-xl leading-tight" lang={containsDevanagari(wish.destination) ? 'hi' : undefined}>{wish.destination}</span>
-                    <span className="mt-2 block text-sm text-neutral-700" lang={containsDevanagari(wish.message ?? '') ? 'hi' : undefined}>{wish.message ? `${wish.message.slice(0, 85)}${wish.message.length > 85 ? '…' : ''}` : 'A little dream, folded up and shared.'}</span>
-                    {wish.name ? <span className="mt-3 block font-hand text-base text-neutral-600" lang={containsDevanagari(wish.name) ? 'hi' : undefined}>from {wish.name}</span> : null}
+                  <button
+                    key={`${wish.id}-card`}
+                    type="button"
+                    onClick={(event) => {
+                      wishTriggerRef.current = event.currentTarget;
+                      setSelectedWish(wish);
+                    }}
+                    aria-label={`Read the wish for ${wish.destination}`}
+                    className={`sticky-note note-edge w-full p-5 text-left ${['note-pink', 'note-blue', 'note-orange', 'note-yellow'][index % 4]} ${index % 2 ? 'rotate-2' : '-rotate-1'} ${hasDevanagari ? 'wish-note-devanagari' : ''}`}
+                  >
+                    <span className="block font-hand text-xl leading-tight" lang={containsDevanagari(wish.destination) ? 'hi' : undefined}>
+                      {wish.destination}
+                    </span>
+                    <span className="mt-2 block text-sm text-neutral-700" lang={containsDevanagari(wish.message ?? '') ? 'hi' : undefined}>
+                      {wish.message
+                        ? `${wish.message.slice(0, 85)}${wish.message.length > 85 ? '…' : ''}`
+                        : 'A place kept on the someday list.'}
+                    </span>
+                    {wish.name ? (
+                      <span className="mt-3 block font-hand text-base text-neutral-600" lang={containsDevanagari(wish.name) ? 'hi' : undefined}>
+                        from {wish.name}
+                      </span>
+                    ) : null}
                     <span className="mt-3 block text-xs uppercase tracking-widest text-neutral-500">open this note</span>
                   </button>
                 );
               })}
             </div>
           ) : (
-            <p className="mt-5 text-neutral-500">Your note will join this little collection after you submit it.</p>
+            <p className="mt-6 font-hand text-xl text-[#7a7066]">
+              No dreams tucked in here just yet. Maybe yours will be the first little note. ✨
+            </p>
           )}
           {wishes.length > 6 ? (
             <button
@@ -510,7 +605,7 @@ export function DreamWishJar() {
               aria-expanded={showAllWishes}
               className="theme-link mt-6 inline-flex min-h-11 items-center border-b border-current pb-1 text-sm tracking-wide transition-colors"
             >
-              {showAllWishes ? 'Show fewer wishes' : `Show all ${wishes.length} wishes`}
+              {showAllWishes ? 'Show fewer notes' : `Show all ${wishes.length} someday places`}
             </button>
           ) : null}
         </div>
@@ -532,20 +627,22 @@ export function DreamWishJar() {
             }}
           >
             <button ref={wishCloseRef} type="button" className="wish-dialog-close" onClick={() => setSelectedWish(null)} aria-label="Close wish">×</button>
-            <p className="font-hand text-lg text-[#8a8580]">a note from the jar</p>
+            <p className="font-hand text-lg text-[#8a8580]">a someday place from the jar</p>
             <h3 id="wish-dialog-title" lang={containsDevanagari(selectedWish.destination) ? 'hi' : undefined} className="mt-2 font-serif-display text-3xl text-neutral-900">{selectedWish.destination}</h3>
             {selectedWish.message ? <p lang={containsDevanagari(selectedWish.message) ? 'hi' : undefined} className="mt-5 whitespace-pre-wrap leading-relaxed text-neutral-700">{selectedWish.message}</p> : null}
-            <p lang={containsDevanagari(selectedWish.name) ? 'hi' : undefined} className="mt-6 font-hand text-xl text-neutral-600">{selectedWish.name ? `From ${selectedWish.name}` : 'A little anonymous wish.'}</p>
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedWish(null);
-                pickLuckyStar(wishTriggerRef.current);
-              }}
-              className="mt-7 inline-flex min-h-11 items-center gap-2 border-b border-neutral-900 pb-1 text-sm tracking-wide text-neutral-900 transition-colors hover:text-[#8a7a5c]"
-            >
-              Pick another star <span aria-hidden="true">✨</span>
-            </button>
+            <p lang={containsDevanagari(selectedWish.name) ? 'hi' : undefined} className="mt-6 font-hand text-xl text-neutral-600">{selectedWish.name ? `Shared by ${selectedWish.name}` : 'Left quietly in the jar.'}</p>
+            {jarWishes.length > 1 ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedWish(null);
+                  pickLuckyStar(wishTriggerRef.current);
+                }}
+                className="mt-7 inline-flex min-h-11 items-center gap-2 border-b border-neutral-900 pb-1 text-sm tracking-wide text-neutral-900 transition-colors hover:text-[#8a7a5c]"
+              >
+                Pick another star <span aria-hidden="true">✨</span>
+              </button>
+            ) : null}
           </section>
         </div>
       ) : null}

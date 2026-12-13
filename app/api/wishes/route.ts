@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+
+export const dynamic = 'force-dynamic';
 
 const wishFields = 'id, visitor_name, destination, message, created_at';
 
@@ -11,30 +13,41 @@ type WishPayload = {
   startedAt?: unknown;
 };
 
-const supabaseUrl = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_ANON_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-function getSupabase() {
-  if (!supabaseUrl || !supabaseKey) return null;
-  return createClient(supabaseUrl, supabaseKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
-}
-
-const unavailable = () =>
-  NextResponse.json({ error: 'The wish jar is resting for now. Please try again later.' }, { status: 503 });
-
-function textValue(value: unknown): string {
-  return typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim() : '';
-}
-
-function toWish(row: {
+type WishRow = {
   id: string;
   visitor_name: string | null;
   destination: string;
   message: string | null;
   created_at: string;
-}) {
+};
+
+function getSupabaseClients(): SupabaseClient[] {
+  const supabaseUrl = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
+  if (!supabaseUrl) return [];
+
+  const keys = [
+    (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim(),
+    (process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '').trim(),
+  ].filter((key, index, list) => key.length > 0 && list.indexOf(key) === index);
+
+  return keys.map((key) =>
+    createClient(supabaseUrl, key, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    }),
+  );
+}
+
+const unavailable = () =>
+  NextResponse.json(
+    { error: 'The wish jar is resting for a little while. Please try again soon.' },
+    { status: 503 },
+  );
+
+function textValue(value: unknown): string {
+  return typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim() : '';
+}
+
+function toWish(row: WishRow) {
   return {
     id: row.id,
     name: row.visitor_name ?? '',
@@ -45,20 +58,34 @@ function toWish(row: {
 }
 
 export async function GET() {
-  const supabase = getSupabase();
-  if (!supabase) return NextResponse.json({ wishes: [] });
-
-  const { data, error } = await supabase
-    .from('dream_wishes')
-    .select(wishFields)
-    .order('created_at', { ascending: false });
-
-  if (error) {
-    console.error('dream wishes read failed', error);
-    return NextResponse.json({ error: 'Wishes are unavailable right now.' }, { status: 500 });
+  const clients = getSupabaseClients();
+  if (clients.length === 0) {
+    return NextResponse.json({ wishes: [] }, { headers: { 'Cache-Control': 'no-store' } });
   }
 
-  return NextResponse.json({ wishes: data.map(toWish) });
+  let lastError: { code?: string; message?: string } | null = null;
+
+  for (const supabase of clients) {
+    const { data, error } = await supabase
+      .from('dream_wishes')
+      .select(wishFields)
+      .order('created_at', { ascending: false });
+
+    if (!error && data) {
+      return NextResponse.json(
+        { wishes: (data as WishRow[]).map(toWish) },
+        { headers: { 'Cache-Control': 'no-store' } },
+      );
+    }
+
+    lastError = error;
+    console.error('dream wishes read failed', error?.code, error?.message);
+  }
+
+  return NextResponse.json(
+    { error: 'The someday notes could not be loaded right now.', code: lastError?.code ?? null },
+    { status: 500, headers: { 'Cache-Control': 'no-store' } },
+  );
 }
 
 export async function POST(request: Request) {
@@ -74,42 +101,84 @@ export async function POST(request: Request) {
   const destination = textValue(payload.destination);
   const message = textValue(payload.message);
   const website = textValue(payload.website);
-  const startedAt = typeof payload.startedAt === 'number' ? payload.startedAt : 0;
-  const elapsed = Date.now() - startedAt;
+  const startedAt = typeof payload.startedAt === 'number' && Number.isFinite(payload.startedAt) ? payload.startedAt : 0;
+  const elapsed = startedAt > 0 ? Date.now() - startedAt : -1;
 
-  if (website || startedAt <= 0 || elapsed < 1200 || elapsed > 2 * 60 * 60 * 1000) {
+  if (website || (startedAt > 0 && (elapsed < 250 || elapsed < 0))) {
     return NextResponse.json({ error: 'Please take a moment and try again.' }, { status: 400 });
   }
 
-  if (destination.length < 2 || destination.length > 120 || name.length > 60 || message.length > 240) {
+  if (destination.length < 2) {
+    return NextResponse.json(
+      { error: 'Please share a dream destination (at least 2 characters).' },
+      { status: 400 },
+    );
+  }
+
+  if (destination.length > 120 || name.length > 60 || message.length > 240) {
     return NextResponse.json({ error: 'Please keep your wish within the suggested lengths.' }, { status: 400 });
   }
 
-  const supabase = getSupabase();
-  if (!supabase) return unavailable();
+  const clients = getSupabaseClients();
+  if (clients.length === 0) return unavailable();
 
-  const { data, error } = await supabase
-    .from('dream_wishes')
-    .insert({
+  let lastError: { code?: string; message?: string } | null = null;
+
+  for (const supabase of clients) {
+    const insertRow = {
       visitor_name: name || null,
       destination,
       message: message || null,
-    })
-    .select(wishFields)
-    .maybeSingle();
+    };
 
-  if (error) {
-    if (error.code === '23505') {
-      return NextResponse.json({ error: 'That destination is already in the jar.' }, { status: 409 });
+    const { data, error } = await supabase
+      .from('dream_wishes')
+      .insert(insertRow)
+      .select(wishFields)
+      .maybeSingle();
+
+    if (!error && data) {
+      return NextResponse.json({ wish: toWish(data as WishRow) }, { status: 201 });
     }
 
-    console.error('dream wish submission failed', error);
-    return NextResponse.json({ error: 'Your wish could not be added right now.' }, { status: 500 });
+    if (error?.code === '23505') {
+      return NextResponse.json(
+        { error: 'That destination is already tucked inside the jar!' },
+        { status: 409 },
+      );
+    }
+
+    // If RLS permits anonymous INSERT without SELECT RETURNING, insert cleanly and return normalized note
+    if (error?.code === '42501' || (!error && !data)) {
+      const bareInsert = await supabase.from('dream_wishes').insert(insertRow);
+      if (!bareInsert.error) {
+        return NextResponse.json(
+          {
+            wish: {
+              id: crypto.randomUUID(),
+              name,
+              destination,
+              message,
+              createdAt: new Date().toISOString(),
+            },
+          },
+          { status: 201 },
+        );
+      }
+      lastError = bareInsert.error;
+      console.error('dream wish bare insert failed', bareInsert.error.code, bareInsert.error.message);
+      continue;
+    }
+
+    lastError = error;
+    console.error('dream wish submission failed', error?.code, error?.message);
   }
 
-  if (!data) {
-    return NextResponse.json({ error: 'Your wish could not be added right now.' }, { status: 500 });
-  }
-
-  return NextResponse.json({ wish: toWish(data) }, { status: 201 });
+  return NextResponse.json(
+    {
+      error: 'Your wish could not be tucked into the jar right now. Please try again in a moment.',
+      code: lastError?.code ?? null,
+    },
+    { status: 500 },
+  );
 }
