@@ -8,17 +8,12 @@ import { projects } from '@/lib/content';
 import { sectionNavLinks } from './data';
 import {
   HeroAndOverviewSection,
-  OriginalContextSection,
-  OverallSystemFlowSection,
-  OverviewSection,
-  ProblemSection,
-  ProposedApproachSection,
-  UserFlowsSection,
+  PlanningScreensSection,
+  ProblemAndUsersSection,
 } from './overview-sections';
-import { HighFidelityUiSection, LowFidelityWireframesSection } from './screens-sections';
+import { HighFidelityUiSection } from './screens-sections';
 import { DesignSystemSection } from './design-system-section';
-import { ExceptionsAndAccessibilitySection } from './scenarios-and-a11y-section';
-import { ContributionSection, DesignDecisionsSection, ReflectionSection } from './closing-sections';
+import { ContributionAndReflectionSection } from './closing-sections';
 
 export function BiotrackCaseStudy() {
   const currentIndex = projects.findIndex((item) => item.slug === 'biomedical-waste-management');
@@ -38,25 +33,17 @@ export function BiotrackCaseStudy() {
 
           <HeroAndOverviewSection />
           <StickyChapterNav sections={sectionNavLinks} label="BioTrack case study chapters" />
-          <OverviewSection />
-          <OriginalContextSection />
-          <ProblemSection />
-          <ProposedApproachSection />
-          <OverallSystemFlowSection />
-          <UserFlowsSection />
-          <LowFidelityWireframesSection />
-          <HighFidelityUiSection />
+          <ProblemAndUsersSection />
+          <PlanningScreensSection />
           <DesignSystemSection />
-          <DesignDecisionsSection />
-          <ExceptionsAndAccessibilitySection />
-          <ContributionSection />
-          <ReflectionSection />
+          <HighFidelityUiSection />
+          <ContributionAndReflectionSection />
 
           <nav className="mt-16 flex flex-col gap-6 border-t border-white/15 pt-8" aria-label="Navigate project case studies">
             <div className="flex flex-col justify-between gap-4 border border-white/15 bg-[#221d19] p-6 sm:flex-row sm:items-center">
               <div className="max-w-xl">
-                <p className="font-hand text-lg text-[#D9B7A5]">next project · {nextProject.number}</p>
-                <p className="mt-1 font-serif-display text-2xl text-[#f5efe5]">{nextProject.title}</p>
+                <p className="font-hand text-lg !text-[#D9B7A5]">next project · {nextProject.number}</p>
+                <p className="mt-1 font-serif-display text-2xl !text-[#f5efe5]">{nextProject.title}</p>
                 <p className="mt-2 text-sm leading-relaxed text-[#d5cec5]">{nextProject.description}</p>
               </div>
               <Link
@@ -71,7 +58,7 @@ export function BiotrackCaseStudy() {
                 ← Previous: {previousProject.title}
               </Link>
               <Link href="/work" className="font-hand text-lg text-[#e6c7a8] hover:text-[#E9D18E]">
-                All Work ({projects.length} projects)
+                Back to Work Archive
               </Link>
             </div>
           </nav>

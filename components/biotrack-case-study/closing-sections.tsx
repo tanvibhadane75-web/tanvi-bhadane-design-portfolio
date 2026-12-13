@@ -1,55 +1,63 @@
-import { designDecisions } from './data';
-import { CaseSection, JournalNote, Paragraph } from './primitives';
+import { BulletList } from '@/components/ai-recruiting-case-study/primitives';
+import { BIOTRACK_FIGMA_URL } from './data';
+import { CaseSection, JournalNote } from './primitives';
 
-export function DesignDecisionsSection() {
+const documentedWork = [
+  'Mapping system and user flows across three roles (4 flowcharts)',
+  'Creating eight low-fidelity wireframes',
+  'Designing eight high-fidelity screen concepts in Google Stitch',
+  'Creating the visual design system (colours, typography, status badges, and tables)',
+  'Exploring how hospital staff, collection drivers, and administrators use the system',
+];
+
+const reflectionPoints = [
+  {
+    label: 'Designing for different user roles',
+    text: 'Hospital staff, pickup drivers, and admins need very different views. Giving drivers a simple proposed scan screen while keeping detailed management tables inside admin views prevents screens from feeling crowded.',
+  },
+  {
+    label: 'Why clear status & QR visibility matter',
+    text: 'Showing collection status badges clearly and placing the QR code right beside the container form helps staff notice missing details or delayed pickups right away.',
+  },
+  {
+    label: 'What I would do next',
+    text: 'I have not tested these flows with hospital workers, pickup drivers, or facility admins yet. Conducting feedback sessions and usability tests with real users would be my next step to refine the handoff flow.',
+  },
+];
+
+export function ContributionAndReflectionSection() {
   return (
-    <CaseSection id="design-decisions" number="10" title="Key interface decisions">
-      <div className="grid gap-4 md:grid-cols-2">
-        {designDecisions.map((item) => (
-          <div key={item.num} className="flex flex-col gap-2 border border-white/15 bg-[#221d19] p-5">
-            <span className="font-hand text-lg text-[#E9D18E]">{item.num}</span>
-            <h3 className="font-serif-display text-xl text-[#f5efe5]">{item.title}</h3>
-            <p className="text-sm leading-relaxed text-[#d5cec5]">{item.description}</p>
+    <CaseSection id="contribution-and-reflection" number="07" title="My Contribution &amp; Reflection">
+      <div className="grid gap-6 lg:grid-cols-12">
+        <div className="flex flex-col gap-5 lg:col-span-6">
+          <h3 className="font-serif-display text-2xl text-[#f5efe5]">My Contribution</h3>
+          <JournalNote label="academic project vs. retrospective stitch work">
+            <p>
+              BioTrack began as an academic team project. The flows, wireframes, eight high-fidelity
+              screens, and design system shown here were created later as a retrospective UX/UI
+              exploration in Google Stitch—I am not claiming original backend development or
+              implementation of these dashboards.
+            </p>
+          </JournalNote>
+          <BulletList items={documentedWork} />
+        </div>
+
+        <div className="flex flex-col gap-5 lg:col-span-6">
+          <h3 className="font-serif-display text-2xl text-[#f5efe5]">My Reflection</h3>
+          <div className="flex flex-col gap-4">
+            {reflectionPoints.map((item) => (
+              <div key={item.label} className="border border-white/15 bg-[#221d19] p-5">
+                <p className="font-hand text-lg text-[#D9B7A5]">{item.label}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#d5cec5]">{item.text}</p>
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
       </div>
-    </CaseSection>
-  );
-}
 
-export function ContributionSection() {
-  return (
-    <CaseSection id="my-contribution" number="12" title="My actual contribution">
-      <JournalNote label="project origin & retrospective ux/ui scope">
-        <p className="font-medium">
-          BioTrack began as an academic team project. My exact original implementation responsibilities are not documented in the material available to me. The user flows, wireframes, high-fidelity screens and design system shown here were created later as a retrospective UX/UI exploration in Google Stitch.
-        </p>
-      </JournalNote>
-
-      <div className="border border-white/15 bg-[#221d19] p-5 md:p-6">
-        <p className="font-hand text-lg text-[#D9B7A5]">what this case study represents</p>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#d5cec5] md:text-base">
-          Rather than claiming original backend or full-stack ownership of every dashboard, this case study presents a retrospective UX/UI exploration in Google Stitch examining how role-separated interfaces can clarify handoffs—with the driver QR scanning screen kept strictly as a proposed mobile concept and all metrics, hospital details, and names marked as illustrative sample data.
-        </p>
-      </div>
-    </CaseSection>
-  );
-}
-
-export function ReflectionSection() {
-  return (
-    <CaseSection id="reflection" number="13" title="Reflection and future improvements">
-      <div className="flex max-w-3xl flex-col gap-4">
-        <Paragraph>
-          Working through the different roles made me think about how much information each person actually needs. The hospital staff experience centres on registration and tracking, the driver concept keeps scanning as the main action, and the administrator experience brings management and reporting together.
-        </Paragraph>
-        <Paragraph>
-          If I continued developing this project, I would want to test the flows with people who handle biomedical waste collection and refine the screens based on what they find difficult.
-        </Paragraph>
-      </div>
       <div className="pt-2">
         <a
-          href="https://www.figma.com/design/pQcHPQ8Dj1rwQ7u72P71ih/Workspace?node-id=1-1833&t=hJfdfHu3UiIChulR-1"
+          href={BIOTRACK_FIGMA_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-11 items-center gap-2 bg-[#E9D18E] px-5 py-2.5 text-sm font-medium tracking-wide !text-[#2b2620] transition-colors hover:bg-[#D9B7A5]"

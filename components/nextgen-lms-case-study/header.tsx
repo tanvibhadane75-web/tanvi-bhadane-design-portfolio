@@ -6,54 +6,61 @@ import { CaseSection, Lead, Paragraph } from '@/components/ai-recruiting-case-st
 import { useCaseStudyLightbox } from '@/components/ai-recruiting-case-study/image-lightbox';
 
 const projectDetails = [
-  { label: 'Project Type', value: 'Collaborative Multi-Role Web Platform' },
-  { label: 'Target Learners', value: 'School Students (Classes 4-9)' },
-  { label: 'Platform Roles', value: 'Student, Teacher, Institution, Admin' },
-  { label: 'My Role', value: 'UI Designer & Frontend Developer | User Flow Design' },
-  { label: 'Frontend & UI Stack', value: 'Next.js 15, React, TypeScript, Tailwind CSS v4, shadcn/ui, Framer Motion, Recharts' },
-  { label: 'Team Backend Context', value: 'Collaborative engineering with NextAuth v5, Neon PostgreSQL, @react-pdf/renderer, and Nodemailer' },
+  { label: 'Project type', value: 'Academic Team Project (Collaborative Build)' },
+  { label: 'Project category', value: 'Learning Management System' },
+  { label: 'Target users', value: 'Students (Classes 4–9), Teachers, Institutions & Admins' },
+  { label: 'My role', value: 'UI Designer & Frontend Developer | User Flow Design' },
+  {
+    label: 'UI & frontend tools',
+    value: 'Next.js 15, React, TypeScript, Tailwind CSS v4, shadcn/ui, Framer Motion, Recharts',
+  },
+  {
+    label: 'Team backend context',
+    value: 'NextAuth v5, Neon PostgreSQL, @react-pdf/renderer, Nodemailer',
+  },
 ];
 
 export const lmsChapterLinks = [
   { href: '#overview', num: '01', label: 'Overview' },
-  { href: '#problem', num: '02', label: 'Problem & Context' },
-  { href: '#requirements', num: '03', label: 'Requirements' },
-  { href: '#roles-and-flows', num: '04', label: 'Roles & Journeys' },
-  { href: '#wireframes', num: '05', label: 'Layout & IA' },
-  { href: '#ui-design', num: '06', label: 'Design Decisions' },
-  { href: '#frontend', num: '07', label: 'Frontend' },
-  { href: '#walkthrough', num: '08', label: 'Walkthrough' },
-  { href: '#contribution', num: '09', label: 'Contribution' },
-  { href: '#reflection', num: '10', label: 'Reflection' },
+  { href: '#the-problem', num: '02', label: 'The Problem' },
+  { href: '#understanding-the-users', num: '03', label: 'Users' },
+  { href: '#planning-the-screens', num: '04', label: 'Planning the Screens' },
+  { href: '#visual-design', num: '05', label: 'Visual Design' },
+  { href: '#final-designs', num: '06', label: 'Final Designs' },
+  { href: '#contribution-and-reflection', num: '07', label: 'Contribution & Reflection' },
 ];
 
 const heroPreview = {
   src: '/projects/nextgen-school-lms/01-landing-hero.png',
-  alt: 'Live public landing hero screenshot of NextGen School showing navigation, Grades 4-9 badge, and primary call-to-action buttons',
+  alt: 'Live public landing screen of NextGen School showing navigation, Grades 4-9 badge, and call-to-action buttons',
   title: '01. NextGen School Public Landing Page',
   caption:
-    'Live screenshot captured from lms-school-rust.vercel.app at 1440px desktop width, showing public onboarding entry into role-based login and registration.',
+    'Live screenshot from lms-school-rust.vercel.app showing the student-friendly entry into login and signup.',
 };
 
 export function LmsCaseStudyHeader() {
   const { openGallery } = useCaseStudyLightbox();
 
   return (
-    <header className="mt-10 flex min-w-0 flex-col gap-12">
+    <header className="mt-10 flex min-w-0 flex-col gap-10">
       <div className="flex flex-col gap-5">
-        <p className="font-hand text-xl text-[#D9B7A5]">case file 02 · ui design, user flows &amp; frontend</p>
+        <p className="font-hand text-xl text-[#D9B7A5]">
+          case file 02 · ui designer &amp; frontend developer · user flow design
+        </p>
         <h1 className="font-serif-display text-5xl leading-tight text-[#f5efe5] md:text-7xl">
-          NextGen School (LMS)
+          NextGen School LMS
         </h1>
         <p className="max-w-2xl text-lg leading-relaxed text-[#d5cec5]">
-          A multi-role learning management platform for Classes 4 to 9, pairing video-based lessons, interactive quizzes, and verifiable certificates for students with separate management portals for teachers, institutions, and administrators.
+          A learning management platform for students from Classes 4 to 9. It brings together
+          video lessons, quizzes, and certificates for students, alongside separate portals for
+          teachers, institutions, and administrators.
         </p>
         <div className="flex flex-wrap items-center gap-6">
           <a
             href="https://lms-school-rust.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 border-b border-[#e6c7a8] pb-1 text-sm text-[#e6c7a8] transition-colors hover:text-[#E9D18E]"
+            className="inline-flex min-h-11 items-center gap-2 bg-[#E9D18E] px-5 py-2.5 text-sm font-medium tracking-wide !text-[#2b2620] transition-colors hover:bg-[#D9B7A5]"
           >
             Open live website <span aria-hidden="true">↗</span>
             <span className="sr-only"> (opens in a new tab)</span>
@@ -62,7 +69,7 @@ export function LmsCaseStudyHeader() {
             href="https://github.com/Creator-Research-VIIT/LMS_School"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 border-b border-white/25 pb-1 text-sm text-[#d5cec5] transition-colors hover:text-[#E9D18E]"
+            className="inline-flex min-h-11 items-center gap-2 border-b border-[#e6c7a8] pb-1 text-sm text-[#e6c7a8] transition-colors hover:text-[#E9D18E]"
           >
             View GitHub repository <span aria-hidden="true">↗</span>
             <span className="sr-only"> (opens in a new tab)</span>
@@ -70,7 +77,7 @@ export function LmsCaseStudyHeader() {
         </div>
       </div>
 
-      <figure className="flex flex-col gap-4">
+      <figure className="flex flex-col gap-3">
         <button
           type="button"
           onClick={(event) => openGallery([heroPreview], 0, event.currentTarget)}
@@ -94,7 +101,7 @@ export function LmsCaseStudyHeader() {
           </span>
         </button>
         <figcaption className="font-hand text-xl text-[#e6c7a8]">
-          Live landing screen (lms-school-rust.vercel.app), introducing NextGen School for Grades 4 to 9 and routing users into role-specific login or registration.
+          Live public landing screen (lms-school-rust.vercel.app) for Grades 4 to 9.
         </figcaption>
       </figure>
     </header>
@@ -103,17 +110,22 @@ export function LmsCaseStudyHeader() {
 
 export function LmsOverviewSection() {
   return (
-    <CaseSection id="overview" number="01" title="Project Overview">
+    <CaseSection id="overview" number="01" title="Overview">
       <Lead>
-        Designing and building an educational platform where young learners feel encouraged while educators, institutions, and admins keep full operational clarity.
+        NextGen School LMS is a learning management platform for students from Classes 4 to 9,
+        combining lessons, quizzes, and certificates with separate workspaces for teachers,
+        institutions, and admins.
       </Lead>
+
       <Paragraph>
-        NextGen School is an implemented full-stack Next.js Learning Management System tailored for school students from Class 4 to Class 9. Rather than treating every user identically, the platform organizes public discovery, OTP-verified registration, and four authenticated dashboards around each role&apos;s exact responsibilities.
+        I worked on this as part of a collaborative team project. My focus was on mapping the user
+        flows across roles, designing the UI, and building the frontend screens, while backend data,
+        database queries, and authentication infrastructure were shared team engineering work.
       </Paragraph>
 
-      <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <dl className="grid gap-x-8 gap-y-5 border-y border-white/15 py-6 sm:grid-cols-2 lg:grid-cols-3">
         {projectDetails.map((item) => (
-          <div key={item.label} className="border border-white/15 bg-[#221d19] p-5">
+          <div key={item.label}>
             <dt className="font-hand text-lg text-[#D9B7A5]">{item.label}</dt>
             <dd className="mt-1 text-sm leading-relaxed text-[#f5efe5]">{item.value}</dd>
           </div>

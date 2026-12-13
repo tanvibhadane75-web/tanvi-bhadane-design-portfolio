@@ -1,121 +1,121 @@
 'use client';
 
-import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Lock, ZoomIn } from 'lucide-react';
-import { CaseSection, CaseSubsection, Paragraph, BulletList } from '@/components/ai-recruiting-case-study/primitives';
-import { ImagePlaceholder } from '@/components/ai-recruiting-case-study/image-placeholder';
+import { Lock, ZoomIn } from 'lucide-react';
+import {
+  BulletList,
+  CaseSection,
+  CaseSubsection,
+  Paragraph,
+} from '@/components/ai-recruiting-case-study/primitives';
 import { useCaseStudyLightbox, type LightboxImage } from '@/components/ai-recruiting-case-study/image-lightbox';
 
 const publicScreens = [
   {
     src: '/projects/nextgen-school-lms/01-landing-hero.png',
-    title: '01. Public Landing Hero (/)',
-    route: '/',
-    surfaceLabel: 'Live public screen',
+    title: '01. Public Landing Page',
     alt: 'NextGen School public landing page hero with Grades 4-9 badge, Start Learning Now, and Browse Courses buttons',
-    caption: 'Top navigation (Login, Get Started) and Grades 4-9 hero framing leading users directly into onboarding.',
+    whatUserCanDo:
+      'See what the platform teaches for Classes 4 to 9, jump into learning, or browse courses right away.',
+    designDecision:
+      'I used bright colours and clear Start Learning and Browse Courses buttons so students immediately know where to begin.',
   },
   {
     src: '/projects/nextgen-school-lms/02-landing-features-stats.png',
-    title: '02. Core Features & Platform Highlights (/)',
-    route: '/#features',
-    surfaceLabel: 'Live public screen',
+    title: '02. Features & Platform Highlights',
     alt: 'Four core NextGen School feature cards covering Fun Video Lessons, Interactive Quizzes, Earn Certificates, and Track Progress',
-    caption: 'Four feature pillars introducing video lessons, quizzes, certificates, and progress tracking before signup.',
+    whatUserCanDo:
+      'Quickly understand the four main study features: video lessons, quizzes, certificates, and progress tracking.',
+    designDecision:
+      'I split the features into four simple cards with clear icons instead of long paragraphs so parents and students can scan them quickly.',
   },
   {
     src: '/projects/nextgen-school-lms/03-landing-ai-teaser-cta.png',
-    title: '03. AI Buddy Teaser & Role Entry CTAs (/)',
-    route: '/#cta',
-    surfaceLabel: 'Live public screen',
-    alt: 'Meet Buddy Coming Soon card paired with Create Free Account and Join as Teacher call-to-action buttons',
-    caption: 'Coming Soon AI buddy teaser above role-split registration actions (Student account vs Join as Teacher).',
+    title: '03. AI Buddy Teaser & Role Entry',
+    alt: 'Meet Buddy Coming Soon card paired with Create Free Account and Join as Teacher buttons',
+    whatUserCanDo:
+      'Preview upcoming helper features and choose whether to sign up as a Student or join as a Teacher.',
+    designDecision:
+      'I separated Create Free Account and Join as Teacher side by side so different users start in the right onboarding flow.',
   },
   {
     src: '/projects/nextgen-school-lms/04-login-screen.png',
-    title: '04. Role-Split Login Screen (/login)',
-    route: '/login',
-    surfaceLabel: 'Live public screen',
-    alt: 'NextGen School Login screen with Student & Teacher tab vs Institution tab and Admin Login link',
-    caption: 'Unified login card separating Student & Teacher credentials from Institution login and Admin entry.',
+    title: '04. Login Screen',
+    alt: 'NextGen School Login screen with Student & Teacher tab separated from Institution and Admin entry',
+    whatUserCanDo:
+      'Switch between Student & Teacher login and Institution login, reset a password, or open Admin login.',
+    designDecision:
+      'I put role tabs at the top of one login card so students, teachers, and schools do not get mixed up on separate URLs.',
   },
   {
     src: '/projects/nextgen-school-lms/05-register-student.png',
-    title: '05. Adaptive Student Registration (/register)',
-    route: '/register',
-    surfaceLabel: 'Live public screen',
-    alt: 'NextGen School registration form showing role selector, optional Institute dropdown, Class 4-9 selector, and password guidance',
-    caption: 'Adaptive signup form revealing optional Institute and Class 4-9 fields for students before OTP verification.',
+    title: '05. Student Registration Screen',
+    alt: 'NextGen School registration form showing role selector, optional Institute dropdown, and Class 4-9 selector',
+    whatUserCanDo:
+      'Pick an account role, choose their class from 4 to 9 and optional school, and create an account with email verification.',
+    designDecision:
+      'I showed Class and Institute fields only when Student is selected so teacher and school signups stay shorter.',
   },
 ];
 
-const publicGallery: LightboxImage[] = publicScreens.map((screen) => ({
-  src: screen.src,
-  alt: screen.alt,
-  title: screen.title,
-  caption: screen.caption,
+const galleryItems: LightboxImage[] = publicScreens.map((s) => ({
+  src: s.src,
+  alt: s.alt,
+  title: s.title,
+  caption: `${s.whatUserCanDo} ${s.designDecision}`,
 }));
 
-const authPortalSlots = [
+const authDashboards = [
   {
-    label: 'Student Dashboard & Class-Grouped Courses (/dashboard/student · /courses)',
-    surfaceLabel: 'Authenticated screen · Descriptive route documentation',
-    note: 'Auth-gated workspace implementing course enrollment progress, XP/streak/badges summary, and Class 4-9 course sections.',
+    role: 'Student Dashboard & Courses (/dashboard/student · /courses/[courseId] · /quizzes/[id])',
+    purpose: 'Shows class-grouped courses, embedded video modules, step-by-step quizzes, and certificate downloads.',
   },
   {
-    label: 'Video Course Player & Interactive MCQ Quiz (/courses/[courseId] · /quizzes/[id])',
-    surfaceLabel: 'Authenticated screen · Descriptive route documentation',
-    note: 'Auth-gated learning view combining embedded YouTube modules, completion toggles, sequential quiz cards, and certificate unlocks.',
+    role: 'Teacher Portal (/dashboard/teacher · /courses/new · /enrollments)',
+    purpose: 'Lets approved teachers build Class 4–9 courses, review student enrollment requests, and grade assignments.',
   },
   {
-    label: 'Teacher Course Builder & Enrollment Approvals (/dashboard/teacher · /enrollments)',
-    surfaceLabel: 'Authenticated screen · Descriptive route documentation',
-    note: 'Auth-gated educator tools for creating class-tagged courses, building quizzes/assignments, and approving student enrollments.',
+    role: 'Institution Overview (/dashboard/institution)',
+    purpose: 'Gives partner schools cohort progress and completion charts across enrolled students.',
   },
   {
-    label: 'Institution Trends & Admin Approvals Queue (/dashboard/institution · /dashboard/admin/approvals)',
-    surfaceLabel: 'Authenticated screen · Descriptive route documentation',
-    note: 'Auth-gated Recharts cohort analytics and admin moderation queue approving teacher/institution accounts and courses.',
+    role: 'Admin Approvals (/dashboard/admin)',
+    purpose: 'Allows admins to approve pending teacher and school accounts and review newly created courses.',
   },
 ];
 
-const captureChecklist = [
-  'Student logged-in dashboard showing Class 4-9 course sections (/dashboard/student)',
-  'Lesson player with embedded video and sequential quiz step (/courses/[courseId] or /quizzes/[id])',
-  'Teacher enrollments approval queue (/dashboard/teacher/enrollments)',
-  'Admin pending approvals queue or Institution analytics dashboard (/dashboard/admin or /dashboard/institution)',
+const myContributions = [
+  'User flow design for Student, Teacher, Institution, and Admin roles',
+  'UI structure and visual design across onboarding and portal views',
+  'Role-based interface planning (grouping courses by class and separating admin approvals)',
+  'Frontend screen development in Next.js 15, React, TypeScript, and Tailwind CSS',
+  'Reusable interface components (shared sidebar layout, navigation menus, and cards)',
+  'Interactive onboarding and learning interface contributions (registration tabs, quizzes, and lesson checklists)',
 ];
 
-const individualContributions = [
-  'User flow mapping across public discovery, 3-step OTP registration, role-split login, and four authenticated portal roles.',
-  'UI structure, visual hierarchy, and role-based visual differentiation across Student, Teacher, Institution, and Admin screens.',
-  'Frontend screen development using Next.js 15 App Router, React, TypeScript, Tailwind CSS v4, and reusable UI components (including DashboardLayout navigation and learning flows).',
-  'Interactive layout implementation for multi-step onboarding forms, role navigation shells, course views, and quiz interfaces.',
-];
-
-const teamBoundary = [
-  'My focus: UI design, user flow structure, frontend screen implementation, reusable interface components (DashboardLayout), and interactive client-side behaviour.',
-  'Collaborative team engineering: Backend API routes, Neon PostgreSQL database queries, NextAuth v5 authentication middleware, email OTP mailer, and server-side PDF rendering.',
-];
-
-const keyLearnings = [
-  'Designing across Classes 4 to 9 means keeping typography, feedback states, and navigation labels encouraging without hiding academic structure.',
-  'Separating user flows by permission boundary early prevents crowded screens where students, teachers, and admins compete for space.',
-  'Building frontend components directly in Next.js exposes edge states right away, such as Teacher/Institution approval waits, OTP retry states, and empty enrollment queues.',
-  'Keeping consistent shared shells (like DashboardLayout) lets four distinct roles share predictable layouts while keeping clear visual cues per role.',
+const myReflections = [
+  {
+    title: 'Designing for students, teachers, and admins',
+    text: 'Young students need clear, encouraging screens that highlight one action at a time, while teachers and admins need tidy queues for approvals and grading. Keeping those interfaces separate stopped any single page from feeling crowded.',
+  },
+  {
+    title: 'Connecting UI design with frontend code',
+    text: 'Building the frontend screens in Next.js helped me spot missing states early, like pending teacher approvals and email OTP messages, rather than only designing happy paths.',
+  },
+  {
+    title: 'What I would improve next',
+    text: 'Formal user interviews and usability tests were not done for this project. Testing the live flows with Classes 4–9 students and school teachers would show whether registration and quiz screens feel natural in real classrooms.',
+  },
 ];
 
 export function LmsWalkthroughAndReflectionSections() {
   const { openGallery } = useCaseStudyLightbox();
-  const [walkthroughIndex, setWalkthroughIndex] = useState(0);
-
-  const activeScreen = publicScreens[walkthroughIndex] ?? publicScreens[0];
 
   return (
     <>
-      <CaseSection id="walkthrough" number="08" title="Final Screens and Product Walkthrough">
+      {/* 06 — FINAL DESIGNS */}
+      <CaseSection id="final-designs" number="06" title="Final Designs">
         <Paragraph>
-          The interactive walkthrough below steps through the publicly accessible routes verified live at{' '}
+          Below are the five verified public screenshots from the live application at{' '}
           <a
             href="https://lms-school-rust.vercel.app/"
             target="_blank"
@@ -124,182 +124,108 @@ export function LmsWalkthroughAndReflectionSections() {
           >
             lms-school-rust.vercel.app ↗
           </a>
-          . Logged-in workspaces under /dashboard/[role] are protected behind authentication and kept strictly separate as documented route summaries until authenticated screenshots are captured.
+          . All logged-in dashboards sit behind authentication, so I kept them documented below
+          without creating fake screenshots.
         </Paragraph>
 
-        {/* Compact Guided Walkthrough of Verified Live Public Routes */}
-        <CaseSubsection title="Guided public route walkthrough (5 live captures)">
-          <div className="flex flex-col gap-4 border border-white/15 bg-[#2a2420] p-4 sm:p-6">
-            <div className="flex flex-wrap gap-2">
-              {publicScreens.map((screen, index) => {
-                const isSelected = index === walkthroughIndex;
-                return (
-                  <button
-                    key={screen.src}
-                    type="button"
-                    onClick={() => setWalkthroughIndex(index)}
-                    aria-pressed={isSelected}
-                    className={`min-h-[38px] border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D18E] ${
-                      isSelected
-                        ? 'border-[#E9D18E] bg-[#E9D18E] !text-[#2b2620]'
-                        : 'border-white/15 bg-[#221d19] text-[#d5cec5] hover:border-[#E9D18E]'
-                    }`}
-                  >
-                    {screen.title}
-                  </button>
-                );
-              })}
-            </div>
+        <div className="flex flex-col gap-10">
+          {publicScreens.map((screen, index) => (
+            <article
+              key={screen.src}
+              className="flex flex-col gap-5 border border-white/15 bg-[#2a2420] p-4 sm:p-6"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-serif-display text-2xl text-[#f5efe5] md:text-3xl">
+                  {screen.title}
+                </h3>
+                <span className="border border-[#E9D18E]/40 bg-[#221d19] px-2.5 py-0.5 font-hand text-sm text-[#E9D18E]">
+                  Live Public Screenshot
+                </span>
+              </div>
 
-            <div className="grid gap-5 lg:grid-cols-[1.35fr_0.95fr] lg:items-start">
               <button
                 type="button"
-                onClick={(event) => openGallery(publicGallery, walkthroughIndex, event.currentTarget)}
-                aria-label={`Inspect ${activeScreen.title} screenshot`}
-                className="group relative aspect-[16/10] w-full overflow-hidden border border-[#e2d9ce] bg-[#fffaf1] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D18E]"
+                onClick={(event) => openGallery(galleryItems, index, event.currentTarget)}
+                aria-label={`Inspect ${screen.title}`}
+                className="group relative aspect-[16/10] w-full cursor-zoom-in overflow-hidden border border-[#e2d9ce] bg-[#fffaf1] text-left focus-visible:outline-2 focus-visible:outline-[#E9D18E]"
               >
                 <img
-                  src={activeScreen.src}
-                  alt={activeScreen.alt}
+                  src={screen.src}
+                  alt={screen.alt}
                   loading="lazy"
                   className="h-full w-full object-contain p-2 transition-transform duration-200 group-hover:scale-[1.01]"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 border border-[#b9a898]/85 bg-[#fffaf1]/95 px-2.5 py-1 font-hand text-xs text-[#34312f]"
+                  className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 border border-[#b9a898]/85 bg-[#fffaf1]/95 px-2.5 py-1 font-hand text-sm !text-[#34312f]"
                 >
                   <ZoomIn className="size-3.5" />
-                  Zoom full capture
+                  Zoom screen
                 </span>
               </button>
 
-              <div className="case-note flex flex-col gap-3 bg-[#fffaf1] p-5 text-[#4a4239]">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2d9ce] pb-2.5">
-                  <span className="font-mono text-xs !text-[#8a5e4b]">{activeScreen.route}</span>
-                  <span className="border border-[#d8cbbd] bg-[#f6f1e8] px-2.5 py-0.5 text-[11px] font-medium !text-[#34312f]">
-                    {activeScreen.surfaceLabel}
-                  </span>
+              <dl className="case-note grid gap-4 bg-[#fffaf1] p-4 text-sm leading-relaxed text-[#4a4239] md:grid-cols-2 md:gap-6 md:p-5">
+                <div>
+                  <dt className="font-hand text-lg !text-[#8a5e4b]">What the user can do</dt>
+                  <dd className="mt-1">{screen.whatUserCanDo}</dd>
                 </div>
-                <h4 className="font-serif-display text-xl !text-[#221d19]">{activeScreen.title}</h4>
-                <p className="text-sm leading-relaxed !text-[#4a4239]">{activeScreen.caption}</p>
-
-                <div className="mt-2 flex items-center justify-between gap-2 border-t border-[#e2d9ce] pt-3">
-                  <button
-                    type="button"
-                    onClick={() => setWalkthroughIndex((prev) => Math.max(0, prev - 1))}
-                    disabled={walkthroughIndex === 0}
-                    className="inline-flex min-h-[38px] items-center gap-1 border border-[#b9a898] bg-[#f6f1e8] px-3 py-1.5 text-xs font-medium !text-[#34312f] hover:bg-[#E9D18E] disabled:opacity-45"
-                  >
-                    <ChevronLeft className="size-3.5" aria-hidden="true" />
-                    Previous
-                  </button>
-                  <span className="font-hand text-sm !text-[#625c55]">
-                    {walkthroughIndex + 1} of {publicScreens.length}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setWalkthroughIndex((prev) => Math.min(publicScreens.length - 1, prev + 1))
-                    }
-                    disabled={walkthroughIndex === publicScreens.length - 1}
-                    className="inline-flex min-h-[38px] items-center gap-1 border border-[#b9a898] bg-[#f6f1e8] px-3 py-1.5 text-xs font-medium !text-[#34312f] hover:bg-[#E9D18E] disabled:opacity-45"
-                  >
-                    Next
-                    <ChevronRight className="size-3.5" aria-hidden="true" />
-                  </button>
+                <div>
+                  <dt className="font-hand text-lg !text-[#8a5e4b]">Key design decision &amp; why</dt>
+                  <dd className="mt-1">{screen.designDecision}</dd>
                 </div>
-              </div>
-            </div>
-          </div>
-        </CaseSubsection>
+              </dl>
+            </article>
+          ))}
+        </div>
 
-        <CaseSubsection title="All verified live public screens (click any image to zoom)">
-          <div className="grid gap-6 md:grid-cols-2">
-            {publicScreens.map((screen, index) => (
-              <figure key={screen.src} className="case-note flex flex-col gap-3 bg-[#fffaf1] p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-serif-display text-xl text-[#221d19]">{screen.title}</p>
-                  <span className="border border-[#d8cbbd] bg-[#f6f1e8] px-2 py-0.5 text-[11px] font-medium !text-[#625c55]">
-                    {screen.surfaceLabel}
-                  </span>
-                </div>
-                <ImagePlaceholder
-                  label={screen.title}
-                  src={screen.src}
-                  alt={screen.alt}
-                  caption={screen.caption}
-                  aspectClassName="aspect-[16/10]"
-                  galleryItems={publicGallery}
-                  galleryIndex={index}
-                />
-                <figcaption className="text-xs leading-relaxed text-[#625c55]">{screen.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </CaseSubsection>
-
-        <CaseSubsection title="Authenticated screens &amp; descriptive route documentation">
+        <CaseSubsection title="Authenticated Dashboards (Behind Login)">
           <Paragraph>
-            Because all four role dashboards require authenticated session credentials (with Teacher and Institution portals gated by Admin approval), no simulated or mock screenshots are shown here. Below is the verified route architecture and the list of genuine logged-in screens reserved for future captures:
+            Because the role dashboards require login sessions, they do not have public captures
+            yet. Here is what each logged-in workspace handles inside the shared codebase:
           </Paragraph>
           <div className="grid gap-4 md:grid-cols-2">
-            {authPortalSlots.map((slot) => (
-              <div key={slot.label} className="case-note flex flex-col gap-2 border border-[#e2d9ce] bg-[#fffaf1] p-5">
-                <div className="inline-flex w-fit items-center gap-1.5 font-hand text-base !text-[#8a5e4b]">
+            {authDashboards.map((item) => (
+              <div key={item.role} className="case-note border border-[#e2d9ce] bg-[#fffaf1] p-5">
+                <div className="inline-flex items-center gap-1.5 font-hand text-base text-[#8a5e4b]">
                   <Lock className="size-3.5" aria-hidden="true" />
-                  {slot.surfaceLabel}
+                  Auth-protected route
                 </div>
-                <h4 className="font-serif-display text-lg text-[#221d19]">{slot.label}</h4>
-                <p className="text-xs leading-relaxed text-[#625c55]">{slot.note}</p>
+                <h4 className="mt-1 font-serif-display text-lg text-[#221d19]">{item.role}</h4>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#4a4239]">{item.purpose}</p>
               </div>
             ))}
           </div>
+        </CaseSubsection>
+      </CaseSection>
 
-          <div className="border border-dashed border-white/25 bg-[#221d19] p-5">
-            <p className="font-hand text-lg text-[#E9D18E]">
-              Reserved authenticated screenshot slots (to capture cleanly from live sessions)
-            </p>
-            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-              {captureChecklist.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-xs leading-relaxed text-[#d5cec5]">
-                  <span aria-hidden="true" className="text-[#D9B7A5]">•</span>
-                  <span>{item}</span>
-                </li>
+      {/* 07 — MY CONTRIBUTION & REFLECTION */}
+      <CaseSection id="contribution-and-reflection" number="07" title="My Contribution &amp; Reflection">
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="flex flex-col gap-5 lg:col-span-6">
+            <h3 className="font-serif-display text-2xl text-[#f5efe5]">My Contribution</h3>
+            <BulletList items={myContributions} />
+            <div className="border border-white/15 bg-[#221d19] p-5 text-sm leading-relaxed text-[#d5cec5]">
+              <p className="font-hand text-lg text-[#E9D18E]">Collaborative team scope</p>
+              <p className="mt-1">
+                NextGen School was a team build. My focus stayed on UI design, user flows, reusable
+                components, and frontend screens, while database setup, backend APIs, email OTP
+                services, and server-side authentication were collaborative engineering work.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-5 lg:col-span-6">
+            <h3 className="font-serif-display text-2xl text-[#f5efe5]">My Reflection</h3>
+            <div className="flex flex-col gap-4">
+              {myReflections.map((item) => (
+                <div key={item.title} className="border border-white/15 bg-[#221d19] p-5">
+                  <p className="font-hand text-lg text-[#D9B7A5]">{item.title}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#d5cec5]">{item.text}</p>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
-        </CaseSubsection>
-      </CaseSection>
-
-      <CaseSection id="contribution" number="09" title="My Contribution">
-        <Paragraph>
-          NextGen School was developed as a collaborative team project. Rather than claiming sole ownership of backend infrastructure or access-control middleware, my work centred on product UX, UI design, and frontend screen implementation:
-        </Paragraph>
-        <BulletList items={individualContributions} />
-
-        <CaseSubsection title="Separating design, frontend &amp; collaborative engineering">
-          <BulletList items={teamBoundary} />
-          <div className="case-note max-w-3xl border border-[#D9B7A5]/50 bg-[#fffaf1] p-4 text-xs leading-relaxed text-[#4a4239]">
-            <p className="font-hand text-base !text-[#8a5e4b]">collaboration boundary</p>
-            <p className="mt-1">
-              NextGen School was built as a shared team codebase. My contribution stayed centered on UI design, user flow structure, reusable interface components, and interactive frontend screens, while database schema, email services, and auth infrastructure were part of collaborative engineering.
-            </p>
-          </div>
-        </CaseSubsection>
-      </CaseSection>
-
-      <CaseSection id="reflection" number="10" title="Reflection and Learnings">
-        <CaseSubsection title="What I took away from building NextGen School">
-          <BulletList items={keyLearnings} />
-        </CaseSubsection>
-        <CaseSubsection title="What I would validate next">
-          <Paragraph>
-            Because this project focused on design and frontend integration across four roles rather than formal classroom field trials, the natural next step would be moderated walkthroughs with Class 4-9 students and school teachers to test class switching, quiz pacing, and enrollment-approval clarity.
-          </Paragraph>
-          <p className="max-w-3xl text-sm italic leading-relaxed text-[#e6c7a8]">
-            Note: No formal user interviews, usability study metrics, or post-launch outcome figures are claimed in this case study; all documented routes and UI behaviours come directly from the NextGen School codebase and live deployment.
-          </p>
-        </CaseSubsection>
+        </div>
       </CaseSection>
     </>
   );
