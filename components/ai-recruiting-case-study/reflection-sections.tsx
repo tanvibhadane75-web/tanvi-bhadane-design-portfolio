@@ -1,62 +1,65 @@
-import { BulletList, CaseSection, CaseSubsection, Lead, Paragraph } from './primitives';
+import { BulletList, CaseSection } from './primitives';
 
-const individualContributions = [
-  'Desk research and product exploration across first-round recruiter screening and candidate voice workflows.',
-  'System entry flow, separate recruiter and candidate user flows, paper sketches, and low-fidelity digital wireframes.',
-  'Visual design system (typography scale, status tokens, reusable UI components) and all 7 retrospective 1440px Figma screens.',
-  'Frontend UI implementation in Next.js, React, and TypeScript, working alongside teammates to connect screens during development.',
+const FIGMA_URL =
+  'https://www.figma.com/design/f3pi50eQqTZOh8tTbgMli8/AI-Recruiter-Voice-Agent-%E2%80%93-UI-UX-design?node-id=0-1&t=NsMUFLEnm7clTyXk-1';
+
+const myContributions = [
+  'Secondary research on how first-round hiring and voice screening work',
+  'Recruiter and candidate user flows and early paper sketches',
+  'Low-fidelity digital wireframes',
+  'Visual design system (colour palette, Inter typography, buttons, and reusable cards)',
+  'Retrospective high-fidelity UI redesign of all 7 desktop screens in Figma',
+  'Frontend UI development in Next.js, React, and TypeScript (teammates built Supabase, PostgreSQL, and VAPI AI voice integration)',
 ];
 
-const teamDistinction = [
-  'My design & development contribution (UI/UX Designer & Researcher | Product Development): Figma (wireframes, design system, 1440px UI redesign), system and user flows, desk research, and frontend UI implementation in Next.js, React, and TypeScript.',
-  'Overall project technology (handled by teammates): Backend APIs, Supabase and PostgreSQL database setup, and integrating the VAPI AI voice-agent pipeline.',
-  'Shared team collaboration: Aligning user flows, interview states, prompt/feedback structure, and frontend integration across the four-member team.',
+const myReflections = [
+  {
+    label: 'What I learned',
+    text: 'Recruiters and candidates need completely different layouts. Recruiters need tables, filters, and structured feedback to review candidates quickly, while candidates need a quiet screen showing one question at a time without extra menus.',
+  },
+  {
+    label: 'What I would improve next',
+    text: 'If I continued this project, I would add clearer mic-test steps, a recording permission notice before starting, and an easy way for candidates to see AI feedback limitations before trusting scores.',
+  },
+  {
+    label: 'How user feedback would help',
+    text: 'I have not tested these screens with real recruiters or job applicants yet. Running simple usability tests would show whether people understand when to speak, how comfortable the question speed feels, and whether the feedback screen is easy to scan.',
+  },
 ];
 
-const learnings = [
-  'Separating dual-sided products at the flow stage avoids rework later. Removing the recruiter sidebar from candidate views kept live voice sessions focused and clean.',
-  'Low-fidelity sketches and wireframes helped me spot crowded setup fields (Create Interview) and generic feedback boxes (Interview Details) early before moving into high-fidelity UI.',
-  'Voice-driven screens need clear visual cues. Pairing written question cards with AI Speaking and Candidate Answering labels removes guesswork during audio turns.',
-  'Defining status colors, contrast tokens, and reusable components upfront helps data-heavy tables and simple candidate screens feel like one product.',
-];
-
-export function RoleSection() {
+export function ContributionAndReflectionSection() {
   return (
-    <CaseSection id="my-contribution" number="11" title="My Contribution">
-      <Lead>
-        My role on this four-member college project was UI/UX Designer &amp; Researcher | Product Development. I worked on user experience, desk research, the design system, and frontend UI, while my teammates built the backend and AI voice infrastructure.
-      </Lead>
+    <CaseSection id="contribution-and-reflection" number="07" title="My Contribution &amp; Reflection">
+      <div className="grid gap-6 lg:grid-cols-12">
+        <div className="flex flex-col gap-5 lg:col-span-6">
+          <h3 className="font-serif-display text-2xl text-[#f5efe5]">My Contribution</h3>
+          <BulletList items={myContributions} />
+          <div className="border border-white/15 bg-[#221d19] p-5 text-sm leading-relaxed text-[#d5cec5]">
+            <p className="font-hand text-lg text-[#E9D18E]">Note on the Figma redesign</p>
+            <p className="mt-1">
+              The seven high-fidelity Figma screens in Section 06 are my retrospective redesign made
+              after college to improve visual clarity. They are not screenshots of the original
+              implemented app built by our team.
+            </p>
+          </div>
+        </div>
 
-      <CaseSubsection title="What I personally handled">
-        <BulletList items={individualContributions} />
-      </CaseSubsection>
+        <div className="flex flex-col gap-5 lg:col-span-6">
+          <h3 className="font-serif-display text-2xl text-[#f5efe5]">My Reflection</h3>
+          <div className="flex flex-col gap-4">
+            {myReflections.map((item) => (
+              <div key={item.label} className="border border-white/15 bg-[#221d19] p-5">
+                <p className="font-hand text-lg text-[#D9B7A5]">{item.label}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#d5cec5]">{item.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
 
-      <CaseSubsection title="Individual vs. collaborative team scope">
-        <BulletList items={teamDistinction} />
-      </CaseSubsection>
-
-      <Paragraph>
-        Looking back at both the college build and the retrospective Figma redesign gave me four practical takeaways I would carry into user testing next.
-      </Paragraph>
-    </CaseSection>
-  );
-}
-
-export function LearningSection() {
-  return (
-    <CaseSection id="reflection" number="12" title="Reflection">
-      <CaseSubsection title="What I learned">
-        <BulletList items={learnings} />
-      </CaseSubsection>
-      <CaseSubsection title="What I would validate and improve next">
-        <Paragraph>
-          Because discovery relied on desk research and product exploration rather than moderated testing, the natural next step would be running usability sessions with real recruiters and candidates. Watching people go through the pre-call mic check, live turn-taking bar, and feedback summary would show where any confusion remains so the screens can be refined from real feedback.
-        </Paragraph>
-      </CaseSubsection>
-      <p className="font-serif-display text-2xl text-[#f5efe5]">Designing this taught me how much clarity depends on small layout choices.</p>
       <div className="pt-2">
         <a
-          href="https://www.figma.com/design/f3pi50eQqTZOh8tTbgMli8/AI-Recruiter-Voice-Agent-%E2%80%93-UI-UX-design?node-id=0-1&t=NsMUFLEnm7clTyXk-1"
+          href={FIGMA_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-11 items-center gap-2 bg-[#E9D18E] px-5 py-2.5 text-sm font-medium tracking-wide !text-[#2b2620] transition-colors hover:bg-[#D9B7A5]"

@@ -1,14 +1,16 @@
 'use client';
 
+import { useState } from 'react';
 import { ArrowRight, ZoomIn } from 'lucide-react';
-import { CaseSection, Paragraph, StickyNote } from './primitives';
+import { CaseSection, CaseSubsection, Paragraph } from './primitives';
+import { SystemUserFlowsDiagram } from './flow-diagrams';
 import { useCaseStudyLightbox, type LightboxImage } from './image-lightbox';
 
 const assetBase = '/projects/ai-recruiting-agent';
 
 type WireframeArtifact = {
   id: string;
-  stageBadge: string;
+  stageLabel: string;
   title: string;
   src: string;
   width: number;
@@ -17,210 +19,184 @@ type WireframeArtifact = {
   caption: string;
 };
 
-type WireframeScreen = {
+type PlannedScreen = {
   number: string;
   title: string;
   journey: 'Recruiter' | 'Candidate';
-  summary: string;
   sketch?: WireframeArtifact;
   wireframe?: WireframeArtifact;
-  earlierIteration?: WireframeArtifact;
-  missingNote?: string;
+  earlierDraft?: WireframeArtifact;
+  shortNote?: string;
 };
 
-const recruiterExplorations: WireframeScreen[] = [
+const plannedScreens: PlannedScreen[] = [
   {
     number: '01',
     title: 'Recruiter Dashboard',
     journey: 'Recruiter',
-    summary:
-      'Tested combining a left navigation sidebar with 4 summary cards and a Recent Interviews table so recruiters can scan progress and open pending links right away. In the digital wireframe, All Interviews joined the sidebar and + Create Interview moved above the table.',
     sketch: {
-      id: 'recruiter-dashboard-sketch',
-      stageBadge: '01. Early Paper Sketch',
-      title: 'Recruiter Dashboard: Hand-drawn sketch',
+      id: 'sk-01',
+      stageLabel: 'Paper Sketch',
+      title: '01. Recruiter Dashboard (Paper Sketch)',
       src: `${assetBase}/sketches/recruiter-dashboard.png`,
       width: 1280,
       height: 935,
-      alt: 'Hand-drawn low-fidelity sketch of Recruiter Dashboard with sidebar navigation, 4 stat cards, and Recent Interviews table',
-      caption: 'Paper layout mapping sidebar navigation, 4 stat cards, search and filter controls, and margin notes on key stats.',
+      alt: 'Hand-drawn sketch of Recruiter Dashboard with sidebar navigation, 4 summary cards, and Recent Interviews table',
+      caption: 'Planned the sidebar menu, 4 summary boxes, and the recent interviews list.',
     },
     wireframe: {
-      id: 'recruiter-dashboard-wireframe',
-      stageBadge: '02. Digital Wireframe',
-      title: 'Recruiter Dashboard: Digital wireframe',
+      id: 'wf-01',
+      stageLabel: 'Low-Fi Wireframe',
+      title: '01. Recruiter Dashboard (Wireframe)',
       src: `${assetBase}/wireframes/recruiter-dashboard.png`,
       width: 1440,
       height: 900,
-      alt: 'Digital low-fidelity wireframe of Recruiter Dashboard with 1440px desktop spacing, All Interviews sidebar link, and + Create Interview button',
-      caption: 'Refined 1440px wireframe adding All Interviews to the sidebar, a + Create Interview button, and View Details / Open Link actions.',
+      alt: 'Digital wireframe of Recruiter Dashboard showing sidebar links, stat boxes, + Create Interview button, and table rows',
+      caption: 'Added the + Create Interview button at the top and action links on each row.',
     },
   },
   {
     number: '02',
     title: 'Create Interview',
     journey: 'Recruiter',
-    summary:
-      'Explored splitting interview setup into three stacked groups: Job Details, Interview Settings (questions, duration, difficulty, language), and optional AI persona tone chips above Reset and Create Interview.',
     sketch: {
-      id: 'create-interview-sketch',
-      stageBadge: '01. Early Paper Sketch (Single Preserved Artifact)',
-      title: 'Create Interview: Hand-drawn sketch',
+      id: 'sk-02',
+      stageLabel: 'Paper Sketch',
+      title: '02. Create Interview (Paper Sketch)',
       src: `${assetBase}/sketches/create-interview.png`,
       width: 1280,
       height: 907,
-      alt: 'Hand-drawn low-fidelity sketch of Create Interview screen showing Job details, Interview settings, and AI persona tone chips',
-      caption: 'Paper exploration grouping job inputs, interview settings, and optional AI tone pills above primary actions.',
+      alt: 'Hand-drawn sketch of Create Interview screen showing job details, settings, and AI tone pills',
+      caption: 'Grouped job details, interview settings, and submit buttons in one simple form.',
     },
-    missingNote:
-      'Original paper sketch only was archived for this screen before the Section 07 (Final UI) Figma redesign.',
+    shortNote: 'Moved straight from this paper sketch into the visual screen design in Section 06.',
   },
   {
     number: '03',
     title: 'All Interviews',
     journey: 'Recruiter',
-    summary:
-      'Separated the full interview list from the home dashboard so recruiters can search by candidate name, filter by status, sort records, and page through cohorts without crowding the main view.',
     sketch: {
-      id: 'all-interviews-sketch',
-      stageBadge: '01. Early Paper Sketch',
-      title: 'All Interviews: Hand-drawn sketch',
+      id: 'sk-03',
+      stageLabel: 'Paper Sketch',
+      title: '03. All Interviews (Paper Sketch)',
       src: `${assetBase}/sketches/all-interviews.png`,
       width: 1280,
       height: 878,
-      alt: 'Hand-drawn low-fidelity sketch of All Interviews directory with search bar, status filter, table, and pagination',
-      caption: 'Early paper layout separating full-list filtering and 1 to 5 of 20 pagination from the dashboard view.',
+      alt: 'Hand-drawn sketch of All Interviews directory with search bar, status filter, and page controls',
+      caption: 'Separated the full candidate list with search and filters from the home dashboard.',
     },
     wireframe: {
-      id: 'all-interviews-wireframe',
-      stageBadge: '02. Digital Wireframe',
-      title: 'All Interviews: Digital wireframe',
+      id: 'wf-03',
+      stageLabel: 'Low-Fi Wireframe',
+      title: '03. All Interviews (Wireframe)',
       src: `${assetBase}/wireframes/all-interviews.png`,
       width: 1440,
       height: 900,
-      alt: 'Digital low-fidelity wireframe of All Interviews showing search, All Status and Sort By controls, status badges, and Previous/Page 1/Page 2/Next pagination',
-      caption: 'Digital wireframe clarifying row states (View Details, View Session, Open Link) and desktop table alignment.',
+      alt: 'Digital wireframe of All Interviews showing search bar, status dropdown, candidate table, and page buttons',
+      caption: 'Checked table spacing, status badges, and Previous / Next pagination.',
     },
   },
   {
     number: '04',
-    title: 'Interview Details & AI Feedback',
+    title: 'Interview Details & Feedback',
     journey: 'Recruiter',
-    summary:
-      'Arranged post-interview review into four blocks: a candidate details bar, scored AI Feedback Details bars, Detailed Feedback notes, and an Interview Recording player with Download and Report buttons.',
     sketch: {
-      id: 'interview-details-sketch',
-      stageBadge: '01. Early Paper Sketch',
-      title: 'Interview Details & AI Feedback: Hand-drawn sketch',
+      id: 'sk-04',
+      stageLabel: 'Paper Sketch',
+      title: '04. Interview Details (Paper Sketch)',
       src: `${assetBase}/sketches/interview-details.png`,
       width: 1280,
       height: 881,
-      alt: 'Hand-drawn low-fidelity sketch of Interview Details & AI Feedback showing score bars, Detailed Feedback box, and audio recording player',
-      caption: 'Paper layout pairing Communication, Technical, Problem Solving, and Overall scores beside written feedback and audio playback.',
+      alt: 'Hand-drawn sketch of Interview Details showing scores, feedback notes, and audio recording controls',
+      caption: 'Placed scores, written feedback, and recording playback together on one page.',
     },
     wireframe: {
-      id: 'interview-details-wireframe',
-      stageBadge: '02. Digital Wireframe',
-      title: 'Interview Details & AI Feedback: Digital wireframe',
+      id: 'wf-04',
+      stageLabel: 'Low-Fi Wireframe',
+      title: '04. Interview Details (Wireframe)',
       src: `${assetBase}/wireframes/interview-details.png`,
       width: 1440,
       height: 900,
-      alt: 'Digital low-fidelity wireframe of Interview Details showing Back to All Interviews breadcrumb, candidate summary strip, AI Feedback bars, and recording controls',
-      caption: 'Digital wireframe setting card placement, score-bar proportions, and Download / Report buttons.',
+      alt: 'Digital wireframe of Interview Details with breadcrumb, score bars, feedback section, and recording bar',
+      caption: 'Refined the card spacing and placed Download and Report buttons below.',
     },
   },
-];
-
-const candidateExplorations: WireframeScreen[] = [
   {
     number: '05',
-    title: 'Candidate Interview: Instructions',
+    title: 'Candidate Instructions',
     journey: 'Candidate',
-    summary:
-      'Removed recruiter sidebar links in favour of a quiet Candidate Interview Portal header, session summary bar, 5 numbered steps, a Microphone & Audio Check box, and one Start AI Voice Interview button.',
     wireframe: {
-      id: 'candidate-instructions-wireframe',
-      stageBadge: '02. Digital Wireframe (Single Preserved Artifact)',
-      title: 'Candidate Interview Instructions: Digital wireframe',
+      id: 'wf-05',
+      stageLabel: 'Low-Fi Wireframe',
+      title: '05. Candidate Instructions (Wireframe)',
       src: `${assetBase}/wireframes/candidate-interview-instructions.png`,
       width: 1440,
       height: 901,
-      alt: 'Digital low-fidelity wireframe of Candidate Interview Instructions showing Welcome heading, 5 Before You Begin steps, Microphone & Audio Check, and Start AI Voice Interview CTA',
-      caption: 'Low-fidelity digital wireframe showing mic checks and clear preparation steps before voice capture begins.',
+      alt: 'Digital wireframe of Candidate Instructions showing welcome message, 5 steps, mic check, and Start button',
+      caption: 'Removed the recruiter menu and showed simple preparation steps with a mic check.',
     },
-    missingNote:
-      'Digital wireframe only archived here (earlier voice-interview draft sketches belong to screen 06).',
   },
   {
     number: '06',
-    title: 'Candidate Voice Interview: Live',
+    title: 'Live Voice Interview',
     journey: 'Candidate',
-    summary:
-      'This screen saw the biggest layout shift during exploration. An earlier paper draft still had the recruiter sidebar and Back to interviews link around the live voice view. Removing that recruiter menu in the revised sketch left a simpler candidate stage centered on AI speaking state and mic controls.',
     sketch: {
-      id: 'candidate-live-revised-sketch',
-      stageBadge: '01. Revised Candidate Sketch',
-      title: 'Candidate Voice Interview (Live): Revised candidate-only sketch',
+      id: 'sk-06',
+      stageLabel: 'Revised Paper Sketch',
+      title: '06. Live Voice Interview (Candidate-only Sketch)',
       src: `${assetBase}/sketches/candidate-interview.png`,
       width: 1280,
       height: 900,
-      alt: 'Hand-drawn low-fidelity sketch of Candidate Voice Interview Live without recruiter sidebar, showing header timer, candidate strip, AI is speaking waveform, mic status, and End Interview',
-      caption: 'Candidate-only paper sketch after removing the recruiter sidebar, keeping only timer and status, AI is speaking waveform, mic toggle, and End Interview.',
+      alt: 'Clean hand-drawn sketch of Candidate Voice Interview without recruiter sidebar, showing AI speaking area and mic controls',
+      caption: 'Kept only the voice stage, mic button, and End Interview button.',
     },
     wireframe: {
-      id: 'candidate-live-wireframe',
-      stageBadge: '02. Digital Wireframe',
-      title: 'Candidate Voice Interview (Live): Digital wireframe',
+      id: 'wf-06',
+      stageLabel: 'Low-Fi Wireframe',
+      title: '06. Live Voice Interview (Wireframe)',
       src: `${assetBase}/wireframes/candidate-voice-interview.png`,
       width: 1440,
       height: 901,
-      alt: 'Digital low-fidelity wireframe of Candidate Voice Interview Live showing top timer and In Progress badges, STATE: AI SPEAKING banner, central AI stage, Mic On, Pause Interview, and End Interview',
-      caption: 'Digital wireframe carrying forward the simpler candidate stage with a STATE: AI SPEAKING banner and Pause / End controls.',
+      alt: 'Digital wireframe of Live Voice Interview showing AI Speaking state banner, center stage, and Pause / End controls',
+      caption: 'Added a clear AI Speaking state label and large mic controls in the center.',
     },
-    earlierIteration: {
-      id: 'candidate-live-earlier-sketch',
-      stageBadge: 'Earlier Paper Draft (Recruiter Sidebar Later Removed)',
-      title: 'Candidate Voice Interview: Earlier paper draft with recruiter sidebar',
+    earlierDraft: {
+      id: 'sk-06-early',
+      stageLabel: 'Earlier Draft (Changed)',
+      title: '06. Live Voice Interview (Earlier Draft With Sidebar)',
       src: `${assetBase}/sketches/candidate-voice-interview.png`,
       width: 1280,
       height: 899,
-      alt: 'Earlier hand-drawn sketch titled Candidate Voice Interview that still included the recruiter left sidebar, Back to interviews link, AI Interview in progress panel, and Tips box',
-      caption:
-        'Earlier paper exploration of the live voice view that still included the recruiter sidebar and Back to interviews link. Removed in the revised candidate-only sketch above.',
+      alt: 'Earlier paper sketch that mistakenly kept the recruiter left sidebar on the candidate voice screen',
+      caption: 'My first sketch still had the recruiter sidebar. I removed it so candidates would not feel distracted.',
     },
   },
   {
     number: '07',
     title: 'Interview Completed',
     journey: 'Candidate',
-    summary:
-      'Designed a calm closing confirmation card so candidates know right away that their voice answers were recorded and submitted, along with role details and a Back to Home button.',
     wireframe: {
-      id: 'interview-completed-wireframe',
-      stageBadge: '02. Digital Wireframe (Single Preserved Artifact)',
-      title: 'Interview Completed: Digital wireframe',
+      id: 'wf-07',
+      stageLabel: 'Low-Fi Wireframe',
+      title: '07. Interview Completed (Wireframe)',
       src: `${assetBase}/wireframes/interview-completed.png`,
       width: 1440,
       height: 900,
-      alt: 'Digital low-fidelity wireframe of Interview Completed confirmation card showing checkmark, Candidate Aditi Kulkarni, Position Data Analyst, Status Completed, submission notice, and Back to Home button',
-      caption: 'Digital wireframe closing the session with a role summary card, submission message, and Back to Home link.',
+      alt: 'Digital wireframe of Interview Completed screen showing green checkmark, summary details, and Back to Home button',
+      caption: 'Showed a simple confirmation message so candidates know their answers were saved.',
     },
-    missingNote:
-      'Digital wireframe only was archived before creating Section 07 (Final UI).',
   },
 ];
 
-const allScreens = [...recruiterExplorations, ...candidateExplorations];
-
-const allArtifacts: WireframeArtifact[] = allScreens.flatMap((screen) => {
+const allArtifacts: WireframeArtifact[] = plannedScreens.flatMap((screen) => {
   const list: WireframeArtifact[] = [];
   if (screen.sketch) list.push(screen.sketch);
   if (screen.wireframe) list.push(screen.wireframe);
-  if (screen.earlierIteration) list.push(screen.earlierIteration);
+  if (screen.earlierDraft) list.push(screen.earlierDraft);
   return list;
 });
 
-const sketchWireframeGallery: LightboxImage[] = allArtifacts.map((item) => ({
+const galleryItems: LightboxImage[] = allArtifacts.map((item) => ({
   src: item.src,
   alt: item.alt,
   title: item.title,
@@ -228,29 +204,21 @@ const sketchWireframeGallery: LightboxImage[] = allArtifacts.map((item) => ({
 }));
 
 function getGalleryIndex(id: string) {
-  const index = allArtifacts.findIndex((item) => item.id === id);
-  return index >= 0 ? index : 0;
+  const idx = allArtifacts.findIndex((item) => item.id === id);
+  return idx >= 0 ? idx : 0;
 }
 
-function ArtifactFrame({ artifact, labelTone = 'default' }: { artifact: WireframeArtifact; labelTone?: 'default' | 'muted' }) {
+function ArtifactTile({ artifact }: { artifact: WireframeArtifact }) {
   const { openGallery } = useCaseStudyLightbox();
 
   return (
-    <figure className="flex min-w-0 flex-col gap-2.5">
-      <div className="flex items-center justify-between gap-2">
-        <span
-          className={`font-hand text-lg ${
-            labelTone === 'muted' ? 'text-[#D9B7A5]' : 'text-[#E9D18E]'
-          }`}
-        >
-          {artifact.stageBadge}
-        </span>
-      </div>
+    <figure className="flex min-w-0 flex-col gap-2">
+      <span className="font-hand text-base text-[#E9D18E]">{artifact.stageLabel}</span>
       <button
         type="button"
-        onClick={(event) => openGallery(sketchWireframeGallery, getGalleryIndex(artifact.id), event.currentTarget)}
-        aria-label={`Inspect ${artifact.title} in full view`}
-        className="group relative block w-full cursor-zoom-in overflow-hidden border border-[#b9a898] bg-[#fffaf1] p-1.5 text-left shadow-[0_14px_26px_-20px_rgba(0,0,0,.75)] transition-shadow duration-300 hover:shadow-[0_18px_32px_-20px_rgba(0,0,0,.85)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9D18E]"
+        onClick={(event) => openGallery(galleryItems, getGalleryIndex(artifact.id), event.currentTarget)}
+        aria-label={`Inspect ${artifact.title}`}
+        className="group relative block w-full cursor-zoom-in overflow-hidden border border-[#b9a898] bg-[#fffaf1] p-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9D18E]"
       >
         <img
           src={artifact.src}
@@ -262,10 +230,10 @@ function ArtifactFrame({ artifact, labelTone = 'default' }: { artifact: Wirefram
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 border border-[#b9a898]/80 bg-[#fffaf1]/95 px-2.5 py-1 font-hand text-sm text-[#34312f] shadow-sm transition-transform duration-200 group-hover:scale-105"
+          className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 border border-[#b9a898]/80 bg-[#fffaf1]/95 px-2 py-0.5 font-hand text-xs text-[#34312f]"
         >
-          <ZoomIn className="size-3.5" />
-          Inspect
+          <ZoomIn className="size-3" />
+          Zoom
         </span>
       </button>
       <figcaption className="text-xs leading-relaxed text-[#d5cec5]">{artifact.caption}</figcaption>
@@ -273,111 +241,100 @@ function ArtifactFrame({ artifact, labelTone = 'default' }: { artifact: Wirefram
   );
 }
 
-function ScreenExplorationCard({ screen }: { screen: WireframeScreen }) {
-  const hasPair = Boolean(screen.sketch && screen.wireframe);
-  const singleArtifact = !hasPair ? screen.sketch ?? screen.wireframe : undefined;
-
-  return (
-    <div className="flex min-w-0 flex-col gap-5 border border-white/15 bg-[#221d19] p-4 sm:p-6">
-      <div className="flex flex-col gap-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-hand text-lg text-[#e6c7a8]">
-            {screen.number} · {screen.journey} Journey
-          </span>
-          {hasPair ? (
-            <span className="inline-flex items-center gap-1.5 border border-[#E9D18E]/40 bg-[#2a2420] px-2.5 py-0.5 font-hand text-sm text-[#E9D18E]">
-              Early Sketch
-              <ArrowRight className="size-3.5" aria-hidden="true" />
-              Digital Wireframe
-            </span>
-          ) : (
-            <span className="inline-flex items-center border border-white/15 bg-[#2a2420] px-2.5 py-0.5 font-hand text-sm text-[#e6c7a8]">
-              {screen.sketch ? 'Early Sketch Only · Wireframe Unavailable' : 'Digital Wireframe Only · Sketch Unavailable'}
-            </span>
-          )}
-        </div>
-        <h3 className="font-serif-display text-2xl text-[#f5efe5] md:text-3xl">{screen.title}</h3>
-        <Paragraph>{screen.summary}</Paragraph>
-      </div>
-
-      {hasPair && screen.sketch && screen.wireframe ? (
-        <div className="grid min-w-0 gap-6 md:grid-cols-2">
-          <ArtifactFrame artifact={screen.sketch} />
-          <ArtifactFrame artifact={screen.wireframe} />
-        </div>
-      ) : singleArtifact ? (
-        <div className="max-w-3xl">
-          <ArtifactFrame artifact={singleArtifact} />
-        </div>
-      ) : null}
-
-      {screen.earlierIteration ? (
-        <div className="mt-1 border-t border-dashed border-white/15 pt-5">
-          <div className="case-note mb-4 max-w-3xl bg-[#fffaf1] p-4 text-sm leading-relaxed text-[#4a4239]">
-            <p className="font-hand text-lg !text-[#8a5e4b]">why this earlier sketch changed</p>
-            <p className="mt-1">
-              In the first paper pass below, the Candidate Voice Interview still sat inside the recruiter sidebar and carried a &ldquo;Back to interviews&rdquo; link. Separating candidate sessions from recruiter navigation prevented candidates from seeing workspace controls meant only for recruiters.
-            </p>
-          </div>
-          <div className="max-w-2xl">
-            <ArtifactFrame artifact={screen.earlierIteration} labelTone="muted" />
-          </div>
-        </div>
-      ) : null}
-
-      {screen.missingNote ? (
-        <div className="case-note max-w-3xl bg-[#fffaf1] px-4 py-3 text-xs leading-relaxed text-[#625c55]">
-          <span className="font-hand text-base !text-[#8a5e4b]">archive note: </span>
-          {screen.missingNote}{' '}
-          <a href="#final-ui" className="underline underline-offset-2 !text-[#8a5e4b] hover:!text-[#6c4333]">
-            View Section 07 (Final UI) →
-          </a>
-        </div>
-      ) : null}
-    </div>
-  );
-}
+type RoleFilter = 'all' | 'Recruiter' | 'Candidate';
 
 export function SketchesAndWireframesSection() {
+  const [filter, setFilter] = useState<RoleFilter>('all');
+
+  const visibleScreens =
+    filter === 'all' ? plannedScreens : plannedScreens.filter((s) => s.journey === filter);
+
   return (
-    <CaseSection id="wireframing" number="05" title="Wireframing">
+    <CaseSection id="planning-the-screens" number="04" title="Planning the Screens">
       <Paragraph>
-        The paper sketches and low-fidelity wireframes below come from the original academic design pass, where I tested screen density and confirmed how Recruiter and Candidate screens needed to separate before moving into the retrospective Figma UI redesign (Section 07).
+        I mapped the recruiter and candidate journeys first so each screen only showed what that
+        person needed. Then I drew quick paper sketches and low-fidelity wireframes to plan where
+        buttons, tables, and voice prompts should go.
       </Paragraph>
 
-      <div className="flex min-w-0 flex-col gap-12">
-        <div className="flex min-w-0 flex-col gap-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <StickyNote>Recruiter Workspace · 01-04</StickyNote>
-            <p className="font-hand text-base text-[#e6c7a8]">
-              Paper sketches testing layout density → digital desktop wireframes
-            </p>
-          </div>
-          <div className="flex min-w-0 flex-col gap-8">
-            {recruiterExplorations.map((screen) => (
-              <ScreenExplorationCard key={screen.number} screen={screen} />
-            ))}
-          </div>
+      <CaseSubsection title="User Flows: Recruiter &amp; Candidate Journeys">
+        <SystemUserFlowsDiagram />
+      </CaseSubsection>
+
+      <CaseSubsection title="Early Paper Sketches &amp; Low-Fidelity Wireframes">
+        <div role="group" aria-label="Filter sketches and wireframes by user" className="flex flex-wrap gap-2">
+          {[
+            { id: 'all' as const, label: 'All Screens (01–07)' },
+            { id: 'Recruiter' as const, label: 'Recruiter (01–04)' },
+            { id: 'Candidate' as const, label: 'Candidate (05–07)' },
+          ].map((tab) => {
+            const active = filter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setFilter(tab.id)}
+                className={`min-h-[38px] border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E9D18E] ${
+                  active
+                    ? 'border-[#E9D18E] bg-[#E9D18E] !text-[#2b2620]'
+                    : 'border-white/15 bg-[#221d19] text-[#d5cec5] hover:border-[#E9D18E]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="flex min-w-0 flex-col gap-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <StickyNote>Candidate Experience · 05-07</StickyNote>
-            <p className="font-hand text-base text-[#e6c7a8]">
-              Removing recruiter navigation → focused voice interview screens
-            </p>
-          </div>
-          <div className="flex min-w-0 flex-col gap-8">
-            {candidateExplorations.map((screen) => (
-              <ScreenExplorationCard key={screen.number} screen={screen} />
-            ))}
-          </div>
-        </div>
-      </div>
+        <div className="flex flex-col gap-6">
+          {visibleScreens.map((screen) => {
+            const hasPair = Boolean(screen.sketch && screen.wireframe);
+            return (
+              <div
+                key={screen.number}
+                className="flex flex-col gap-4 border border-white/15 bg-[#221d19] p-4 sm:p-6"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h4 className="font-serif-display text-xl text-[#f5efe5] md:text-2xl">
+                    {screen.number}. {screen.title}
+                  </h4>
+                  <span className="inline-flex items-center gap-1.5 border border-white/15 bg-[#2a2420] px-2.5 py-0.5 font-hand text-sm text-[#D9B7A5]">
+                    {screen.journey}
+                    {hasPair ? (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        Sketch <ArrowRight className="size-3" aria-hidden="true" /> Wireframe
+                      </>
+                    ) : null}
+                  </span>
+                </div>
 
-      <Paragraph>
-        Comparing the paper sketches with the digital wireframes showed me where forms felt crowded and confirmed that candidate voice screens needed to drop recruiter navigation before moving into high-fidelity UI.
-      </Paragraph>
+                <div
+                  className={`grid gap-5 ${
+                    hasPair ? 'md:grid-cols-2' : 'max-w-2xl'
+                  }`}
+                >
+                  {screen.sketch ? <ArtifactTile artifact={screen.sketch} /> : null}
+                  {screen.wireframe ? <ArtifactTile artifact={screen.wireframe} /> : null}
+                </div>
+
+                {screen.earlierDraft ? (
+                  <div className="border-t border-dashed border-white/15 pt-4">
+                    <div className="max-w-xl">
+                      <ArtifactTile artifact={screen.earlierDraft} />
+                    </div>
+                  </div>
+                ) : null}
+
+                {screen.shortNote ? (
+                  <p className="text-xs italic text-[#e6c7a8]">{screen.shortNote}</p>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+      </CaseSubsection>
     </CaseSection>
   );
 }

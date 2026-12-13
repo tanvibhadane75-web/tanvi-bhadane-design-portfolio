@@ -8,16 +8,11 @@ import {
   OverviewSection,
   aiRecruitingChapterLinks,
 } from './header';
-import { ProblemSection, ConceptSection } from './story-sections';
-import { MappingSection, SketchesAndWireframesSection } from './journey-sections';
+import { ProblemSection, UsersSection } from './story-sections';
+import { SketchesAndWireframesSection } from './wireframes-section';
 import { VisualSystemSection } from './visual-system-section';
 import { HighFidelitySection } from './screens-section';
-import {
-  GuidedJourneysSection,
-  DesignDecisionsSection,
-  ResponsibleAiSection,
-} from './guided-journeys-section';
-import { RoleSection, LearningSection } from './reflection-sections';
+import { ContributionAndReflectionSection } from './reflection-sections';
 
 export function AiRecruitingCaseStudy() {
   const nextProject = projects[1];
@@ -42,16 +37,11 @@ export function AiRecruitingCaseStudy() {
 
           <OverviewSection />
           <ProblemSection />
-          <ConceptSection />
-          <MappingSection />
+          <UsersSection />
           <SketchesAndWireframesSection />
           <VisualSystemSection />
           <HighFidelitySection />
-          <GuidedJourneysSection />
-          <DesignDecisionsSection />
-          <ResponsibleAiSection />
-          <RoleSection />
-          <LearningSection />
+          <ContributionAndReflectionSection />
 
           <nav className="mt-16 flex flex-col gap-6 border-t border-white/15 pt-8" aria-label="Navigate project case studies">
             <div className="flex flex-col justify-between gap-4 border border-white/15 bg-[#221d19] p-6 sm:flex-row sm:items-center">

@@ -1,126 +1,129 @@
-import { BulletList, CaseSection, CaseSubsection, Lead, Paragraph } from './primitives';
+import { Clock, ListChecks, Mic, UserCheck, Users } from 'lucide-react';
+import { CaseSection, Lead, Paragraph } from './primitives';
 
-const screeningSteps = [
-  'Drafting and adapting role-specific screening questions for every opening.',
-  'Coordinating initial screening calls across multiple applicants and schedules.',
-  'Tracking who has completed, scheduled, or missed their first-round screen.',
-  'Reviewing scattered notes and responses before deciding who advances.',
-];
-
-const researchLayers = [
+const problemPoints = [
   {
-    label: 'Desk Research Observations',
-    text: 'Reviewing common first-round screening flows and voice-tool patterns highlighted two bottlenecks: recruiters lose time jumping between question prep, tracking tables, and raw notes, while candidates hesitate when mic checks and turn-taking cues stay invisible.',
+    num: '01',
+    icon: Clock,
+    title: 'Screening takes a lot of time',
+    text: 'Recruiters spend hours preparing questions and speaking with candidates one by one during initial screening.',
   },
   {
-    label: 'Core Project Requirements',
-    text: 'Recruiters needed a desktop workspace to create role-specific interviews, preview AI-generated questions, monitor candidate status, and inspect structured feedback. Candidates needed direct access via an interview link to verify mic readiness, complete a VAPI-powered voice screen, and see clear submission closure.',
+    num: '02',
+    icon: ListChecks,
+    title: 'Tracking early steps feels messy',
+    text: 'Managing interview links, checking who finished, and keeping candidate notes organized takes extra effort.',
   },
   {
-    label: 'Working Design Assumptions',
-    text: 'Without formal user interviews or usability tests, I assumed separating recruiter navigation from the candidate voice stage reduces distraction, and pairing audio prompts with written text and explicit state badges makes voice turn-taking easier to follow.',
+    num: '03',
+    icon: Mic,
+    title: 'Voice interviews can be confusing',
+    text: 'Candidates need clear instructions, mic checks, and simple visual cues so they know when it is their turn to speak.',
   },
 ];
-
-const recruiterResponsibilities = [
-  'Navigate cleanly across Dashboard, Create Interview, All Interviews, and Profile.',
-  'Set up job details, interview duration, and evaluation type, then preview AI-generated interview questions.',
-  'Track completed, scheduled, and pending interviews from one searchable directory.',
-  'Review structured AI feedback scores, strengths, areas for improvement, and timestamped Q&A highlights.',
-];
-
-const candidateResponsibilities = [
-  'Read clear instructions and verify microphone readiness before the session begins.',
-  'Follow a distraction-free voice stage with explicit AI Speaking and Candidate Answering cues.',
-  'Track question progress across the interview without feeling rushed or disoriented.',
-  'Receive immediate confirmation and clear next-step expectations once finished.',
-];
-
-type ExperienceTone = 'paper' | 'night';
-
-const experienceToneClasses: Record<ExperienceTone, { panel: string; title: string; item: string; marker: string }> = {
-  paper: {
-    panel: 'case-note bg-[#fffaf1]',
-    title: 'text-[#34312f]',
-    item: 'text-[#4a4239]',
-    marker: 'bg-[#9c604e]',
-  },
-  night: {
-    panel: 'bg-[#221d19] ring-1 ring-[#E9D18E]/25',
-    title: 'text-[#f5efe5]',
-    item: 'text-[#d5cec5]',
-    marker: 'bg-[#E9D18E]',
-  },
-};
-
-function ExperiencePanel({ tone, title, items }: { tone: ExperienceTone; title: string; items: string[] }) {
-  const classes = experienceToneClasses[tone];
-
-  return (
-    <div className={`flex flex-col gap-5 p-6 md:p-8 ${classes.panel}`}>
-      <h3 className={`font-serif-display text-2xl ${classes.title}`}>{title}</h3>
-      <ul className="flex flex-col gap-3">
-        {items.map((item) => (
-          <li key={item} className={`flex gap-3 text-sm leading-relaxed ${classes.item}`}>
-            <span aria-hidden="true" className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${classes.marker}`} />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 export function ProblemSection() {
   return (
-    <CaseSection id="the-problem" number="02" title="Problem & Context">
+    <CaseSection id="the-problem" number="02" title="The Problem">
       <Lead>
-        Early-stage hiring often slows down at first-round screening. Recruiters spend hours on repetitive coordination, while automated voice calls can feel confusing for candidates.
+        First-round hiring involves many small repetitive steps for recruiters, and voice interviews
+        can feel confusing if candidates do not get clear instructions.
       </Lead>
-      <Paragraph>
-        Reviewing first-round screening workflows surfaced four recurring recruiter pain points:
-      </Paragraph>
-      <BulletList items={screeningSteps} />
-      <Paragraph>
-        On the candidate side, dropping someone straight into an automated voice call without a microphone check, clear speaking cues, or visible progress creates unnecessary stress before they even answer a question.
-      </Paragraph>
-      <p className="max-w-3xl border-t border-white/15 pt-8 font-serif-display text-2xl leading-snug text-[#f5efe5]">
-        <strong className="font-semibold text-[#E9D18E]">The design challenge: </strong>
-        How might we structure an AI Recruiter Voice Agent experience that streamlines interview setup and candidate review for recruiters while keeping the voice interview calm and easy to follow for candidates?
-      </p>
+
+      <div className="grid gap-5 md:grid-cols-3">
+        {problemPoints.map((item) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={item.num}
+              className="flex flex-col gap-3 border border-white/15 bg-[#221d19] p-6"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-hand text-xl text-[#E9D18E]">{item.num}</span>
+                <span
+                  aria-hidden="true"
+                  className="grid size-10 place-items-center border border-white/15 bg-[#2a2420] text-[#E9D18E]"
+                >
+                  <Icon className="size-5" />
+                </span>
+              </div>
+              <h3 className="font-serif-display text-2xl text-[#f5efe5]">{item.title}</h3>
+              <p className="text-sm leading-relaxed text-[#d5cec5]">{item.text}</p>
+            </div>
+          );
+        })}
+      </div>
     </CaseSection>
   );
 }
 
-export function ConceptSection() {
+const recruiterNeeds = [
+  'Set up new interviews, choose questions, and share an invite link.',
+  'Manage scheduled and completed interviews in one place.',
+  'Review candidate details, scores, and AI feedback notes quickly.',
+];
+
+const candidateNeeds = [
+  'Understand simple interview instructions and check their mic before starting.',
+  'Complete the voice interview on a clean screen without distractions.',
+  'See clear confirmation once their answers are submitted.',
+];
+
+export function UsersSection() {
   return (
-    <CaseSection id="understanding-the-users" number="03" title="Desk Research & Design Assumptions">
-      <Lead>
-        Formal user interviews and external source studies were outside this academic scope. Instead, I structured the early discovery clearly into desk observations, functional requirements, and explicit design assumptions to test later.
-      </Lead>
-
-      <div className="grid gap-4 md:grid-cols-3">
-        {researchLayers.map((layer) => (
-          <div key={layer.label} className="flex flex-col gap-2 border border-white/15 bg-[#221d19] p-5">
-            <p className="font-hand text-lg text-[#E9D18E]">{layer.label}</p>
-            <p className="text-sm leading-relaxed text-[#d5cec5]">{layer.text}</p>
-          </div>
-        ))}
-      </div>
-
-      <CaseSubsection title="Translating findings into two distinct user goals">
-        <Paragraph>
-          Looking at these observations made it clear that recruiters and candidates want very different things from the same interview link, so each side needed its own interface layout:
-        </Paragraph>
-        <div className="grid gap-6 md:grid-cols-2">
-          <ExperiencePanel tone="paper" title="Recruiters: oversight and speed" items={recruiterResponsibilities} />
-          <ExperiencePanel tone="night" title="Candidates: calm and clarity" items={candidateResponsibilities} />
-        </div>
-      </CaseSubsection>
-
+    <CaseSection id="understanding-the-users" number="03" title="Understanding the Users">
       <Paragraph>
-        With both user roles and their constraints clearly separated, the next step was mapping how a single system entry point splits cleanly into two end-to-end user flows.
+        I studied typical screening steps through secondary research to see what each person needed.
+        I did not carry out formal user interviews or usability tests for this academic project.
       </Paragraph>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        <div className="case-note flex flex-col gap-5 bg-[#fffaf1] p-6 md:p-7">
+          <div className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="grid size-10 place-items-center border border-[#d7cabc] bg-[#f3ece2] text-[#8a5e4b]"
+            >
+              <Users className="size-5" />
+            </span>
+            <div>
+              <p className="font-hand text-lg !text-[#8a5e4b]">user 01</p>
+              <h3 className="font-serif-display text-2xl text-[#34312f]">Recruiter</h3>
+            </div>
+          </div>
+          <ul className="flex flex-col gap-3">
+            {recruiterNeeds.map((item) => (
+              <li key={item} className="flex gap-3 text-sm leading-relaxed text-[#4a4239]">
+                <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-[#9c604e]" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex flex-col gap-5 border border-[#E9D18E]/25 bg-[#221d19] p-6 md:p-7">
+          <div className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="grid size-10 place-items-center border border-white/15 bg-[#2a2420] text-[#E9D18E]"
+            >
+              <UserCheck className="size-5" />
+            </span>
+            <div>
+              <p className="font-hand text-lg text-[#D9B7A5]">user 02</p>
+              <h3 className="font-serif-display text-2xl text-[#f5efe5]">Candidate</h3>
+            </div>
+          </div>
+          <ul className="flex flex-col gap-3">
+            {candidateNeeds.map((item) => (
+              <li key={item} className="flex gap-3 text-sm leading-relaxed text-[#d5cec5]">
+                <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-[#E9D18E]" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </CaseSection>
   );
 }
