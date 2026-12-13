@@ -304,7 +304,7 @@ export function DreamWishJar() {
     event.preventDefault();
     const trimmedDestination = form.destination.trim();
     if (trimmedDestination.length < 2) {
-      setStatus('Please enter a dream destination (at least 2 characters).');
+      setStatus('Please write a little wish first (at least 2 characters).');
       setStatusKind('error');
       return;
     }
@@ -338,7 +338,7 @@ export function DreamWishJar() {
       const savedWishId = payload.wish.id;
       setIsDropping(true);
       setNewWishId(savedWishId);
-      setStatus('Your little wish has found a home in the jar. ♡');
+      setStatus('Your wish has found a little home in my jar! ♡');
       setStatusKind('success');
       window.setTimeout(() => setIsDropping(false), 1200);
       window.setTimeout(() => setNewWishId((current) => (current === savedWishId ? null : current)), 4000);
@@ -354,17 +354,19 @@ export function DreamWishJar() {
     <section id="wish-jar" className="grid-paper theme-divider scroll-mt-24 border-y px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
         <div className="reveal max-w-2xl">
-          <SectionLabel>a little jar of wishes</SectionLabel>
-          <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">A little jar of wishes ✨</h2>
-          <p className="wish-subtitle mt-2 font-hand text-2xl">Some hopes, little dreams and things I&apos;m looking forward to.</p>
+          <SectionLabel>interactive scrapbook corner</SectionLabel>
+          <h2 className="mt-3 font-serif-display text-4xl text-neutral-900 md:text-5xl">A Little Wish Jar ✨</h2>
+          <p className="wish-subtitle mt-3 text-base leading-relaxed md:text-lg">
+            Have a wish for me? Write it down and drop it into my little jar. Every wish becomes a tiny paper star I&apos;ll keep close.
+          </p>
         </div>
 
-        <div className="mt-14 grid items-center gap-16 md:grid-cols-2 md:gap-20">
+        <div className="mt-12 grid items-center gap-12 md:grid-cols-2 md:gap-16 lg:gap-20">
           <div className="reveal jar-stage">
             <div className="relative">
               {isPicking ? <OrigamiStar className="picked-star" color={pickedStarColor} /> : null}
-              <p className="absolute -left-2 top-10 z-10 rotate-[-6deg] border border-[#d8c9b4] bg-[#fffefb] px-3 py-2 font-hand text-lg text-neutral-800 shadow-sm md:-left-6">
-                A jar full of little dreams
+              <p className="absolute -left-2 top-8 z-10 rotate-[-5deg] border border-[#d8c9b4] bg-[#fffefb] px-3 py-1.5 font-hand text-lg text-[#34312f] shadow-sm md:-left-6">
+                Click any star to read a wish ✨
               </p>
               <div className={`jar-glass ${isDropping ? 'jar-shake' : ''}`}>
                 <div className="jar-neck" />
@@ -376,9 +378,10 @@ export function DreamWishJar() {
                     <button
                       key={`jar-star-${wish.id}`}
                       type="button"
+                      title="Click to read this wish"
                       className={`dream-star ${wish.id === newWishId ? 'dream-star-new' : ''}`}
                       style={style}
-                      aria-label={`Read the wish for ${wish.destination}${wish.name ? ` from ${wish.name}` : ''}`}
+                      aria-label={`Read the wish: ${wish.destination}${wish.name ? ` from ${wish.name}` : ''}`}
                       onClick={(event) => revealWish(wish, event.currentTarget, star.color)}
                     >
                       <OrigamiStar color={star.color} />
@@ -388,73 +391,90 @@ export function DreamWishJar() {
                 {isDropping ? <div className="wish-note wish-note-drop">your wish</div> : null}
               </div>
             </div>
-            <div className="mt-8 flex flex-col items-center gap-4 text-center">
+            <div className="mt-7 flex flex-col items-center gap-3 text-center">
+              <p className="theme-panel theme-divider inline-flex items-center gap-2 border px-3.5 py-1.5 font-hand text-lg">
+                <span>
+                  {jarWishes.length} paper {jarWishes.length === 1 ? 'star' : 'stars'} in the jar · click one to read
+                </span>
+              </p>
               <button
                 type="button"
                 onClick={(event) => pickLuckyStar(event.currentTarget)}
                 disabled={isPicking}
-                className="inline-flex min-h-11 items-center gap-2 border border-[#34312f]/20 bg-[#E9D18E] px-5 py-3 text-sm font-medium tracking-wide text-[#2b2620] transition-colors hover:bg-[#D9B7A5] disabled:cursor-wait disabled:opacity-60"
+                className="inline-flex min-h-11 items-center gap-2 border border-[#34312f]/20 bg-[#E9D18E] px-5 py-2.5 text-sm font-medium tracking-wide !text-[#2b2620] transition-colors hover:bg-[#D9B7A5] disabled:cursor-wait disabled:opacity-60"
               >
                 Pick a lucky star <span aria-hidden="true">✨</span>
               </button>
-              {wishes.length > 0 ? (
-                <p className="font-hand text-xl text-neutral-700">{`${wishes.length} little ${wishes.length === 1 ? 'wish' : 'wishes'} collected ✨`}</p>
-              ) : null}
-              <p className="max-w-xs font-hand text-lg text-[#8a8580]">Some dreams are too little to announce, so we keep them in stars.</p>
+              <p className="theme-ink-muted max-w-xs text-xs leading-relaxed">
+                Every folded star holds a real note left by visitors and friends.
+              </p>
             </div>
-            {wishes.length === 0 && !isLoading ? (
-              <p className="mt-5 text-center font-hand text-lg text-[#8a8580]">Be the first visitor to add a little note.</p>
-            ) : null}
           </div>
 
-          <form onSubmit={handleSubmit} className="reveal paper-card paper-edge relative p-6 md:p-8">
-            <span className="tape -top-3 left-10 -rotate-3" aria-hidden="true" />
-            <p className="font-hand text-xl text-[#8a8580]">Leave a little wish</p>
-            <div className="mt-6 space-y-5">
+          <form onSubmit={handleSubmit} className="reveal paper-card paper-edge relative border border-[#d7cabc] bg-[#fffaf1] p-6 shadow-[0_20px_40px_-24px_rgba(39,37,34,0.35)] md:p-8">
+            <span className="tape tape-pink -top-3 left-10 -rotate-2" aria-hidden="true" />
+            <span className="paper-clip -right-2 -top-3" aria-hidden="true" />
+
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="font-hand text-2xl !text-[#8a5e4b]">Write &amp; drop a wish inside</p>
+              <span className="text-xs font-medium uppercase tracking-wider !text-[#7a7066]">folded into a star</span>
+            </div>
+
+            <div className="mt-5 space-y-5">
               <label className="sr-only" aria-hidden="true">
                 Website
                 <input tabIndex={-1} autoComplete="off" value={form.website} onChange={(event) => setForm((current) => ({ ...current, website: event.target.value }))} />
               </label>
+
               <label className="block">
-                <span className="text-sm text-neutral-700">Your name <span className="text-neutral-400">(optional)</span></span>
-                <input
-                  value={form.name}
-                  onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))}
-                  maxLength={60}
-                  className="mt-2 w-full border-b border-[#d8d0c4] bg-transparent px-0 py-2 text-neutral-900 outline-none transition-colors placeholder:text-neutral-400 focus:border-neutral-900"
-                  placeholder="How should I sign your note?"
-                />
-              </label>
-              <label className="block">
-                <span className="text-sm text-neutral-700">Your dream destination <span className="text-[#c8684e]">*</span></span>
-                <input
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-sm font-medium !text-[#2c2723]">
+                    Your little wish <span className="text-[#c8684e]">*</span>
+                  </span>
+                  <span className="text-xs !text-[#7a7066]">{form.destination.length}/120</span>
+                </div>
+                <textarea
                   required
                   value={form.destination}
                   onChange={(event) => setForm((current) => ({ ...current, destination: event.target.value }))}
                   maxLength={120}
-                  className="mt-2 w-full border-b border-[#d8d0c4] bg-transparent px-0 py-2 text-neutral-900 outline-none transition-colors placeholder:text-neutral-400 focus:border-neutral-900"
-                  placeholder="A city, country, or somewhere magical"
+                  rows={4}
+                  className="mt-2 w-full resize-none rounded-sm border border-[#cfc3b4] bg-[#fffefb] p-3.5 text-sm leading-relaxed !text-[#2c2723] shadow-inner outline-none transition-colors placeholder:!text-[#8f8579] focus:border-[#8a5e4b] focus:ring-2 focus:ring-[#E9D18E]/60 md:text-base"
+                  placeholder="Write a little wish for me..."
                 />
               </label>
+
               <label className="block">
-                <span className="text-sm text-neutral-700">Why this place? <span className="text-neutral-400">(optional)</span></span>
-                <textarea
-                  value={form.message}
-                  onChange={(event) => setForm((current) => ({ ...current, message: event.target.value }))}
-                  maxLength={240}
-                  rows={3}
-                  className="mt-2 w-full resize-none border-b border-[#d8d0c4] bg-transparent px-0 py-2 text-neutral-900 outline-none transition-colors placeholder:text-neutral-400 focus:border-neutral-900"
-                  placeholder="A short reason, if you feel like sharing..."
+                <span className="text-sm font-medium !text-[#2c2723]">
+                  Your name <span className="font-normal !text-[#7a7066]">(optional)</span>
+                </span>
+                <input
+                  value={form.name}
+                  onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))}
+                  maxLength={60}
+                  className="mt-2 w-full rounded-sm border border-[#d8d0c4] bg-[#fffefb] px-3.5 py-2.5 text-sm !text-[#2c2723] outline-none transition-colors placeholder:!text-[#8f8579] focus:border-[#8a5e4b] focus:ring-2 focus:ring-[#E9D18E]/60"
+                  placeholder="How should I sign your star?"
                 />
               </label>
+
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-neutral-900 px-5 py-3 text-sm tracking-wide text-white transition-colors hover:bg-[#8a7a5c] disabled:cursor-wait disabled:opacity-60"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 border border-[#734234]/25 bg-[#9c604e] px-5 py-3 text-sm font-semibold tracking-wide !text-[#fffaf1] shadow-sm transition-colors hover:bg-[#7d4939] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2c2723] disabled:cursor-wait disabled:opacity-60"
               >
-                {isSubmitting ? 'Adding your wish...' : 'Drop your wish in the jar ✨'}
+                {isSubmitting ? 'Folding your wish into a star...' : 'Add your wish ⭐'}
               </button>
-              <p aria-live="polite" className={`min-h-5 text-sm ${statusKind === 'error' ? 'text-[#a44a3a]' : statusKind === 'success' ? 'text-[#657d65]' : 'text-neutral-500'}`}>
+
+              <p
+                aria-live="polite"
+                className={`min-h-5 text-sm font-medium ${
+                  statusKind === 'error'
+                    ? '!text-[#9e3f30]'
+                    : statusKind === 'success'
+                      ? '!text-[#3e5e40]'
+                      : '!text-[#6b6258]'
+                }`}
+              >
                 {displayStatus}
               </p>
             </div>
@@ -464,7 +484,7 @@ export function DreamWishJar() {
         <div className="reveal mt-16 border-t border-[var(--line)] pt-8">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h3 className="font-serif-display text-2xl text-neutral-900">A few wishes from the jar</h3>
-            <span className="font-hand text-lg text-[#8a8580]">small dreams, shared</span>
+            <span className="theme-ink-muted font-hand text-lg">click any note to open it</span>
           </div>
           {wishes.length > 0 ? (
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
